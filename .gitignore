@@ -1,8 +1,10 @@
 .venv/
+.venv-swift/
 __pycache__/
 *.py[cod]
 .pytest_cache/
 .ipynb_checkpoints/
+visualization/figures/
 build/
 dist/
 *.egg-info/
@@ -10,6 +12,7 @@ results/
 smoke_results/
 temporary_results/
 *.zip
+.vscode/
 
 # Microsoft Office lock/temp files
 ~$*
