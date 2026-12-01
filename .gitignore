@@ -10,3 +10,6 @@ results/
 smoke_results/
 temporary_results/
 *.zip
+
+# Microsoft Office lock/temp files
+~$*
