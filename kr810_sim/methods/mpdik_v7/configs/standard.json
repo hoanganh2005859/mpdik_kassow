@@ -1,0 +1,10 @@
+{
+  "schema_version": "kr810-dls-standard-v2.0.0",
+  "name": "standard",
+  "position_threshold_m": 0.0001,
+  "position_threshold_mm": 0.1,
+  "orientation_threshold_deg": 0.1,
+  "position_comparison": "<=",
+  "orientation_comparison": "<=",
+  "require_both": true
+}

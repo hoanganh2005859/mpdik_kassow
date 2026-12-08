@@ -1,0 +1,19 @@
+# kr810_mpdik_v6 runtime/training requirements.
+#
+# Version ranges are carried over verbatim from kr810_mpdik_v4/requirements.txt -- nothing was
+# bumped for V5, and no runtime dependency was added: V5's changes are the environment step
+# semantics (DLS-first, multi-attempt PPO rescue), the observation/action/reward schemas, and the
+# reporting/ranking field names, all written against the same math/RL/config stack V4 used.
+#
+# Not required for training/evaluation: pyarrow (reports are CSV/JSON only), tensorboard (the
+# training logger writes JSON lines), pandas, matplotlib, seaborn, jupyter. pytest is a dev-only
+# dependency for tests/ -- install it separately (`pip install pytest`) if you want to run the
+# test suite; it is not needed to train, select, or evaluate.
+#
+# Install the CPU torch wheels unless a GPU is actually needed (the default device is cpu):
+#   pip install --index-url https://download.pytorch.org/whl/cpu torch
+numpy>=1.26
+mujoco==3.10.0
+gymnasium>=1.0
+torch>=2.4,<3
+stable-baselines3>=2.4,<3

@@ -1,0 +1,49 @@
+{
+  "status": "locked",
+  "independence": {
+    "reads_dls_evaluation_thresholds": false,
+    "note": "position/orientation tolerances and the generation solver settings below are defined entirely within Dataset v2 and are never read from configs/dls_config.json (Dataset v1's DLS baseline evaluation config). Changing the DLS baseline's success thresholds must not change which trajectories this generator accepts -- asserted by tests/test_dataset_v2_core_trajectory_reachability.py.",
+    "dls_baseline_position_threshold_m_for_reference_only": 0.006,
+    "dls_baseline_orientation_threshold_deg_for_reference_only": 10.0
+  },
+  "position_reconstruction_tolerance_m": 0.0001,
+  "orientation_reconstruction_tolerance_deg": 0.01,
+  "acceptance_rule": "a canonical/source waypoint is 'reachable' if and only if a q_reference exists that (a) lies within operational joint limits and (b) whose INDEPENDENTLY recomputed FK(q_reference) reproduces the target position and orientation within the tolerances above. The numerical IK engine's success flag is never sufficient.",
+  "generation_solver": {
+    "engine": "kinematics/dls_solver.py::solve_dls_until_converged, used as a generation-time numerical IK engine only -- this is NOT a DLS baseline evaluation result and must never be reported as one. The solver math is reused unchanged; only the config values below (which are Dataset v2's own) differ from v1's.",
+    "max_iterations": 400,
+    "position_success_threshold_m": 5e-05,
+    "orientation_success_threshold_deg": 0.005,
+    "position_weight": 1.0,
+    "orientation_weight": 1.0,
+    "damping_mode": "adaptive",
+    "lambda_default": 0.01,
+    "lambda_min": 1e-06,
+    "lambda_max": 0.05,
+    "step_scale": 1.0,
+    "max_joint_step_rad": 0.1,
+    "joint_limit_avoidance": false,
+    "null_space_gain": 0.0,
+    "clip_to_operational_limits": true,
+    "singularity_sigma_threshold": 0.03,
+    "solver_threshold_note": "the solver's own success thresholds are set to half the acceptance tolerances so the independent FK check has headroom; acceptance is still decided only by the independent FK check. lambda_min/lambda_max are tighter than v1's baseline so the generation engine can converge to 1e-4 m; joint_limit_avoidance/null_space_gain are disabled so the reference solution is a pure pose solution."
+  },
+  "refinement_policy": {
+    "max_refinement_rounds": 6,
+    "note": "after each solve, FK(q_solution) is checked independently; if it misses the tolerance the solver is re-entered warm-started from that solution (a fresh call resets the solver's stagnation window, which otherwise stops descent well above 1e-4 m). Never relaxes the tolerance."
+  },
+  "search_probe_policy": {
+    "max_refinement_rounds": 2,
+    "max_restarts": 0,
+    "note": "cheap probe settings used ONLY while searching over (geometry alternative, scale) candidates. The probe is strictly WEAKER than the full acceptance policy (fewer refinement rounds, no restarts), so it can only ever under-estimate reachability -- it can never accept a waypoint the full policy would reject. Whichever candidate the search selects is then re-validated end-to-end with the FULL policy on both the canonical and the source path before the trajectory is written; that full re-validation, not the probe, is what the accepted dataset guarantees. Rationale: a single unreachable waypoint costs refinement_rounds x (1 + restarts) solver calls, which dominates search time at near-singular anchors."
+  },
+  "restart_policy": {
+    "max_restarts": 3,
+    "restart_perturbation_rad": 0.05,
+    "note": "if warm-start + refinement still misses the tolerance, deterministic restarts are tried: first from the trajectory's anchor configuration, then from seeded perturbations of the previous waypoint's reference (seed derived from the master seed + trajectory tag + waypoint index -- never unseeded, never global RNG). A waypoint that still fails makes the whole (geometry alternative, scale) attempt fail; waypoints are never skipped or dropped."
+  },
+  "path_validation_scope": {
+    "canonical_path": "every one of the 200 canonical waypoints",
+    "source_path": "every one of the high-resolution source waypoints; validated once for the finally-accepted (geometry alternative, scale) so the shipped source representation carries the same strict guarantee as the canonical one"
+  }
+}

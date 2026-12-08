@@ -16,3 +16,6 @@ temporary_results/
 
 # Microsoft Office lock/temp files
 ~$*
+
+# Nested standalone repo (github.com/ppthanh2810/7-degree-of-freedom) - tracked separately
+NCKH 7/old/7-degree-of-freedom/

@@ -1,0 +1,24 @@
+{
+  "_status": "engineering_default",
+  "_note": "Small, fast environment preset for smoke tests, preflight and CI. Short horizon and a tiny burn-in budget keep a full reset+step cycle to a few locked-DLS solves. Not a training preset.",
+  "schema_version": "base-v1.0.0",
+  "method_version": "0.2.0-core",
+  "components": {
+    "robot": "robot.json",
+    "dls_locked": "dls_locked.json",
+    "observation": "observation.json",
+    "action": "action.json",
+    "safety": "safety.json",
+    "reward": "reward.json"
+  },
+  "environment": {
+    "split": "development",
+    "training_mode": true,
+    "horizon": 2,
+    "episode_kind": "initialization",
+    "initialization_episode_ratio": 1.0,
+    "tracking_window_reset_strategy": "locked_dls_prefix_burn_in",
+    "max_burn_in_waypoints": 2,
+    "recovery_policy": "last_successful_then_trial_initial"
+  }
+}

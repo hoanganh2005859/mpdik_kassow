@@ -1,0 +1,17 @@
+numpy>=1.26
+mujoco==3.10.0
+gymnasium>=1.0
+pytest>=8
+
+# PPO training layer (srpdik.training, srpdik.cli.train). Kept out of the core install path:
+# the Phase-1 kinematics/DLS/environment stack has no torch dependency, and its tests skip the
+# training suites when these are absent. Install the CPU wheels unless a GPU is actually needed:
+#   pip install --index-url https://download.pytorch.org/whl/cpu torch
+torch>=2.4,<3
+stable-baselines3>=2.4,<3
+
+# Optional, for srpdik.evaluation's Parquet export (waypoint_results.parquet). The CSV export is
+# authoritative -- every metric and gate is computed from it -- so without pyarrow the run records
+# a skip note and completes. Install it for a complete export, which is what
+# configs/evaluation/kaggle_runtime.json's export.include_parquet = true expects.
+pyarrow>=14

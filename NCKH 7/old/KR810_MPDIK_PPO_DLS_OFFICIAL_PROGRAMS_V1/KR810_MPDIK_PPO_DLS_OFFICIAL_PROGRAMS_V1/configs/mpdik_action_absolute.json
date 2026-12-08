@@ -1,0 +1,10 @@
+{
+  "_status": "engineering_default",
+  "_note": "MPDIK absolute joint-target action (prompt section 4): 'New joint angles = Action'. No residual mapping, no beta_init/beta_track, no per-joint cap, no safety-filter accept/fallback in this path.",
+  "method": "MPDIK-PPO-DLS",
+  "action_dim": 7,
+  "action_low": -1.0,
+  "action_high": 1.0,
+  "mapping": "absolute_joint_target",
+  "mapping_formula": "q_ppo_j = q_min_j + (a_j + 1) / 2 * (q_max_j - q_min_j), then clip_to_operational_limits"
+}

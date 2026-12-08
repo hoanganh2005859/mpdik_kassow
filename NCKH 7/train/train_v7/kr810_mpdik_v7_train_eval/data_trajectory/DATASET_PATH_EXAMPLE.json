@@ -1,0 +1,31 @@
+{
+  "_note": "Examples only. This file is never read by the runtime -- it documents what --dataset-path expects. The machine-readable defaults live in configs/dataset_path.json.",
+  "dataset_name": "KR810_Frozen630_MPDIK_Dataset_v5.0.0",
+  "npz_filename": "frozen_trials_630.npz",
+  "expected_layout_after_you_copy_the_dataset": [
+    "kr810_mpdik_v5/data_trajectory/KR810_Frozen630_MPDIK_Dataset_v5.0.0/frozen_trials_630.npz",
+    "kr810_mpdik_v5/data_trajectory/KR810_Frozen630_MPDIK_Dataset_v5.0.0/MANIFEST.json",
+    "kr810_mpdik_v5/data_trajectory/KR810_Frozen630_MPDIK_Dataset_v5.0.0/CHECKSUMS.sha256"
+  ],
+  "default_when_no_cli_flag_is_given": {
+    "resolved_from": "PACKAGE_ROOT (the directory containing train_mpdik.py)",
+    "relative_path": "data_trajectory/KR810_Frozen630_MPDIK_Dataset_v5.0.0/frozen_trials_630.npz"
+  },
+  "dataset_path_examples": {
+    "windows_directory": "D:\\data\\hoang_anh\\mpdik_6\\KR810_Frozen630_MPDIK_Dataset_v5.0.0",
+    "windows_npz_file": "D:\\data\\hoang_anh\\mpdik_6\\KR810_Frozen630_MPDIK_Dataset_v5.0.0\\frozen_trials_630.npz",
+    "kaggle_directory": "/kaggle/input/kr810-frozen630-v5/KR810_Frozen630_MPDIK_Dataset_v5.0.0",
+    "kaggle_npz_file": "/kaggle/input/kr810-frozen630-v5/KR810_Frozen630_MPDIK_Dataset_v5.0.0/frozen_trials_630.npz"
+  },
+  "not_accepted": {
+    "zip_archive": "KR810_Frozen630_MPDIK_Dataset_v5.0.0.zip -- extract it first",
+    "renamed_npz": "any file that is not named frozen_trials_630.npz",
+    "seed_selector": "the dataset is chosen by path only; there is no --seed flag in V5",
+    "search": "the runtime never searches the filesystem for a similarly named dataset"
+  },
+  "command_examples": {
+    "windows_default_path": "python train_mpdik.py --output \"D:\\data\\hoang_anh\\mpdik_6\\KR810_MPDIK_V5_TRAINING\" --total-timesteps 400000 --checkpoint-interval-timesteps 51200 --device cpu",
+    "windows_explicit_path": "python train_mpdik.py --dataset-path \"D:\\data\\hoang_anh\\mpdik_6\\KR810_Frozen630_MPDIK_Dataset_v5.0.0\" --output \"D:\\data\\hoang_anh\\mpdik_6\\KR810_MPDIK_V5_TRAINING\" --total-timesteps 400000 --checkpoint-interval-timesteps 51200 --device cpu",
+    "kaggle": "python run_train_select_evaluate.py --dataset-path \"/kaggle/input/kr810-frozen630-v5/KR810_Frozen630_MPDIK_Dataset_v5.0.0\" --output \"/kaggle/working/KR810_MPDIK_V5_TRAINING\" --total-timesteps 400000 --checkpoint-interval-timesteps 51200 --device cpu"
+  }
+}

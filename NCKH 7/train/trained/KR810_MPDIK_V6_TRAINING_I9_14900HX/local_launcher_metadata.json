@@ -1,0 +1,16 @@
+{
+  "launcher": "train_v6_i9_vscode.py",
+  "started_local": "2026-08-05T20:35:59",
+  "python_executable": "D:\\NCKH 7\\train\\.venv\\Scripts\\python.exe",
+  "python_version": "3.11.0",
+  "platform": "Windows-10-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "mode": "full",
+  "device": "cpu",
+  "cpu_threads": 8,
+  "requested_total_timesteps": 400000,
+  "checkpoint_interval_timesteps": 51200,
+  "package_root": "D:\\NCKH 7\\train\\kr810_mpdik_v6_train_eval",
+  "output_dir": "D:\\NCKH 7\\train\\KR810_MPDIK_V6_TRAINING_I9_14900HX",
+  "resume_checkpoint": null
+}

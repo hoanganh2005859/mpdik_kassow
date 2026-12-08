@@ -1,0 +1,126 @@
+{
+  "_status": "engineering_default",
+  "_note": "Session-3 development candidate -- a complete train-v1.0.0 run config for the medium curriculum training run (h1 -> h8 -> h32). policy.log_std_init=-2.0 was selected by the session-3 exploration-calibration sweep (see results/dev_candidate/sweep/selected_candidate.json and docs/EXPLORATION_CALIBRATION_REPORT.md): sigma=exp(-2.0)=0.135 sharply reduced training-time safety-fallback and saturation versus the log_std_init=0.0 smoke default, without increasing degradation or reducing rescue on the fixed development subset. Every other value is unchanged from the smoke preset -- reward, safety and DLS configuration are still untouched, and everything here remains an engineering_default, not a tuned value. h32's budget is intentionally small (reduced-budget diagnostic, not a full h32 pass) per session-3 instructions to avoid full-horizon-128/400 compute.",
+  "schema_version": "train-v1.0.0",
+  "method_version": "0.2.0-core",
+  "env_config": "base.json",
+  "ppo": {
+    "learning_rate": 0.0003,
+    "n_steps": 128,
+    "batch_size": 32,
+    "n_epochs": 4,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "clip_range_vf": null,
+    "ent_coef": 0.0,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "target_kl": null,
+    "normalize_advantage": true,
+    "seed": 42,
+    "device": "cpu"
+  },
+  "policy": {
+    "_note": "log_std_init=-2.0 (sigma=0.135), selected by the session-3 log_std sweep. See docs/EXPLORATION_CALIBRATION_REPORT.md.",
+    "policy_class": "MlpPolicy",
+    "actor_hidden_layers": [256, 256],
+    "critic_hidden_layers": [256, 256],
+    "activation": "tanh",
+    "ortho_init": true,
+    "log_std_init": -2.0
+  },
+  "curriculum": {
+    "_note": "Three stages for the session-3 medium run: h1 -> h8 -> h32. h32's budget is a reduced-budget diagnostic, not a full pass -- horizons 128/400 are out of scope this session.",
+    "stages": [
+      {
+        "stage_id": "h1",
+        "horizon": 1,
+        "timestep_budget": 1024,
+        "initialization_episode_fraction": 0.5,
+        "evaluation_interval_steps": 512,
+        "checkpoint_interval_steps": 512,
+        "acceptance_gate": {
+          "min_evaluations": 1,
+          "max_degradation_rate": 1.0,
+          "min_standard_success_rate": 0.0,
+          "max_safety_fallback_rate": 1.0,
+          "require_finite_metrics": true
+        },
+        "rollback_policy": "restore_best_checkpoint",
+        "max_retries": 1
+      },
+      {
+        "stage_id": "h8",
+        "horizon": 8,
+        "timestep_budget": 1024,
+        "initialization_episode_fraction": 0.4,
+        "evaluation_interval_steps": 512,
+        "checkpoint_interval_steps": 512,
+        "acceptance_gate": {
+          "min_evaluations": 1,
+          "max_degradation_rate": 1.0,
+          "min_standard_success_rate": 0.0,
+          "max_safety_fallback_rate": 1.0,
+          "require_finite_metrics": true
+        },
+        "rollback_policy": "restore_best_checkpoint",
+        "max_retries": 1
+      },
+      {
+        "stage_id": "h32",
+        "_note": "Reduced-budget diagnostic: proves the curriculum transitions into h32 and runs real 32-horizon episodes, not a claim that h32 passed on merit.",
+        "horizon": 32,
+        "timestep_budget": 512,
+        "initialization_episode_fraction": 0.3,
+        "evaluation_interval_steps": 256,
+        "checkpoint_interval_steps": 256,
+        "acceptance_gate": {
+          "min_evaluations": 1,
+          "max_degradation_rate": 1.0,
+          "min_standard_success_rate": 0.0,
+          "max_safety_fallback_rate": 1.0,
+          "require_finite_metrics": true
+        },
+        "rollback_policy": "restore_best_checkpoint",
+        "max_retries": 1
+      }
+    ]
+  },
+  "run": {
+    "split": "development",
+    "n_envs": 1,
+    "total_timesteps": 2560,
+    "seed": 42,
+    "device": "cpu"
+  },
+  "sampler": {
+    "initialization_episode_fraction": 0.5,
+    "max_burn_in_waypoints": 4,
+    "trajectory_limit": 3,
+    "trial_limit": 9,
+    "balance_difficulties": true,
+    "max_episode_failures": 16
+  },
+  "normalization": {
+    "enabled": true,
+    "clip_range": 10.0,
+    "epsilon": 1e-8,
+    "exclude_indices": [57, 61]
+  },
+  "evaluation": {
+    "enabled": true,
+    "num_episodes": 8,
+    "horizon": 4,
+    "deterministic": true,
+    "seed": 4242,
+    "initialization_episode_fraction": 0.5
+  },
+  "checkpoint": {
+    "interval_steps": 512,
+    "keep_last": 6
+  },
+  "logging": {
+    "log_step_records": true
+  }
+}

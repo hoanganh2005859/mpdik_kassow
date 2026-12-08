@@ -1,0 +1,71 @@
+{
+  "master_seed": 42,
+  "derivation_scheme": "dataset_v2/seeds.py::derive_seed(master_seed, *tags) -- SHA-256 over a canonical byte encoding, reduced with pure Python integer arithmetic, so every derived seed is independent of the installed NumPy version. Dataset v1's generators/_common.py::derive_seed is left untouched (it finishes with np.uint64 % int, which promotes to float64 on NumPy 1.x and stays exact on NumPy 2.x, making its output NumPy-version-dependent).",
+  "seed_algorithm_id": "dataset_v2/seed/sha256/v1",
+  "component_tags": {
+    "tier0": 10,
+    "point_ik": 20,
+    "anchors": 30,
+    "core_trajectories": 40,
+    "random_challenge": 50,
+    "trials": 60
+  },
+  "split_tags": {
+    "development": 1,
+    "validation": 2,
+    "frozen_test": 3
+  },
+  "frozen_core_seed_revision": 4,
+  "frozen_core_seed_revision_history": [
+    {
+      "revision": 1,
+      "status": "burned_not_shippable",
+      "reason": "frozen_test content was generated into temporary roots and observed during Phase 5 / Phase 5.1 while the generator policy was still being tuned (anchor class predicate, geometry-alternative search, strict reachability tolerance, minimum-scale gate)."
+    },
+    {
+      "revision": 2,
+      "status": "burned_not_shippable",
+      "reason": "geometry alternative policy expanded after pre-freeze validation"
+    },
+    {
+      "revision": 3,
+      "status": "burned_not_shippable",
+      "reason": "generated before the Dataset v2 deterministic seed fix; its seeds came from the NumPy-version-dependent v1 derivation (np.uint64 % int promotes to float64 on NumPy 1.x, stays exact on NumPy 2.x), so revision 3 content is not reproducible across environments."
+    },
+    {
+      "revision": 4,
+      "status": "active",
+      "reason": "fresh frozen_test namespace introduced alongside the Dataset v2 deterministic seed derivation (dataset_v2/seeds.py, SHA-256 over canonical bytes with pure Python integer arithmetic). Regenerated frozen_test data is only integrity / strict reachability / checksum / count validated -- it is never used to tune the alternative list, thresholds, scale gate, anchors or tolerances."
+    }
+  ],
+  "frozen_challenge_seed_revision": 1,
+  "frozen_challenge_seed_revision_history": [
+    {
+      "revision": 1,
+      "status": "active",
+      "reason": "initial random-challenge frozen namespace, introduced with the Phase 6 challenge generator. Regenerated frozen_test challenge data is only integrity / strict reachability / checksum / count validated -- never used to tune families, envelopes, seeds, acceptance policy or diversity policy."
+    }
+  ],
+  "frozen_trial_seed_revision": 2,
+  "frozen_trial_seed_revision_history": [
+    {
+      "revision": 1,
+      "status": "burned_not_shippable",
+      "reason": "V2's initial trial frozen namespace (easy/medium/hard init classes drawn independently of the trajectory's own first target). Retired with the V3 rewrite of the trial policy."
+    },
+    {
+      "revision": 2,
+      "status": "active",
+      "reason": "V3 near_waypoint_0 trial policy (PROMPT_KR810_DATASET_V3.md section 3.3): q_initial is a deterministic seeded perturbation of the trajectory's own protected q_reference[0], re-verified by independent FK to stay within INIT_MAX_POSITION_ERROR_M. frozen_test trials are only integrity / count / FK-error / checksum validated -- never used to tune the perturbation schedule or the tolerance."
+    }
+  ],
+  "frozen_trial_seed_policy": "Phase 7: frozen_test trial candidate-pool seeds mix in frozen_trial_seed_revision (a SEPARATE namespace from frozen_core_seed_revision=4 and frozen_challenge_seed_revision=1) together with the trajectory's own frozen family revision. development/validation trials use the unrevised namespace. Locked before frozen trial generation; never rerolled to find an easier frozen set.",
+  "frozen_challenge_seed_policy": "Phase 6: random-challenge frozen_test path seeds and coefficient draws mix in frozen_challenge_seed_revision (a SEPARATE namespace from frozen_core_seed_revision, which stays 4). development/validation challenge seeds use the unrevised namespace. Locked before frozen challenge generation; never rerolled to find an easier frozen set.",
+  "frozen_core_seed_policy": "frozen_test-specific seeds (anchor split assignment and core-trajectory path seeds) mix in frozen_core_seed_revision; development/validation keep their existing seed namespace/tags. Note that anchor split *membership* is drawn from a single per-class permutation with exact 2/1/1 quotas, so bumping the frozen revision necessarily re-permutes that assignment for all three splits -- with exact quotas there is no way to redraw frozen membership while holding development/validation membership fixed. This is acceptable and intended here because Phase 5.2 regenerates every anchor and every trajectory anyway (the anchor class predicate changed), so no split retains any prior content. Core-trajectory path seeds, by contrast, are per-trajectory and only frozen_test trajectories mix in the revision.",
+  "rules": [
+    "No global numpy.random state is ever used; every random draw comes from an explicitly derived np.random.Generator.",
+    "Every seed used anywhere in v2 generation must be traceable back to (master_seed, tag_path) and recorded in reports/GENERATION_REPORT.json.",
+    "Component/split/item seeds must never overlap in a way that leaks generation entropy across development/validation/frozen_test."
+  ],
+  "status": "policy_defined_not_yet_used_for_generation"
+}

@@ -1,0 +1,91 @@
+{
+  "_status": "engineering_default",
+  "_note": "Session-3 exploration-calibration sweep base -- a complete train-v1.0.0 run config used by `python -m srpdik.cli.sweep_log_std`, which overrides only `policy.log_std_init` per candidate and leaves everything else (env, sampler pool, curriculum budget, seed) identical across candidates, by instruction. Single h1 stage and a small budget so five candidates fit in one sitting; this is a calibration tool, not a training preset for the medium run.",
+  "schema_version": "train-v1.0.0",
+  "method_version": "0.2.0-core",
+  "env_config": "base.json",
+  "ppo": {
+    "learning_rate": 0.0003,
+    "n_steps": 128,
+    "batch_size": 32,
+    "n_epochs": 4,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "clip_range_vf": null,
+    "ent_coef": 0.0,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "target_kl": null,
+    "normalize_advantage": true,
+    "seed": 42,
+    "device": "cpu"
+  },
+  "policy": {
+    "_note": "log_std_init is overwritten per candidate by exploration_sweep.build_candidate_config_payload; the value here is only the file's own default if loaded directly.",
+    "policy_class": "MlpPolicy",
+    "actor_hidden_layers": [256, 256],
+    "critic_hidden_layers": [256, 256],
+    "activation": "tanh",
+    "ortho_init": true,
+    "log_std_init": 0.0
+  },
+  "curriculum": {
+    "_note": "Single h1 stage only -- the sweep isolates log_std_init, not curriculum progression.",
+    "stages": [
+      {
+        "stage_id": "h1",
+        "horizon": 1,
+        "timestep_budget": 512,
+        "initialization_episode_fraction": 0.5,
+        "evaluation_interval_steps": 256,
+        "checkpoint_interval_steps": 256,
+        "acceptance_gate": {
+          "min_evaluations": 1,
+          "max_degradation_rate": 1.0,
+          "min_standard_success_rate": 0.0,
+          "max_safety_fallback_rate": 1.0,
+          "require_finite_metrics": true
+        },
+        "rollback_policy": "restore_best_checkpoint",
+        "max_retries": 1
+      }
+    ]
+  },
+  "run": {
+    "split": "development",
+    "n_envs": 1,
+    "total_timesteps": 512,
+    "seed": 42,
+    "device": "cpu"
+  },
+  "sampler": {
+    "initialization_episode_fraction": 0.5,
+    "max_burn_in_waypoints": 4,
+    "trajectory_limit": 2,
+    "trial_limit": 6,
+    "balance_difficulties": true,
+    "max_episode_failures": 16
+  },
+  "normalization": {
+    "enabled": true,
+    "clip_range": 10.0,
+    "epsilon": 1e-8,
+    "exclude_indices": [57, 61]
+  },
+  "evaluation": {
+    "enabled": true,
+    "num_episodes": 6,
+    "horizon": 4,
+    "deterministic": true,
+    "seed": 4242,
+    "initialization_episode_fraction": 0.5
+  },
+  "checkpoint": {
+    "interval_steps": 256,
+    "keep_last": 2
+  },
+  "logging": {
+    "log_step_records": true
+  }
+}

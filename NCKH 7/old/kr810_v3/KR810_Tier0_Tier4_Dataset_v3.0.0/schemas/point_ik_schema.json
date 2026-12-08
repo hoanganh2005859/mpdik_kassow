@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "point_ik_schema.json",
+  "title": "Dataset v2 Point-IK Sample",
+  "description": "A single Tier 1 point-IK sample record (Phase 3). q_target_reference is a reference/provenance value only -- FK(q_target_reference) produces target_position/target_quaternion, but q_target_reference must never be used as q_initial for any IK solve evaluating this sample.",
+  "type": "object",
+  "required": [
+    "sample_id",
+    "split",
+    "difficulty_group",
+    "q_initial",
+    "q_target_reference",
+    "initial_position",
+    "initial_quaternion",
+    "target_position",
+    "target_quaternion",
+    "position_distance_m",
+    "orientation_distance_rad",
+    "joint_distance_rad",
+    "initial_sigma_min",
+    "target_sigma_min",
+    "initial_sigma_max",
+    "target_sigma_max",
+    "initial_condition_number",
+    "target_condition_number",
+    "minimum_initial_limit_margin_normalized",
+    "minimum_target_limit_margin_normalized",
+    "source_seed",
+    "content_hash"
+  ],
+  "properties": {
+    "sample_id": {
+      "type": "string",
+      "pattern": "^pik_(development|validation|frozen_test)_[a-z_]+_[0-9]{5}$"
+    },
+    "split": {
+      "type": "string",
+      "enum": [
+        "development",
+        "validation",
+        "frozen_test"
+      ]
+    },
+    "difficulty_group": {
+      "type": "string",
+      "enum": [
+        "near_target",
+        "medium_target",
+        "far_target",
+        "large_orientation_change",
+        "near_joint_limit",
+        "near_singularity"
+      ]
+    },
+    "q_initial": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 7,
+      "maxItems": 7
+    },
+    "q_target_reference": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 7,
+      "maxItems": 7
+    },
+    "initial_position": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "initial_quaternion": {
+      "type": "array",
+      "description": "Unit quaternion [w, x, y, z] (wxyz order), world frame.",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "target_position": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "target_quaternion": {
+      "type": "array",
+      "description": "Unit quaternion [w, x, y, z] (wxyz order), world frame.",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "position_distance_m": {
+      "type": "number",
+      "minimum": 0
+    },
+    "orientation_distance_rad": {
+      "type": "number",
+      "minimum": 0
+    },
+    "joint_distance_rad": {
+      "type": "number",
+      "minimum": 0
+    },
+    "initial_sigma_min": {
+      "type": "number",
+      "minimum": 0
+    },
+    "target_sigma_min": {
+      "type": "number",
+      "minimum": 0
+    },
+    "initial_sigma_max": {
+      "type": "number",
+      "minimum": 0
+    },
+    "target_sigma_max": {
+      "type": "number",
+      "minimum": 0
+    },
+    "initial_condition_number": {
+      "type": "number",
+      "minimum": 0
+    },
+    "target_condition_number": {
+      "type": "number",
+      "minimum": 0
+    },
+    "minimum_initial_limit_margin_normalized": {
+      "type": "number"
+    },
+    "minimum_target_limit_margin_normalized": {
+      "type": "number"
+    },
+    "minimum_initial_limit_margin_rad": {
+      "type": "number",
+      "description": "Diagnostic only, never used for classification."
+    },
+    "minimum_target_limit_margin_rad": {
+      "type": "number",
+      "description": "Diagnostic only, never used for classification."
+    },
+    "source_seed": {
+      "type": "integer"
+    },
+    "content_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  },
+  "additionalProperties": false
+}

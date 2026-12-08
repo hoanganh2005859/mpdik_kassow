@@ -1,0 +1,323 @@
+DEEP REINFORCEMENT AND DAMPED LEAST SQUARES INVERSE KINEMATIC METHOD FOR 7-DEGREE-OF-FREEDOM TRAJECTORY TRACKING
+
+Pham Phuong Thanh 1*, Nguyen Trong Hoang Anh1*, Tran Van Luan2
+1 Control and Automation Engineering,
+2,
+thanh.pham.set23@eiu.edu.vn, anh.nguyentrong.set23@eiu.edu.vn, luan.tran@eiu.ed.vn
+(*) Corresponding author
+
+
+Abstract: 
+Keywords: 7-DOF kassow robot, DLS, MPDIK, trajectory.
+I. INTRODUCTION 
+   More than three decades ago, Siciliano’s seminal tutorial established kinematic redundancy as a fundamental issue in manipulator control: when the number of joint variables exceeds the dimension of the assigned task, multiple joint configurations may realize the same end-effector pose. This additional freedom can support posture adjustment and joint-limit avoidance, but it also complicates the selection of stable and continuous inverse-kinematics solutions. The challenge becomes particularly important when a seven-degree-of-freedom manipulator must follow an ordered Cartesian trajectory, because each target pose must be reached without introducing discontinuous changes between consecutive joint configurations.
+This study considers the Kassow Robots KR810, a seven-degree-of-freedom serial manipulator. The end-effector pose has six task-space components, whereas the joint vector has seven variables; the IK problem is therefore kinematically redundant (Siciliano, 1990). Redundancy can support posture adjustment and joint-limit avoidance, but it also makes numerical convergence dependent on the current configuration and the selected solution branch.
+The experiments use KR810 Dataset v2.0.0, which contains 210 trajectories: 120 core trajectories and 90 random-challenge trajectories. Each trajectory contains 400 canonical waypoints, giving 84,000 target poses. Three initial-condition trials—Easy, Medium, and Hard—are defined for each trajectory, giving 630 trials. On the frozen-test split, the locked pure-DLS solver achieves a standard success rate of 95.08% on 3,600 point-IK samples, 54.93% for warm-start waypoint execution, and 32.92% for cold-start waypoint execution under reporting thresholds of 0.003 m and 2°. Stagnation is the dominant recorded failure mode, and no non-finite result is reported.
+Damped least squares (DLS) regularizes Jacobian-based IK updates and limits excessive joint increments near poorly conditioned configurations (Buss & Kim, 2005; Wang et al., 2021). However, DLS remains a local first-order method, and its convergence can be sensitive to the starting configuration. Proximal policy optimization (PPO) provides a model-free policy-learning framework with clipped policy updates (Schulman et al., 2017). Yu and Tan (2025) combined PPO and DLS in the Multistep PPO-DLS Inverse Kinematics (MPDIK) algorithm.
+In this study, MPDIK is implemented for the KR810 using the same forward-kinematics model, pose-error definitions, operational joint limits, and locked DLS update as the pure-DLS baseline. At each MPDIK cycle, PPO produces a seven-dimensional absolute joint target; if the target pose has not been reached, exactly one DLS update is applied. The next policy decision is made from the resulting state, and the cycle is repeated until success or the per-target step limit is reached. The study is limited to numerical IK and kinematic waypoint tracking in MuJoCo; dynamics, torque control, collision avoidance, and real-robot validation are outside its scope.
+II. METHODOLOGY
+A. Dataset and KR810 Kinematic Model
+A.1. Dataset and Study Scope
+KR810 Dataset v2.0.0 is divided into development, validation, and frozen-test splits, each containing 70 trajectories. The complete dataset contains 210 trajectories, 400 canonical waypoints per trajectory, and three initial-condition trials per trajectory. The public records provide target positions, target quaternions in scalar-first WXYZ order, trial initial configurations, and difficulty metadata. Protected reference joint configurations are not used as policy observations or IK seeds. The present study uses only the kinematic content of the dataset.
+
+Figure 1. Representative core trajectory geometries in Dataset v2.0.0: line, circle, figure-eight, helix, and free-form trajectories.
+A.2. KR810 Kinematic Model
+The Kassow Robots KR810 is modeled as a serial chain with seven revolute joints. Its joint configuration is
+
+(1)
+where q_i denotes the angular position of joint i. Forward kinematics maps the joint vector to the end-effector pose relative to the robot base frame:
+
+(2)
+The homogeneous transform belongs to SE(3). Here, p(q) is the Cartesian position in meters and R(q) is the end-effector orientation. The differential kinematics are expressed by
+
+(3)
+where J(q) is the 6 × 7 world-frame geometric Jacobian. At a regular configuration with rank(J) = 6, its null space is one-dimensional. This redundancy permits first-order self-motion, but the locked DLS baseline used in this study does not apply a null-space objective (Siciliano, 1990).
+The kinematic model is implemented from the MuJoCo MJCF file kr810.xml, whose internal model name is kr2_robot_a810. Joint angles are represented in radians, Cartesian positions in meters, and quaternions in scalar-first WXYZ order. Forward kinematics, Jacobians, dataset targets, and IK evaluation use the end-effector site ee_site and the same world-frame convention. Dynamics, actuator behavior, compliance, collision handling, and physical calibration are not modeled.
+
+Figure 2. MuJoCo visualization of the KR810 at the initial state of a representative circular-trajectory trial. The blue markers denote the target trajectory, while the red markers indicate selected keyframes.
+A.3. Equivalent Standard DH Representation
+An equivalent standard Denavit–Hartenberg (DH) representation was derived from the MJCF kinematic chain. Under the standard DH convention, the transform between consecutive link frames is (Denavit & Hartenberg, 1955)
+
+(4)
+The world-to-end-effector transform is
+
+(5)
+
+(6)
+Where the fixed transform from the MuJoCo world frame W to the base frame 0 represents the 0.0350 m base-height offset. The site ee_site is located at the origin of the end_effector body with identity orientation; therefore, no additional tool transform is applied after the seventh DH transform.
+i
+θᵢ
+dᵢ (m)
+aᵢ (m)
+αᵢ (rad)
+1
+q₁
+0.27370
+0.05000
+−π/2
+2
+q₂
+−0.08570
+−0.05000
+π/2
+3
+q₃
+0.41690
+0.04000
+−π/2
+4
+q₄
+0.08405
+−0.04000
+π/2
+5
+q₅
+0.37450
+0.00000
+−π/2
+6
+q₆
+0.11100
+0.00000
+π/2
+7
+q₇
+0.10800
+0.00000
+0
+Table 1. Denavit–Hartenberg parameters of the KR810 kinematic model
+Note. Table 1 is an equivalent standard DH representation derived from the project MJCF model; it is not an official manufacturer DH table. The 0.0350 m world-to-base offset is represented separately and is not included in d₁.
+The operational joint limits are ±6.28319 rad for joints 1, 3, 5, 6, and 7, and [−1.22173, 3.14159] rad for joints 2 and 4. The equivalent DH chain was checked against the MJCF chain over 10,000 configurations sampled within these limits; the observed differences remained at floating-point precision.
+B. DLS Solver and Evaluation Protocol
+B.1. Pose Error and DLS Formulation
+At waypoint k, the desired pose and the current pose are expressed in the MuJoCo world frame used by the geometric Jacobian. The translational error is
+
+(7)
+The orientation error is the world-frame logarithmic error on SO(3):
+
+(8)
+where the vee operator maps a skew-symmetric matrix to its axial vector. The complete pose-error vector is
+
+(9)
+Using W = diag(1, 1, 1, 0.2, 0.2, 0.2), the locked weighted DLS update is obtained from (Buss & Kim, 2005; Wang et al., 2021)
+
+(10)
+Here, J has size 6 × 7, I₇ is the 7 × 7 identity matrix, and Δq is a seven-dimensional joint increment. The world-frame orientation error is consistent with the world-frame Jacobian. The orientation weight 0.2 is a fixed solver parameter; it is not derived from a robot characteristic length. The damping term limits amplification in poorly conditioned directions, although larger damping can reduce convergence speed.
+B.2. Locked DLS Configuration
+All experiments use the immutable cand_D_pure_dls configuration recorded in the project source. Let the smallest singular value of J be compared with the locked threshold 0.03. Adaptive damping is computed as
+
+
+(11)
+where r is clipped to at most one, the minimum damping is 0.0001, and the maximum damping is 0.2. This expression is equivalent to the two-branch locked schedule and increases the damping as the smallest singular value approaches zero. The verified configuration is summarized in Table 2.
+Parameter
+Value
+Damping mode
+Adaptive
+Position / orientation weights
+1.0 / 0.2
+Damping range
+0.0001–0.2
+Singularity threshold
+0.03
+Maximum joint step
+0.10 rad
+Maximum iterations (full DLS)
+300
+Step scale
+1.0
+Operational-limit clipping
+Enabled after violation
+Joint-limit avoidance / null-space gain
+Disabled / 0.0
+Stagnation window / minimum relative improvement
+5 / 0.001
+Full-solve convergence tolerances
+0.001 m and 1°
+Table 2. Locked DLS solver parameters
+Each DLS update is multiplied by the step scale 1.0 and clipped elementwise to ±0.10 rad. Operational limits are enforced only after a post-step violation is detected. Joint-limit avoidance and null-space centering are disabled. For the pure-DLS baseline, the same update is iterated until convergence, stagnation, the 300-iteration limit, or a numerical or target-validation failure. In MPDIK, exactly one locked DLS update is applied per policy cycle. The full-solve internal convergence thresholds are 0.001 m and 1°; these are distinct from the reporting thresholds in B.4 and the MPDIK task-completion condition defined in Section C.
+B.3. Sequential Waypoint Execution
+Each trajectory contains 400 ordered target poses. For the pure-DLS warm-start protocol, the seed is
+
+(12)
+After a successful pure-DLS solve, q_prop is the converged solution. After an ordinary failure, the recovery rule first uses the finite partial solution returned by the solver; if it is non-finite, the most recent successful solution is used, and if neither is available, the trial initial configuration is restored. The cold-start protocol is
+
+(13)
+Warm-starting uses waypoint continuity, whereas cold-starting removes this benefit and isolates sensitivity to the trial initial configuration. For MPDIK trajectory execution, each waypoint is treated as a multi-cycle target. A successful final state initializes the next waypoint. After a timeout, recovery uses the most recent successful state and otherwise returns to the trial initial configuration. A failed waypoint does not terminate the remaining trajectory.
+B.4. Evaluation Criteria
+At each waypoint, the desired pose is compared with the pose achieved by forward kinematics. The Cartesian position error is
+
+(14)
+The orientation error is the geodesic angular difference between the desired and achieved rotation matrices:
+
+(15)
+The clipping operation restricts the inverse-cosine argument to [−1, 1]. Under the standard reporting criterion, waypoint success is
+
+(16)
+The waypoint success rate is the fraction of evaluated waypoints that satisfy both thresholds. The same pose-error definitions and standard reporting thresholds are applied to pure DLS and MPDIK. These reporting thresholds are distinct from method-specific internal stopping conditions.
+C. MULTISTEP PPO-DLS INVERSE KINEMATICS ALGORITHMS
+C.1. Deep Reinforcement Learning 
+Deep Reinforcement Learning (DRL) is a deep neural network using reinforcement learning framework, shown in Figure 3, which the agent improves the action through interaction with the environment. The environment includes reward and punishment functions, environmental observation parameters, and target update strategies. The agent repeatedly interacts with the environment by recieving its current state, observations, and a reward from the environment, selecting action based on the policy. The policy of the agent is a deep neural network, it allows the agent preceives high-dimension inputs and provides optimize high-dimension continuous action outputs. In this study, the DRL methode is employed to improve , for the DLS Algorithm,  enabling it to obtain a more accurate inverse-kinematics solution. 
+
+Figure 3. The Reinforcement Learning Framework
+The policy input of the agent is the 18-dimensional observation vector  (17) shown in Table 3. Each joint angle  (18) and action for each joint angle  (19) are normalized to the range  to ensure consistent data scaling during policy computation. The normalized distance error  (20) and The normalized orientaion error  (21) informs the policy of the current positional deviation from the target, enabling it to generate joint actions that progressively move the end effector toward the desired waypoint. The fator  and  in (20) and (21) are adopted from [6] because KR810 model has the same configuration with Franka Emika Panda Robot Mode in [6]. The maxinum number of steps for reaching the target to get reward is 1000, so that the target_step  is defined as (22). If the target remains unsolved after the 1000-cycle, a penality overrides the reward, setting reward to . The binary initial-state  is set to  when the trajectory starts from the initial waypoint, helping the policy distinguish an initialized state from a normal tracking state. The reward function follows the formulation presented in report [6].
+
+(17)
+
+(18)
+
+(19)
+Note: At each environment reset, the previous action is initialized as the seven-dimensional zero vector.
+
+(20)
+
+(21)
+
+
+
+(22)
+
+(23)
+Parameter
+Description
+angles[0]
+Current joint angle of KR810 joint 1.
+angles[1]
+Current joint angle of KR810 joint 2.
+angles[2]
+Current joint angle of KR810 joint 3.
+angles[3]
+Current joint angle of KR810 joint 4.
+angles[4]
+Current joint angle of KR810 joint 5.
+angles[5]
+Current joint angle of KR810 joint 6.
+angles[6]
+Current joint angle of KR810 joint 7.
+previous_action[0]
+Previous PPO joint 1-target action.
+previous_action[1]
+Previous PPO joint 2-target action.
+previous_action[2]
+Previous PPO joint 3-target action.
+previous_action[3]
+Previous PPO joint 4-target action.
+previous_action[4]
+Previous PPO joint 5-target action.
+previous_action[5]
+Previous PPO joint 6-target action.
+previous_action[6]
+Previous PPO joint 7-target action.
+distance_error
+Euclidean distance between the desired target position and the current end-effector position.
+orientation_error
+Cosine-distance orientation error between the desired target orientation and the current end-effector orientation.
+target_step
+The number of PPO–DLS cycles already performed for the current target pose.
+is_initial_state
+Binary initial-state 
+Table 3. Environmental observation parameter table.
+C.2. Multistep PPO-DLS Inverse Kinematics Algorithm
+ The DRL model, with the parameter shown in Table 4, update the policy () weights and bias () through backpropagating the gradient of the total loss. A major limitation of conventional DRL training is that excessively large policy updates can abruptly change the action distribution, leading to unstable learning, large performance fluctuations, and policy collapse. Therefore, we apply the Proximal Policy Optimization (PPO) algorithm to address this problem. The PPO algorithm multiplies the probability ratio , defined as (24), between the updated and previous policies by the general advantage estimate (GAE) , defind as (25), to increase the probability of actions that perform better than expected and decrease the probability of poorer actions. Moreover, the clipping mechanism of PPO algorithm limits this ratio in range to prevent excessively large policy updates and improving training stability. The policy-loss PPO algorithm is defined as (26).
+
+(24)
+
+(25)
+Note: 
+The advantage   is temporal-difference error at t.
+
+(26)
+For each trajectory, the agent solves 200 waypoints as 200 ordered target poses are processed sequentially from the first to the final waypoint. At waypoint , the PPO agent receives an 18-dimensional observation containing the normalized joint angles, previous action, position error, orientation error, normalized step count, and an initial-state indicator. The policy outputs a seven-dimensional action in the range , which is mapped to an absolute joint configuration within the KR810 joint limits. The end-effector position and orientation errors are then calculated. If both errors satisfy the target pose thresholds – position error is no greater than 0.1 mm and the orientation error is no greater than , the waypoint is considered successfully completed and the DLS stage is skipped. Otherwise, the PPO-generated configuration is used as the initial value for an adaptive DLS update, after which the final errors and reward are evaluated. If the waypoint remains incomplete, the resulting joint configuration becomes the current state for the next PPO-DLS step, and the process is repeated. The final joint configuration of a successful waypoint is retained as the initial configuration for waypoint , thereby maintaining motion continuity along the trajectory. The trajectory is completed after all ordered waypoints have been processed. This sequential multistep procedure is referred to as the Multistep PPO-DLS trajectory inverse-kinematics Algorithm 1.
+Parameter
+Value
+batch_size
+1024
+n_steps
+512
+n_epochs
+3
+hidden_layer
+[512, 512]
+learning_rate
+
+ent_coef
+0.001
+clip_range
+0.3
+gae_lamda
+0.99
+gamma
+0.99
+Table 4. Parameter
+
+Initialize the PPO-Clip DRL policy parameter
+Initialize the KR810 robot model
+Initialize the position and orientation thresholds 
+
+for each trajectory do
+Load the ordered waypoints , … , 
+ 
+
+for waypoint k = 0 to 199 do
+Load waypoints 
+Initialize Minimum Distance Error = 0.85 
+Initialize Minimum Orientation Error = 2.0
+Initialize previous_action = 0⁷
+Initialize target_step = 0
+Initialize waypoint_completed = false
+
+while target_step t < 1000 and waypoint_completed = false do
+
+observation  = input PPO-Clip policy
+
+The PPO-Clip policy outputs:
+Action = [, , , ,  , , , ]
+
+New joint angles: 
+
+
+Agent updates  
+Calculate the position and orientation errors
+
+if the errors ≤ position and orientation thresholds then
+waypoint_completed = true
+
+end if
+
+if the errors > position and orientation thresholds then
+Adaptive DLS uses  to calculate 
+new joint angles: 
+end if
+
+Agent updates  
+Calculate the position and orientation errors
+Calculate the reward
+Update Minimum Distance Error, Minimum Orientation Error
+Target_step +=1
+
+if the errors ≤ position and orientation thresholds then
+waypoint_completed = true
+= 
+end if
+
+if the errors > position and orientation thresholds then
+Update observations .
+end if
+
+if target_step =1000 then
+Reward = −3
+= 
+end if
+
+end while
+end for
+end for
+
+Algorithm 1. Pseudocode Multistep PPO-DLS Inverse Kinematics algorithm
+
+III. RESULTS
+IV. Conclusion
+
+
+
+REFERENCES
+

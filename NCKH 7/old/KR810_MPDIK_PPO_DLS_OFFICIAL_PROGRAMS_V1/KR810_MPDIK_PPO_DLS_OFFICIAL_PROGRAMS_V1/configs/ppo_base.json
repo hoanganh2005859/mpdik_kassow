@@ -1,0 +1,36 @@
+{
+  "_status": "engineering_default",
+  "_note": "PPO hyperparameters for the shared SR-PPO-DLS actor-critic. Every value here is a bring-up default chosen for stability on a bounded 7-D residual action, NOT a tuned or validated optimum. No TPE/grid search has been run. The network is [256,256] for both heads with Tanh, which is the Stable-Baselines3 continuous-control convention and keeps the actor's pre-squash output well-scaled against an action space locked to [-1,1].",
+  "schema_version": "ppo-v1.0.0",
+  "method_version": "0.2.0-core",
+  "dimensions": {
+    "observation_dim": 62,
+    "action_dim": 7
+  },
+  "ppo": {
+    "learning_rate": 0.0003,
+    "n_steps": 2048,
+    "batch_size": 64,
+    "n_epochs": 10,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "clip_range_vf": null,
+    "ent_coef": 0.0,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "target_kl": null,
+    "normalize_advantage": true,
+    "seed": 42,
+    "device": "cpu"
+  },
+  "policy": {
+    "_note": "One shared policy for both initialization and tracking. The mode is observation index 61 (is_trial_start), not a second network. Recurrent, multi-agent and dual-policy variants are rejected by the config validator.",
+    "policy_class": "MlpPolicy",
+    "actor_hidden_layers": [256, 256],
+    "critic_hidden_layers": [256, 256],
+    "activation": "tanh",
+    "ortho_init": true,
+    "log_std_init": 0.0
+  }
+}

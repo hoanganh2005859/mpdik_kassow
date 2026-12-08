@@ -1,0 +1,15 @@
+{
+  "_status": "engineering_default",
+  "_note": "Placeholder created by Session 4A so that the Kaggle notebook's validation cell (Cell 13) and srpdik.cli.train_multiseed's RUN_VALIDATION path have something to check for existence and status before ever touching the validation split. This file intentionally does NOT define a real validation protocol -- HANDOFF.md's 'next phase' list still records 'paired lexicographic checkpoint ranking with bootstrap confidence intervals... needs validation-split evidence' and 'validation-split confirmation protocol' as pending work for a later session. Until status below is changed to 'ready' by that future session (with a real protocol defined), RUN_VALIDATION=True must refuse rather than proceed.",
+  "schema_version": "validation-protocol-v0.0.0",
+  "method_version": "0.2.0-core",
+  "status": "not_yet_defined",
+  "allowed_statuses": ["not_yet_defined", "ready"],
+  "requires_before_ready": [
+    "a real paired lexicographic ranking protocol with bootstrap confidence intervals (design section 15), replacing the dev_lexicographic_v1 engineering rule",
+    "explicit sign-off that validation is being used for a single confirmation run of an already-locked config, never for tuning",
+    "confirmation that development-phase tuning (reward/safety/beta/tau/TPE search) is complete and frozen before validation is ever read",
+    "deterministic=True and frozen normalization enforced end-to-end, matching srpdik.data.split_guard's validation_authorized gate"
+  ],
+  "frozen_test_note": "validation and frozen_test are different splits. This protocol governs validation only. frozen_test remains unreachable by design in this project (srpdik.data.split_guard denies it unconditionally) and is out of scope for any session before a dedicated, ledger-gated Session 5."
+}

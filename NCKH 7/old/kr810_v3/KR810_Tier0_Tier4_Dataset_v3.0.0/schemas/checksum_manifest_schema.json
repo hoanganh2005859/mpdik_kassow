@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "checksum_manifest_schema.json",
+  "title": "Dataset v2 Checksum Manifest",
+  "description": "checksums/CHECKSUM_MANIFEST.json: SHA256 of every generated file, split into source/config fingerprint, generated-data checksum, and release-archive checksum categories (spec section N).",
+  "type": "object",
+  "required": [
+    "categories",
+    "status"
+  ],
+  "properties": {
+    "dataset_root_relative": {
+      "type": "boolean"
+    },
+    "categories": {
+      "type": "object",
+      "required": [
+        "source_config_fingerprint",
+        "generated_data_checksum",
+        "release_archive_checksum"
+      ],
+      "properties": {
+        "source_config_fingerprint": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "filename",
+              "sha256",
+              "file_size_bytes"
+            ],
+            "properties": {
+              "filename": {
+                "type": "string",
+                "description": "Path relative to the dataset_v2 root (never absolute).",
+                "minLength": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "file_size_bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "sample_count": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "generated_data_checksum": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "filename",
+              "sha256",
+              "file_size_bytes"
+            ],
+            "properties": {
+              "filename": {
+                "type": "string",
+                "description": "Path relative to the dataset_v2 root (never absolute).",
+                "minLength": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "file_size_bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "sample_count": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "release_archive_checksum": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "filename",
+              "sha256",
+              "file_size_bytes"
+            ],
+            "properties": {
+              "filename": {
+                "type": "string",
+                "description": "Path relative to the dataset_v2 root (never absolute).",
+                "minLength": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "file_size_bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "sample_count": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "status": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "additionalProperties": false
+}

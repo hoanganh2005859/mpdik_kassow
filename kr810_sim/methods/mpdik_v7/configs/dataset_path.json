@@ -1,0 +1,28 @@
+{
+  "dataset_name": "KR810_Frozen630_MPDIK_Dataset_v5.0.0",
+  "dataset_role": "fixed_mpdik_training_and_evaluation_task_set",
+  "default_dataset_directory_relative_path": "data_trajectory/KR810_Frozen630_MPDIK_Dataset_v5.0.0",
+  "default_npz_relative_path": "data_trajectory/KR810_Frozen630_MPDIK_Dataset_v5.0.0/frozen_trials_630.npz",
+  "manifest_relative_path": "data_trajectory/KR810_Frozen630_MPDIK_Dataset_v5.0.0/MANIFEST.json",
+  "checksums_relative_path": "data_trajectory/KR810_Frozen630_MPDIK_Dataset_v5.0.0/CHECKSUMS.sha256",
+  "number_of_trials": 630,
+  "waypoints_per_trial": 200,
+  "total_waypoints": 126000,
+  "quaternion_convention": "wxyz",
+  "allow_pickle": false,
+  "npz_filename": "frozen_trials_630.npz",
+  "dataset_bundled_in_package": true,
+  "dataset_selected_by_path": true,
+  "seed_is_dataset_selector": false,
+  "accepted_dataset_path_forms": [
+    "a direct path to frozen_trials_630.npz",
+    "a path to the extracted KR810_Frozen630_MPDIK_Dataset_v5.0.0 directory"
+  ],
+  "rejected_dataset_path_forms": [
+    "a Dataset V5 .zip archive (extract it first)",
+    "a seed, a run id, or any other non-path selector",
+    "a recursive / whole-drive search for a similarly named file"
+  ],
+  "path_resolution": "relative paths in this file are resolved against PACKAGE_ROOT (the directory containing train_mpdik.py), never against the current working directory",
+  "default_dataset_is_present": true
+}

@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "dataset_manifest_schema.json",
+  "title": "Dataset v2 Manifest",
+  "description": "Root DATASET_MANIFEST.json for a Dataset v2 root.",
+  "type": "object",
+  "required": [
+    "dataset_name",
+    "dataset_version",
+    "status",
+    "generated",
+    "frozen",
+    "scope"
+  ],
+  "properties": {
+    "dataset_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dataset_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generated": {
+      "type": "boolean",
+      "description": "Must be false until Tier 0-4 data has actually been generated."
+    },
+    "frozen": {
+      "type": "boolean",
+      "description": "Must be false until frozen_test has been locked per the frozen-test protocol."
+    },
+    "scope": {
+      "type": "object",
+      "required": [
+        "tiers_included",
+        "includes_dynamic_control",
+        "includes_ppo",
+        "includes_mpdik",
+        "includes_mappo"
+      ],
+      "properties": {
+        "tiers_included": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "includes_dynamic_control": {
+          "type": "boolean",
+          "const": false
+        },
+        "includes_ppo": {
+          "type": "boolean",
+          "const": false
+        },
+        "includes_mpdik": {
+          "type": "boolean",
+          "const": false
+        },
+        "includes_mappo": {
+          "type": "boolean",
+          "const": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "counts": {
+      "type": "object"
+    },
+    "pointers": {
+      "type": "object"
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

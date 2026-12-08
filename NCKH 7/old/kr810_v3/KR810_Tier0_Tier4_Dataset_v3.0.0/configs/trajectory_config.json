@@ -1,0 +1,262 @@
+{
+  "shapes": [
+    "line",
+    "circle",
+    "figure8",
+    "helix",
+    "free_form"
+  ],
+  "orientation_modes": [
+    "fixed",
+    "variable"
+  ],
+  "anchor_count": 36,
+  "total_core_trajectories": 360,
+  "canonical_waypoints_per_trajectory": 200,
+  "total_canonical_poses": 72000,
+  "trajectory_id_pattern": "core_{shape}_{orientation_mode}_{anchor_id}",
+  "dual_representation": "canonical (200 waypoints) + high-resolution source; canonical is resampled/subsampled from source, never independently regenerated",
+  "quaternion_order": "wxyz",
+  "duration_s": 10.0,
+  "time_scaling": "quintic",
+  "source_waypoint_count_nominal": 2001,
+  "source_waypoint_count_note": "[PROVISIONAL] (spec section 5): not locked by specs/DLS_DATASET_V2_SPEC.md; chosen as ~10x the V3 canonical count (>>200) so arc-length canonical resampling has a fine-grained source path to interpolate between; the source:canonical density ratio does not need to change from V2 because every core geometry formula is a uniform scaling about the anchor position, so relative arc-length fidelity is scale-invariant. Overridable via --source-waypoints for tests/smoke only, never for the locked 200-canonical-waypoint output.",
+  "orientation_rotation_angle_rad": 0.35,
+  "orientation_rotation_axis": [
+    0.0,
+    0.0,
+    1.0
+  ],
+  "orientation_rotation_note": "reused unchanged from v1's generators/generate_line_trajectory.py (and sibling shape generators) ROTATION_ANGLE_RAD/ROTATION_AXIS convention; scaled by the same scale factor as position geometry during the reachability scale search.",
+  "geometry": {
+    "line": {
+      "nominal_length_m": 0.12,
+      "closed_path": false
+    },
+    "circle": {
+      "nominal_radius_m": 0.045,
+      "closed_path": true
+    },
+    "figure8": {
+      "nominal_amplitude_a_m": 0.05,
+      "nominal_amplitude_b_m": 0.03,
+      "closed_path": true
+    },
+    "helix": {
+      "nominal_radius_m": 0.04,
+      "nominal_height_m": 0.08,
+      "closed_path": false
+    },
+    "free_form": {
+      "control_point_count": 5,
+      "endpoint_distance_m": 0.1,
+      "lateral_amplitude_m": 0.02,
+      "closed_path": false,
+      "spline_method": "scipy.interpolate.CubicSpline (not-a-knot), chord-length-parameterized control points",
+      "note": "control points are the anchor position (fixed start) plus deterministic seeded lateral offsets at interior points and a seeded endpoint direction -- different per anchor (seeded by anchor index under the core_trajectories component seed) but fully deterministic/reproducible; never plain per-waypoint random noise -- curvature comes from a smooth cubic spline through a handful of control points."
+    }
+  },
+  "closure_tolerance_position_m": 1e-06,
+  "closure_tolerance_orientation_rad": 1e-06,
+  "canonical_resampling_policy": {
+    "method": "arc-length-uniform resampling of the high-resolution source path",
+    "position_interpolation": "piecewise-linear interpolation between the two bracketing source waypoints, weighted by fractional arc-length position",
+    "orientation_interpolation": "SO(3) geodesic SLERP between the two bracketing source quaternions (kinematics/rotation_utils.py so3_log/so3_exp) -- never linear-interpolate-then-normalize",
+    "endpoint_policy": "first/last canonical waypoints are exactly the first/last source waypoints (arc length 0 and total)",
+    "source_parameter_mapping": "each canonical waypoint stores the interpolated source tau (normalized time/path parameter) it was resampled at"
+  },
+  "target_length_policy": {
+    "status": "locked",
+    "target_arc_length_m": 1.0,
+    "arc_length_tolerance_m": 0.0001,
+    "measured_on": "canonical (resampled) polyline, recomputed directly from target_position",
+    "method": "V3 [LOCKED, supersedes V2's scale_reduction_policy]: every core shape's position formula is a uniform geometric scaling about the anchor position -- p(s; scale) = anchor_position + scale * (p(s; 1.0) - anchor_position) for a fixed geometry alternative -- and dataset_v2.core_trajectory_generation.resample_canonical's bracketing-index/fraction computation is scale-invariant (source arc length and target arc lengths both scale by the same factor, so searchsorted indices and interpolation fractions are identical for any scale > 0). The CANONICAL arc length is therefore *exactly* linear in scale. For each geometry alternative, one reference build at scale=1.0 gives unit_length (the canonical arc length at that scale); the exact scale required to hit target_arc_length_m is then required_scale = target_arc_length_m / unit_length, computed once in closed form -- no scale search/shrink loop is needed or used. The path is then rebuilt at required_scale and strict reachability is checked at that single, exact scale.",
+    "no_shrinking": "there is no scale schedule and no minimum-scale floor: an alternative either achieves the exact target length reachably at its one required scale, or it does not. An alternative that fails is simply not selected -- the next alternative is tried, and if every alternative for an anchor fails, a different anchor from the same class is used (PROMPT_KR810_DATASET_V3.md section 3.1/4.3); the target length itself is never relaxed and no trajectory is ever accepted short."
+  },
+  "geometry_alternatives": {
+    "policy": "Phase 5.3 [LOCKED]: for each (anchor, shape, orientation_mode), EVERY alternative below is evaluated and the one achieving the LARGEST strictly-reachable scale wins. Alternatives change only the deterministic geometric basis (plane/axis/traversal/handedness/phase/template), never the nominal geometry magnitudes, and the same set is applied identically to development, validation and frozen_test. Phase 5.1 gave `line` six signed directions and `helix` six axis/travel-sign combinations, but left `circle`/`figure8` with only a plane basis (one traversal sense, one start phase, fixed lobe signs) and `free_form` with four same-rule templates. That asymmetry -- not the geometry and not the reachability criterion -- is why Phase 5.2's validation failures were exactly figure8 and free_form. Phase 5.3 completes the symmetry generically.",
+    "total_alternatives": {
+      "line": 6,
+      "circle": 12,
+      "figure8": 24,
+      "helix": 6,
+      "free_form": 8
+    },
+    "line": {
+      "direction_axes": [
+        "+x",
+        "-x",
+        "+y",
+        "-y",
+        "+z",
+        "-z"
+      ],
+      "note": "anchor end-effector local axes (world frame); v1 used '+x' only."
+    },
+    "circle": {
+      "plane_bases": [
+        [
+          "x",
+          "y"
+        ],
+        [
+          "y",
+          "z"
+        ],
+        [
+          "z",
+          "x"
+        ]
+      ],
+      "traversal_directions": [
+        "ccw",
+        "cw"
+      ],
+      "start_phases_rad": [
+        0.0,
+        3.141592653589793
+      ],
+      "note": "p(s) = c + r*cos(2*pi*s + phi)*u + sigma*r*sin(2*pi*s + phi)*v with c = p0 - r*(cos(phi)*u + sigma*sin(phi)*v), so the anchor pose is exactly the first waypoint for every alternative. sigma = +1 (ccw) / -1 (cw) reverses traversal; phi in {0, pi} places the circle centre on either side of the anchor. Further phases are omitted because they duplicate the geometry reachable by the other plane bases. 3 x 2 x 2 = 12."
+    },
+    "figure8": {
+      "plane_bases": [
+        [
+          "x",
+          "y"
+        ],
+        [
+          "y",
+          "z"
+        ],
+        [
+          "z",
+          "x"
+        ]
+      ],
+      "amplitude_signs": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          -1.0
+        ],
+        [
+          -1.0,
+          1.0
+        ],
+        [
+          -1.0,
+          -1.0
+        ]
+      ],
+      "axis_swaps": [
+        false,
+        true
+      ],
+      "note": "p(s) = c + sa*A*sin(2*pi*s)*e1 + sb*B*sin(4*pi*s)*e2 with c = p0 (both sine terms vanish at s=0, so the anchor pose is exactly the first waypoint). The four (sa, sb) sign pairs cover both lobe handedness AND traversal reversal: s -> 1-s maps to (-sa, -sb) exactly, so reversal is already inside this set and is not enumerated twice. axis_swap exchanges which basis axis carries the major amplitude A vs the minor B -- the nominal amplitudes 0.05/0.03 m are unchanged, only their assignment. 3 x 4 x 2 = 24."
+    },
+    "helix": {
+      "axis_bases": [
+        [
+          "x",
+          "y",
+          "z"
+        ],
+        [
+          "y",
+          "z",
+          "x"
+        ],
+        [
+          "z",
+          "x",
+          "y"
+        ]
+      ],
+      "height_signs": [
+        1.0,
+        -1.0
+      ],
+      "note": "(u, v, w) basis plus travel direction along w; v1 used ('x','y','z'), +1 only."
+    },
+    "free_form": {
+      "templates": [
+        {
+          "template_id": "ff0",
+          "departure_axis": "+x",
+          "mirror": false,
+          "seed_offset": 0
+        },
+        {
+          "template_id": "ff1",
+          "departure_axis": "-x",
+          "mirror": false,
+          "seed_offset": 1
+        },
+        {
+          "template_id": "ff2",
+          "departure_axis": "+y",
+          "mirror": false,
+          "seed_offset": 2
+        },
+        {
+          "template_id": "ff3",
+          "departure_axis": "-y",
+          "mirror": false,
+          "seed_offset": 3
+        },
+        {
+          "template_id": "ff4",
+          "departure_axis": "+z",
+          "mirror": false,
+          "seed_offset": 4
+        },
+        {
+          "template_id": "ff5",
+          "departure_axis": "-z",
+          "mirror": false,
+          "seed_offset": 5
+        },
+        {
+          "template_id": "ff6",
+          "departure_axis": "+x",
+          "mirror": true,
+          "seed_offset": 6
+        },
+        {
+          "template_id": "ff7",
+          "departure_axis": "+y",
+          "mirror": true,
+          "seed_offset": 7
+        }
+      ],
+      "note": "8 locked templates (was 4). Each is a smooth cubic spline through the configured number of control points, always starting exactly at the anchor pose, always inside the same nominal envelope (endpoint_distance_m, lateral_amplitude_m) and the same scale policy -- never per-waypoint noise. The templates span six departure directions (the anchor's signed local axes, giving horizontal / vertical / mixed workspace variants) plus two mirrored variants whose lateral offsets are reflected. Control points come from a seed derived from (master seed, core component tag, anchor id, seed_offset) and, for frozen_test, the frozen seed revision. No template is specific to any anchor."
+    }
+  },
+  "alternative_selection_policy": {
+    "status": "locked",
+    "procedure": "For each (anchor, shape, orientation_mode): enumerate every alternative from the locked set above; for each alternative compute required_scale in closed form (target_length_policy) and test strict source/canonical reachability at that one exact scale. Every alternative that is reachable achieves the same target arc length (within arc_length_tolerance_m) by construction, so scale is no longer a competition axis -- the winner is chosen by the tie-break order below. All alternatives are evaluated (never stops at the first reachable one) so the tie-break has the full reachable set to choose from.",
+    "tie_break_order": [
+      "achieves target_arc_length_m within arc_length_tolerance_m (required to be a candidate at all)",
+      "smallest strict position reconstruction error",
+      "fewest refinement/restart attempts (diagnostic only)",
+      "alternative_id lexical order"
+    ],
+    "forbidden_signals": [
+      "DLS baseline evaluation success",
+      "DLS solver iteration count",
+      "DLS solver runtime",
+      "frozen_test evaluation results"
+    ],
+    "rejection_reasons_recorded": true
+  },
+  "reachability_policy": {
+    "method": "sequential warm-started DLS (generators/_trajectory_common.py-equivalent logic, unchanged kinematics/DLS math) over the 200-waypoint canonical path, starting from the anchor's own q",
+    "fk_reconstruction_check": "each waypoint's stored position/orientation reconstruction error is solve_dls_until_converged's own FK(q_solution)-vs-target error (an independent FK evaluation, never assumed)",
+    "q_reference_storage": "stored per canonical waypoint (spec section 8 permits this); reference/provenance only, never implies a DLS baseline evaluation result",
+    "no_waypoint_dropped": true
+  },
+  "status": "counts_locked_generation_implemented"
+}

@@ -1,0 +1,48 @@
+{
+  "_status": "engineering_default",
+  "_note": "Full SR-PPO-DLS training run: the whole horizon ladder on the development split. Every value is a bring-up default, not a tuned or validated setting. The dataset root is deliberately absent -- it is always passed as --dataset-root. beta_init/beta_track are NOT duplicated here: configs/action.json is their single source of truth, and the loader re-asserts beta_init > beta_track when the run is assembled.",
+  "schema_version": "train-v1.0.0",
+  "method_version": "0.2.0-core",
+  "env_config": "base.json",
+  "ppo_config": "ppo_base.json",
+  "curriculum_config": "curriculum.json",
+  "run": {
+    "split": "development",
+    "n_envs": 1,
+    "total_timesteps": 2700000,
+    "seed": 42,
+    "device": "cpu"
+  },
+  "sampler": {
+    "_note": "initialization_episode_fraction is the run-level default; each curriculum stage may override it. Nothing in the sampling code hard-codes a mix.",
+    "initialization_episode_fraction": 0.3,
+    "max_burn_in_waypoints": 32,
+    "trajectory_limit": null,
+    "trial_limit": null,
+    "balance_difficulties": true,
+    "max_episode_failures": 32
+  },
+  "normalization": {
+    "_note": "exclude_indices are the locked binary observation flags: 57 = previous_standard_success, 61 = is_trial_start. Whitening them would turn a 0/1 indicator into a run-dependent real number and destroy the only feature the shared policy uses to distinguish its two modes.",
+    "enabled": true,
+    "clip_range": 10.0,
+    "epsilon": 1e-8,
+    "exclude_indices": [57, 61]
+  },
+  "evaluation": {
+    "_note": "Development-split only. A fixed episode set, deterministic actions, frozen statistics. Validation is never opened here and frozen_test is refused several layers below.",
+    "enabled": true,
+    "num_episodes": 24,
+    "horizon": 8,
+    "deterministic": true,
+    "seed": 4242,
+    "initialization_episode_fraction": 0.5
+  },
+  "checkpoint": {
+    "interval_steps": 50000,
+    "keep_last": 5
+  },
+  "logging": {
+    "log_step_records": true
+  }
+}

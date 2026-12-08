@@ -1,0 +1,24 @@
+{
+  "_status": "engineering_default",
+  "_note": "Top-level composition: which config file supplies each layer, plus the environment defaults shared by every preset. Dataset root is deliberately absent -- it is always supplied via --dataset-root (CLI) or an explicit constructor argument, never baked into a config.",
+  "schema_version": "base-v1.0.0",
+  "method_version": "0.2.0-core",
+  "components": {
+    "robot": "robot.json",
+    "dls_locked": "dls_locked.json",
+    "observation": "observation.json",
+    "action": "action.json",
+    "safety": "safety.json",
+    "reward": "reward.json"
+  },
+  "environment": {
+    "split": "development",
+    "training_mode": true,
+    "horizon": 8,
+    "episode_kind": "mixed",
+    "initialization_episode_ratio": 0.5,
+    "tracking_window_reset_strategy": "locked_dls_prefix_burn_in",
+    "max_burn_in_waypoints": 32,
+    "recovery_policy": "last_successful_then_trial_initial"
+  }
+}

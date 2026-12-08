@@ -1,0 +1,6 @@
+{
+  "name": "Kassow KR810",
+  "degrees_of_freedom": 7,
+  "simulation_engine": "MuJoCo",
+  "note": "Dataset v2 does not duplicate robot assets under its own root; generation reuses the repository's existing assets/kr810.xml and kinematics/ model loader unchanged."
+}

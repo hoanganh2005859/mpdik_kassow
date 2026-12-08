@@ -1,0 +1,41 @@
+{
+  "_note": "Ported snapshot of the locked pure-DLS candidate (cand_D_pure_dls) from mpdik_kassow/configs/srpdik/dls_locked.json. Immutable: SR-PPO-DLS never changes these values, the solver math, or its failure behavior. Only the seed handed to the solver differs between the pure-DLS baseline and the hybrid.",
+  "candidate_name": "cand_D_pure_dls",
+  "immutable": true,
+  "lock_format_version": "1.0.0",
+  "schema_version": "1.0.0",
+  "source_repository": "mpdik_kassow",
+  "source_snapshot_git_commit": "0c6dcf0768f2ff4f142ccf572a4518684846b183",
+  "source_snapshot_timestamp_utc": "2026-07-28T09:06:28+00:00",
+  "end_effector_site": "ee_site",
+  "pose_error_convention": "position_error = target_position - current_position (Euclidean, meters); orientation_error = Log(R_target @ R_current.T)^vee (SO(3) logarithm map, radians); full 6-vector ordering is [position_x, position_y, position_z, rotation_x, rotation_y, rotation_z]",
+  "pose_error_frame": "world (left/space frame)",
+  "jacobian_frame": "world (space frame); mujoco.mj_jacSite restricted to the resolved dof addresses of joint_1..joint_7",
+  "adaptive_damping_policy": "lambda(sigma_min) = lambda_min if sigma_min >= threshold, else lambda_max - (lambda_max - lambda_min) * (sigma_min / threshold)^2",
+  "clipping_policy": "clip_to_operational_limits = true; applied only after a joint-limit violation is detected post-step, never implicitly",
+  "joint_limit_policy": "joint_limit_avoidance = false, null_space_gain = 0.0 (cand_D_pure_dls isolates the pure DLS term)",
+  "stagnation_window": 5,
+  "minimum_relative_improvement": 0.001,
+  "coarse_standard_strict_thresholds": {
+    "coarse": { "position_m": 0.006, "orientation_deg": 5.0 },
+    "standard": { "position_m": 0.003, "orientation_deg": 2.0 },
+    "strict": { "position_m": 0.001, "orientation_deg": 1.0 }
+  },
+  "resolved_parameters": {
+    "clip_to_operational_limits": true,
+    "damping_mode": "adaptive",
+    "joint_limit_avoidance": false,
+    "lambda_default": 0.01,
+    "lambda_max": 0.2,
+    "lambda_min": 0.0001,
+    "max_iterations": 300,
+    "max_joint_step_rad": 0.1,
+    "null_space_gain": 0.0,
+    "orientation_success_threshold_deg": 1.0,
+    "orientation_weight": 0.2,
+    "position_success_threshold_m": 0.001,
+    "position_weight": 1.0,
+    "singularity_sigma_threshold": 0.03,
+    "step_scale": 1.0
+  }
+}

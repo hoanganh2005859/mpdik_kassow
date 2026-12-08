@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "srpdik"
+version = "0.1.0"
+description = "SR-PPO-DLS: safe residual PPO-guided seed correction for the locked pure-DLS KR810 IK solver"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "mujoco==3.10.0",
+    "gymnasium>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+# The Phase-1 stack (kinematics, locked DLS, dataset, environment) has no torch dependency, and
+# its tests skip the training suites when these are absent -- so PPO stays an explicit opt-in.
+training = ["torch>=2.4,<3", "stable-baselines3>=2.4,<3"]
+# srpdik.evaluation writes waypoint_results.parquet alongside the authoritative CSV. The CSV is
+# what every metric and gate is computed from, so a missing pyarrow degrades the export (the run
+# records a skip note) instead of failing -- but configs/evaluation/kaggle_runtime.json sets
+# export.include_parquet = true, so install this extra for a complete export.
+evaluation = ["pyarrow>=14"]
+
+[tool.setuptools.packages.find]
+include = ["srpdik*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["error::RuntimeWarning"]

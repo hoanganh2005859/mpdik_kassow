@@ -1,0 +1,72 @@
+{
+  "_status": "engineering_default",
+  "_note": "MPDIK V7 reward config (V7 spec section 4/5) -- a REWARD-ONLY revision of V6's configs/mpdik_reward_v6.json. total_reward = TCR_bounded + TPR_normalized + r_attempt + r_continuity, computed only for PPO rescue attempts (after that attempt's own full DLS solve) -- a baseline-success waypoint never produces a PPO reward or PPO transition, exactly as in V6. Every non-reward invariant (dataset, DLS solver, observation, action, PPO hyperparameters, failure-propagation policy, candidate ranking) is unchanged from V6; only this file's coefficients and the formula they parametrize changed.",
+  "_source_v6_file": "kr810_mpdik_v6/configs/mpdik_reward_v6.json",
+  "_threshold_source_of_truth": "configs/standard.json",
+  "_dls_max_iterations_source_of_truth": "configs/dls_locked.json resolved_parameters.max_iterations",
+  "method": "KR810-MPDIK-V7-REWARD-ONLY-DLS-FIRST-PPO-RESCUE-20D",
+  "position_threshold_m": 0.0001,
+  "orientation_threshold_deg": 0.1,
+
+  "success_base": 5.0,
+  "success_precision_bonus": 2.0,
+
+  "position_progress_weight": 1.0,
+  "orientation_progress_weight": 1.0,
+  "regression_damping": 0.25,
+  "progress_clip": 1.0,
+
+  "incomplete_attempt_penalty": -0.003,
+  "continuity_weight": 0.2,
+  "continuity_clip": 1.0,
+
+  "max_attempts": 1000,
+  "timeout_reward": -3.0,
+
+  "dls_max_iterations": 300,
+
+  "use_rmse_in_reward": false,
+  "use_late_penalty": false,
+  "use_fixed_initial_mde_moe": false,
+
+  "_formula": {
+    "ep": "distance_error_m / position_threshold_m -- normalized position error; ep == 1 means exactly at the 0.1 mm threshold",
+    "eo": "orientation_error_deg / orientation_threshold_deg -- normalized orientation error; eo == 1 means exactly at the 0.1 deg threshold",
+    "done": "ep <= 1 and eo <= 1 (the unchanged DLS success predicate, position_threshold_m / orientation_threshold_deg from configs/standard.json)",
+    "best_ep_init": "min(ep_start, ep_baseline) if the failed baseline result is finite, else ep_start alone -- ep_start/ep_baseline are the normalized position errors of q_waypoint_start and the failed DLS baseline's own final solution",
+    "best_eo_init": "min(eo_start, eo_baseline) if the failed baseline result is finite, else eo_start alone",
+    "position_progress": "(best_ep - ep) / max(best_ep, 1.0)",
+    "orientation_progress": "(best_eo - eo) / max(best_eo, 1.0)",
+    "shape(progress)": "clip(progress, 0, progress_clip) if progress >= 0, else regression_damping * clip(progress, -progress_clip, 0)",
+    "TPR_position": "position_progress_weight * shape(position_progress)",
+    "TPR_orientation": "orientation_progress_weight * shape(orientation_progress)",
+    "TPR_normalized": "TPR_position + TPR_orientation  (range [-0.5, 2.0])",
+    "best_update": "best_ep <- min(best_ep, ep); best_eo <- min(best_eo, eo); computed AFTER TPR, never before",
+    "E": "max(ep, eo)",
+    "TCR_bounded_success": "success_base + success_precision_bonus * (1 - clip(E, 0, 1))  (range [5.0, 7.0])",
+    "TCR_bounded_incomplete": "0.0",
+    "r_attempt": "0.0 if done else incomplete_attempt_penalty",
+    "joint_range": "max(q_max - q_min, 1e-8)",
+    "normalized_joint_delta": "(q_eval - q_waypoint_start) / joint_range",
+    "continuity_metric": "clip(sqrt(mean(normalized_joint_delta ** 2)), 0, continuity_clip)",
+    "r_continuity": "-continuity_weight * continuity_metric  (range [-0.2, 0])",
+    "total_reward": "TCR_bounded + TPR_normalized + r_attempt + r_continuity",
+    "timeout_at_max_attempts": {
+      "reward": "timeout_reward",
+      "note": "applies only when attempt_index >= max_attempts AND the attempt did not reach the completion standard; a successful final attempt keeps its success reward unchanged, never overridden by timeout_reward"
+    },
+    "non_finite": {
+      "note": "a non-finite PPO action or non-finite full-DLS result never updates q_current, best_ep/best_eo, or the candidate pool; the reward is computed from q_current's own (already finite, already-known-incomplete) errors against the target and q_eval = q_current, using the same formula. Every reward term is asserted finite before being returned."
+    }
+  },
+
+  "_deprecated_v6_keys_not_used_at_runtime": {
+    "incomplete_tcr": -0.003,
+    "success_scale": 1.0e6,
+    "orientation_weight": 0.425,
+    "proximity_divisor": 10.0,
+    "initial_mde": 0.85,
+    "initial_moe": 2.0,
+    "_note": "Recorded here only for backward audit against V6. None of these keys are read by srpdik.mpdik_config.load_mpdik_reward_config or srpdik.policy.mpdik_reward at runtime; the V7 loader rejects a config that still declares them under the meaning V6 gave them."
+  }
+}

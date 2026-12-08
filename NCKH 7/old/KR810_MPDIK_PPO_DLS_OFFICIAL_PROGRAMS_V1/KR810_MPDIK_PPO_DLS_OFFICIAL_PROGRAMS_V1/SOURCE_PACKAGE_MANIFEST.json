@@ -1,0 +1,898 @@
+{
+  "package_name": "KR810_MPDIK_PPO_DLS_OFFICIAL_PROGRAMS_V1",
+  "method": "MPDIK-PPO-DLS",
+  "method_version": "0.1.0-mpdik",
+  "observation_schema_version": "mpdik-18d-v1.0.0",
+  "action_semantics": "absolute_joint_target",
+  "reward_schema_version": "mpdik-paper-reward-v1.0.0",
+  "git_commit": "b46d3f70a8f61111adcb5a76b40214278169d00d",
+  "created_utc": "2026-08-01T03:55:32Z",
+  "file_count": 177,
+  "files": [
+    {
+      "path": "assets/kr810.xml",
+      "size_bytes": 4308,
+      "sha256": "b39637272dbb4bc2797e1203d3cc3d2fe75584c2c5c3d9d4f707533f76aae28e"
+    },
+    {
+      "path": "assets/meshes/a810/a810_Base.stl",
+      "size_bytes": 2987484,
+      "sha256": "aac9dc5e0a2d43668ecf5c6ef8d022ba9a8058c00c9c137e911c969d4c50e3de"
+    },
+    {
+      "path": "assets/meshes/a810/a810_Link2.stl",
+      "size_bytes": 3142984,
+      "sha256": "005c7b598de8a23b6d07b2eabfacbcf3ea1789a1272a734340484df54c76edbd"
+    },
+    {
+      "path": "assets/meshes/a810/a810_Link3.stl",
+      "size_bytes": 2885984,
+      "sha256": "e742b1d1bd1f5988ca3e69cb483ab595529d5347d1e289a29292231a4905d621"
+    },
+    {
+      "path": "assets/meshes/a810/a810_Link4.stl",
+      "size_bytes": 2919884,
+      "sha256": "38c756b2519967fdd6205ba2e1136cf193f175a77dc4f548dad0d60b12ae5917"
+    },
+    {
+      "path": "assets/meshes/a810/a810_Link5.stl",
+      "size_bytes": 3212084,
+      "sha256": "4b4fb5573580592d5d6dfaa240ddf19145f6267b6619fd6078dcb009c96578b6"
+    },
+    {
+      "path": "assets/meshes/a810/a810_Link6.stl",
+      "size_bytes": 1007184,
+      "sha256": "943343fb41fbda401b3806cbf24e937dd68d3b945ea937c40a846ddc1cfaa473"
+    },
+    {
+      "path": "assets/meshes/a810/a810_Link7.stl",
+      "size_bytes": 1009884,
+      "sha256": "1849a97d177c3bd482cc9571e3f3cf5ccb7c976451f4896f38d1fabef236a7c4"
+    },
+    {
+      "path": "assets/meshes/a810/a810_ToolIO.stl",
+      "size_bytes": 972184,
+      "sha256": "89dddf42d0bf6c9dc55e0c97935ca5c9a0bfd9cf5abb91fe34cd956005216422"
+    },
+    {
+      "path": "configs/action.json",
+      "size_bytes": 1072,
+      "sha256": "a7d9823b856391e6220956efb058beb89be245a6e4d4670cdfcbbfa0344174f8"
+    },
+    {
+      "path": "configs/base.json",
+      "size_bytes": 927,
+      "sha256": "de93cd7a64761310ab24cf56d80551ba71caed5d39492b0f4642d0cc86b8aa73"
+    },
+    {
+      "path": "configs/curriculum.json",
+      "size_bytes": 3493,
+      "sha256": "2d94ad2553f885014604d588eb3d6cb64a7fe8e3eb918b1d0d0014f8a6f3a0af"
+    },
+    {
+      "path": "configs/dls_locked.json",
+      "size_bytes": 2356,
+      "sha256": "1e04d59ada4e00dba5fdcf559aa0e4fa5a5441baa1b462c7dcb9faf58bb61d93"
+    },
+    {
+      "path": "configs/kaggle_curriculum.json",
+      "size_bytes": 3690,
+      "sha256": "97f5183495875c2749216fbe8af1f37307537c807a5a966e4762e664963f4af6"
+    },
+    {
+      "path": "configs/kaggle_runtime.json",
+      "size_bytes": 1950,
+      "sha256": "698874bd44f3d3105a02dbe7e3a216956acba95369ae79521ce2507a14c589d5"
+    },
+    {
+      "path": "configs/mpdik_action_absolute.json",
+      "size_bytes": 491,
+      "sha256": "36549b0e18afabd6935b504ef02c4d1718ed408379f9a6668f980641de1ef487"
+    },
+    {
+      "path": "configs/mpdik_env.json",
+      "size_bytes": 444,
+      "sha256": "57db08cb5c92e1993870c6ce5b4b8158e66757326f11eec8f687a603a755d3d8"
+    },
+    {
+      "path": "configs/mpdik_observation_18d.json",
+      "size_bytes": 855,
+      "sha256": "ddc23dff044dfdf702d4e18aa9ac577665234631b59f42fedce00f82ad1b808d"
+    },
+    {
+      "path": "configs/mpdik_ppo_paper.json",
+      "size_bytes": 817,
+      "sha256": "0b1edbeaf6d0c9adfdf2efff6cf64e4429e0850949de418ec8cb1c18c86234cc"
+    },
+    {
+      "path": "configs/mpdik_reward_paper.json",
+      "size_bytes": 592,
+      "sha256": "21a61ccda1b658db91c743ef0fd552be779a81a625a27cc1645eba5bc3ad6f56"
+    },
+    {
+      "path": "configs/mpdik_train_600k.json",
+      "size_bytes": 850,
+      "sha256": "566d6189e576edf6ca5a7539706d01fe085eb9bc8caaeb7517fdf7adccb6289b"
+    },
+    {
+      "path": "configs/observation.json",
+      "size_bytes": 2469,
+      "sha256": "1dc4ec307255befa114b74be018d001ae921d573413b2ec43adf817d1f1314df"
+    },
+    {
+      "path": "configs/ppo_base.json",
+      "size_bytes": 1414,
+      "sha256": "c122e2c79b4e7d761e0460789e85203673bdfd8aed5fb40e9584a03d5e407c78"
+    },
+    {
+      "path": "configs/ppo_dev_candidate.json",
+      "size_bytes": 4501,
+      "sha256": "5cd92710459feb9cb8b5ca01186a2b063bce7e7c03bb873c4a90af95cdfefee2"
+    },
+    {
+      "path": "configs/ppo_kaggle_locked.json",
+      "size_bytes": 2863,
+      "sha256": "118182023ed1c22dd14fc800c0985343efe3945aa0f530e6e331851dd7811425"
+    },
+    {
+      "path": "configs/ppo_kaggle_locked_manifest.json",
+      "size_bytes": 2598,
+      "sha256": "c63183cb05e0506a4c8456126780fa0ca09b6f390f4160d0b48933a4aa0c8dbf"
+    },
+    {
+      "path": "configs/ppo_smoke.json",
+      "size_bytes": 3425,
+      "sha256": "980b6f0c7134c55352c14e1f68d5b13dc87054543edea7608d9413bf1ec98268"
+    },
+    {
+      "path": "configs/ppo_sweep_base.json",
+      "size_bytes": 2781,
+      "sha256": "484cbc397617d20c7a672553181b4613ded672f5263f82ef9ab983645a8cee81"
+    },
+    {
+      "path": "configs/reward.json",
+      "size_bytes": 1541,
+      "sha256": "b960b151364d81f8e818e8d9817f504bd978f365f3320038886d89f1ab9b9788"
+    },
+    {
+      "path": "configs/robot.json",
+      "size_bytes": 1251,
+      "sha256": "906945d7d5870d9f697502bd8e136e925ab9558a9c89d1a7f74c8289c9be99f0"
+    },
+    {
+      "path": "configs/safety.json",
+      "size_bytes": 1263,
+      "sha256": "b8bc222bad3386f137c3da3b0a9138556014a48fab4d2dea2b9e025e59da5920"
+    },
+    {
+      "path": "configs/smoke_env.json",
+      "size_bytes": 855,
+      "sha256": "856c51fe324b4e4f2cfc626ec7eab8302083e62c6d991d53e6b44d6b5bd2dabd"
+    },
+    {
+      "path": "configs/train.json",
+      "size_bytes": 2025,
+      "sha256": "cc766309f7924b76bcb6ed713c07ee14b226714a9dfe110d75c707f61e038428"
+    },
+    {
+      "path": "configs/VALIDATION_PROTOCOL.json",
+      "size_bytes": 1816,
+      "sha256": "be9593023393559fcd5b71be48b8746ac974e8a6ea8cf8bc88db79fac2f6af4b"
+    },
+    {
+      "path": "pyproject.toml",
+      "size_bytes": 1190,
+      "sha256": "7d76d5c25435f71703f3dce140ff9461532b595784187e2f4875c98f143a38c1"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 5960,
+      "sha256": "d25467d22b18067206a27e098b23ad06faaf97e0f859beb6668cd920cfdbbfea"
+    },
+    {
+      "path": "README_MPDIK_KR810.md",
+      "size_bytes": 6880,
+      "sha256": "5e4b0c64987b54498d713da3b243e065ee8e5a995438c95281db355bbb38913c"
+    },
+    {
+      "path": "reports/MPDIK_IMPLEMENTATION_AUDIT.md",
+      "size_bytes": 7886,
+      "sha256": "160d6ad79523a7f2e5edc3e537159ba8ecd1ba790c39595eb3533358de2c7537"
+    },
+    {
+      "path": "reports/PACKAGE_CONTENTS_MPDIK.md",
+      "size_bytes": 4388,
+      "sha256": "cbe1bbe71ba56a429a642315585bd8938607430b9b413e26725e3dd053dd683d"
+    },
+    {
+      "path": "reports/PAPER_COMPATIBILITY_NOTES.md",
+      "size_bytes": 5051,
+      "sha256": "2a05a724a56aea82e23d061c362e06d443b106d53f6886b7ff46f0c1ba31f03d"
+    },
+    {
+      "path": "reports/SOURCE_AUDIT_BEFORE_MPDIK.md",
+      "size_bytes": 11302,
+      "sha256": "e6bdd6754775c5d7b32d972781a6180bd2982d1a33aa56f66e034fac0e3ea13b"
+    },
+    {
+      "path": "reports/TEST_RESULTS_MPDIK.md",
+      "size_bytes": 8639,
+      "sha256": "109c8cc3aa1ca57b028de0902c52f523ca17f6dc7bb3406d131a670c165d2157"
+    },
+    {
+      "path": "requirements.txt",
+      "size_bytes": 817,
+      "sha256": "dc3ec92d1d96a943b119f877a64e82909450e6d93ea62a0037e8759c21d6550f"
+    },
+    {
+      "path": "scripts/build_mpdik_package.py",
+      "size_bytes": 5729,
+      "sha256": "f863474fa56bba9f1d81e90a053af4e7117f948b0d851f36c49073a1b04461c4"
+    },
+    {
+      "path": "scripts/windows/01_preflight_mpdik.bat",
+      "size_bytes": 1522,
+      "sha256": "6d731134527fdaaddf56afc65aaa609a1dc68aaf1841ada21056606e9366a992"
+    },
+    {
+      "path": "scripts/windows/02_train_mpdik_600k.bat",
+      "size_bytes": 931,
+      "sha256": "249996c2e523021cd285575634f3603a6b70eac964b525059181a203bd9506bb"
+    },
+    {
+      "path": "scripts/windows/03_evaluate_point_ik_validation.bat",
+      "size_bytes": 1011,
+      "sha256": "f1e6777cd9078269fcbc1dc05ac88fea1e12a8f7309f2d731becc4dcd0259ce7"
+    },
+    {
+      "path": "scripts/windows/04_evaluate_trajectory_validation.bat",
+      "size_bytes": 1057,
+      "sha256": "454fa3a957f270d75aefd81020ab654b0b38dd07c7441b74839920daa0adfcdf"
+    },
+    {
+      "path": "scripts/windows/05_export_official_package.bat",
+      "size_bytes": 515,
+      "sha256": "49c484fd93b9fd8b7fff08f6ab72e38a05593d1b7f91e148a1bff073aceadb6f"
+    },
+    {
+      "path": "scripts/windows/_env.bat",
+      "size_bytes": 1104,
+      "sha256": "d3087819aea19acccfc9da47e3f22f24c92e537203e0edfdcf3b2f64af82eee4"
+    },
+    {
+      "path": "srpdik/__init__.py",
+      "size_bytes": 783,
+      "sha256": "8ac5a2e44eef836bb0a0aaa766310792e9eab1a7f8464b87920b797d77d7c819"
+    },
+    {
+      "path": "srpdik/baseline/__init__.py",
+      "size_bytes": 216,
+      "sha256": "5df3cf98781ee1f990282151f2e0a72fc106d8102828b8e343c0a1b7e92366c8"
+    },
+    {
+      "path": "srpdik/baseline/cache.py",
+      "size_bytes": 13908,
+      "sha256": "4062662b34b0341c19762a220eb6d64a77aa58c4481ff0c69481a8d0e1074ec3"
+    },
+    {
+      "path": "srpdik/cli/__init__.py",
+      "size_bytes": 80,
+      "sha256": "1ae7c22a008363e40c35bf6fa0b5d686521464fcdc73d728c258499c35e2641e"
+    },
+    {
+      "path": "srpdik/cli/build_baseline_cache.py",
+      "size_bytes": 3767,
+      "sha256": "c9e14dd6fadaa684b0d534f8f843addb6dcc7fcea746a733b5a4c1e27f25ceb6"
+    },
+    {
+      "path": "srpdik/cli/evaluate_dataset_v2_model.py",
+      "size_bytes": 13364,
+      "sha256": "ee0793cff787810645cb01a7c8c9aed5535019fe609b898c680a472e6b265354"
+    },
+    {
+      "path": "srpdik/cli/evaluate_mpdik.py",
+      "size_bytes": 12679,
+      "sha256": "823b9d9a8ab1dc7c8e42e9904314ded5243d7f0b7cd47c8f6e053c16e994f12e"
+    },
+    {
+      "path": "srpdik/cli/evaluate_mpdik_trajectory.py",
+      "size_bytes": 11477,
+      "sha256": "140002791c35794135fe3a8ccc42d61bbc02dbde2bb455b681f7ed67da8b8858"
+    },
+    {
+      "path": "srpdik/cli/paired_eval.py",
+      "size_bytes": 5323,
+      "sha256": "b38bc237cea6bf39676795d1ca46f8cdd1683c2d649fc93437d8f6d3c4aecfdb"
+    },
+    {
+      "path": "srpdik/cli/preflight.py",
+      "size_bytes": 14593,
+      "sha256": "d64887ed187b430c02abb2456285655569266900d7b82f560f000efa306e6c3e"
+    },
+    {
+      "path": "srpdik/cli/sweep_log_std.py",
+      "size_bytes": 3704,
+      "sha256": "39c0c488baea30e10cbb2c2d2a3f895c7db3718646be0ef4def264f38ac77567"
+    },
+    {
+      "path": "srpdik/cli/train.py",
+      "size_bytes": 8468,
+      "sha256": "fb975a1267d65dd723b661823b043efd39e0c907ec72ce3a7b08d4eb894e2ef4"
+    },
+    {
+      "path": "srpdik/cli/train_mpdik.py",
+      "size_bytes": 5208,
+      "sha256": "29ac02fd82f2ee986203d1c2be3a3e1e857f52bdb00d0b069327aec67e50da0f"
+    },
+    {
+      "path": "srpdik/cli/train_multiseed.py",
+      "size_bytes": 8888,
+      "sha256": "3d4497efd8b8adbdc5c5a5059693890b6cda9bedf8497d9dbf25f48ff72297de"
+    },
+    {
+      "path": "srpdik/cli/train_preflight.py",
+      "size_bytes": 12993,
+      "sha256": "9691e07a439e12bbf03076ead0232e3782c73094b74efb62304bbe5d65c0e037"
+    },
+    {
+      "path": "srpdik/config.py",
+      "size_bytes": 19770,
+      "sha256": "3524c205e21207f0089303c61926489d0466d70592f350a4e2e635ac069bf257"
+    },
+    {
+      "path": "srpdik/constants.py",
+      "size_bytes": 1850,
+      "sha256": "3901ca74b99cf4ba9b1109f8fde5b8c1478490761b7f211351f04e32280776ef"
+    },
+    {
+      "path": "srpdik/data/__init__.py",
+      "size_bytes": 828,
+      "sha256": "dd558d32469ef7cd5dcb4f653d8165331875658901bec1cbd4d64afe89a8d258"
+    },
+    {
+      "path": "srpdik/data/dataset_v2.py",
+      "size_bytes": 14256,
+      "sha256": "0cda247a533c3b2ad81273f96e8b684128cc918b6d14c3d34b5f43e8c2a7d7a9"
+    },
+    {
+      "path": "srpdik/data/discovery.py",
+      "size_bytes": 6592,
+      "sha256": "97aeaab2b061cf02ef84299c6af84a2eba50f6717bfd5196ca82dfa8050e2ae6"
+    },
+    {
+      "path": "srpdik/data/point_ik_dataset.py",
+      "size_bytes": 7348,
+      "sha256": "feee61db89697d26309587b299b17a19ce3e04ee4a04e0708bb2edfd83870aa5"
+    },
+    {
+      "path": "srpdik/data/split_guard.py",
+      "size_bytes": 5066,
+      "sha256": "127fc6d12597a67c5c23954a50986f00c67ef6d26063df865aca5b990e1c4389"
+    },
+    {
+      "path": "srpdik/dls/__init__.py",
+      "size_bytes": 719,
+      "sha256": "c09b0d497cd2c98703e2d77332338f54a7a717fb88eabed1bc68687dbf4b3558"
+    },
+    {
+      "path": "srpdik/dls/locked_config.py",
+      "size_bytes": 5086,
+      "sha256": "eaa81fff183355eafff83116743a2d3757aa5bf9ca9c2a663cfd416f1d415765"
+    },
+    {
+      "path": "srpdik/dls/probe.py",
+      "size_bytes": 6941,
+      "sha256": "b3bdf7954231fc5bb03b1527158a3a24b51a8d85d3ce629b55c2e6c00195a177"
+    },
+    {
+      "path": "srpdik/dls/solver.py",
+      "size_bytes": 17759,
+      "sha256": "e4923ec910b3cb9d2fac73d18f092d796740d95a0e1675db3b9114ccf4dc3f10"
+    },
+    {
+      "path": "srpdik/dls/success_tiers.py",
+      "size_bytes": 1963,
+      "sha256": "7759c2db060c67b52e2f39f1d5764d1c050de7bd7a85c61838732f70b25bbe64"
+    },
+    {
+      "path": "srpdik/envs/__init__.py",
+      "size_bytes": 151,
+      "sha256": "da0205d54f496bfea8814f0096e5b5eb863b24e0f753719c549c3fc97f7a756b"
+    },
+    {
+      "path": "srpdik/envs/mpdik_ppo_dls_env.py",
+      "size_bytes": 24664,
+      "sha256": "465e9a08fa2c1c94871318502b588c5e4642ff187130606a1d624074cd3d2319"
+    },
+    {
+      "path": "srpdik/envs/recovery.py",
+      "size_bytes": 3539,
+      "sha256": "b3ce8291fa697ad9e711c2f2b1db63802ed8b4cbbe0341eb6402dd9736468910"
+    },
+    {
+      "path": "srpdik/envs/srppo_dls_env.py",
+      "size_bytes": 21190,
+      "sha256": "a34c90f9c3b96c48fe96bdb142f90ec2dc8408e173a0a9f5f76294905100eafb"
+    },
+    {
+      "path": "srpdik/evaluation/__init__.py",
+      "size_bytes": 1585,
+      "sha256": "03d2c070c128e1e45cfdb6c0169f95dbeaff8dfc4094e09d97c2d739e074f442"
+    },
+    {
+      "path": "srpdik/evaluation/artifact.py",
+      "size_bytes": 53921,
+      "sha256": "903a4aafe0245e33ffc9f3ba77b2ea4fb54de18edacd16bf84c2eb71ef7818f2"
+    },
+    {
+      "path": "srpdik/evaluation/benchmark.py",
+      "size_bytes": 14502,
+      "sha256": "8e3c5249e6864d464ba891258f60f563bcc20817df18d47876ef98a6beb8d9e2"
+    },
+    {
+      "path": "srpdik/evaluation/config.py",
+      "size_bytes": 26787,
+      "sha256": "1caabaace891c069f3d86176e2949d0e2f8c2ee809a15ee211b7765760c1bf69"
+    },
+    {
+      "path": "srpdik/evaluation/engine.py",
+      "size_bytes": 37389,
+      "sha256": "a56ee1b3322d4b2c10474a8fab50465a5681f4fb593ba6cf490fd813101c6cc9"
+    },
+    {
+      "path": "srpdik/evaluation/gates.py",
+      "size_bytes": 18602,
+      "sha256": "f1c417ff7b4f04a184fbe4f64d4a07419b9b7cd646c1ebbaeb22ace6d892f783"
+    },
+    {
+      "path": "srpdik/evaluation/metrics.py",
+      "size_bytes": 37891,
+      "sha256": "3109d411de357caa271d440aec565bd3c66e958af649c767b6c8da5b3b6a3a10"
+    },
+    {
+      "path": "srpdik/evaluation/outputs.py",
+      "size_bytes": 13012,
+      "sha256": "ccfbfded816443d1eff2f0a6918f023ae563cfc09f23bc2ac45ce085116806cd"
+    },
+    {
+      "path": "srpdik/evaluation/report.py",
+      "size_bytes": 28784,
+      "sha256": "a3dd4495b41815ebda7dd4316c895caaa899e618d7330151fc1ebf92839ce373"
+    },
+    {
+      "path": "srpdik/evaluation/runner.py",
+      "size_bytes": 24285,
+      "sha256": "259916ede6596936dffd39c2a91ff576b0ee019a7d1bf5227239f0a0d07aff13"
+    },
+    {
+      "path": "srpdik/evaluation/statistics.py",
+      "size_bytes": 20105,
+      "sha256": "1633c12730e14b51543538b58190ab896ef4b3321f0bc30ee7f25cfeb76e8c26"
+    },
+    {
+      "path": "srpdik/evaluation/success.py",
+      "size_bytes": 6769,
+      "sha256": "70dbbd7be16980693b72360a921abc546530bf5c8bd7a221efcbb6193b3e8d66"
+    },
+    {
+      "path": "srpdik/exceptions.py",
+      "size_bytes": 2574,
+      "sha256": "5e6be34d43a129efd59d26e6e35625a45fbdd472a54c6d30f1d68a8a4b78e0ed"
+    },
+    {
+      "path": "srpdik/features/__init__.py",
+      "size_bytes": 285,
+      "sha256": "7b5f71cee069a01024494756299149aa31b4fc27e087a4d7602b394a32652fa1"
+    },
+    {
+      "path": "srpdik/features/mpdik_observation.py",
+      "size_bytes": 6207,
+      "sha256": "4b53c0b39d0e96caeca1494ecfcc0cd14f1fcaa7a5d3a9640e94f01a89fb537e"
+    },
+    {
+      "path": "srpdik/features/observation.py",
+      "size_bytes": 16390,
+      "sha256": "01fe480c2b86f27f84b67ce6a1f5e6a1fd17cc365d49be33ce3001fb23fc99fe"
+    },
+    {
+      "path": "srpdik/kinematics/__init__.py",
+      "size_bytes": 413,
+      "sha256": "d1c9ca8b292c56cdd955e2d99cabfaf61656536d6179e1037b3b05cafdd7d275"
+    },
+    {
+      "path": "srpdik/kinematics/adaptive_damping.py",
+      "size_bytes": 1561,
+      "sha256": "8b2c782d8f01f65abd3133d726c6511a59b97d0e85d90393ac9a42a53cd18c18"
+    },
+    {
+      "path": "srpdik/kinematics/forward_kinematics.py",
+      "size_bytes": 2293,
+      "sha256": "2ee6db2136f971249201a2a1cb3403e5bbd01bb3be7ae0547b6251d22a10921b"
+    },
+    {
+      "path": "srpdik/kinematics/jacobian.py",
+      "size_bytes": 4410,
+      "sha256": "6483580c5ac49626b200276dd95c235bf700f6f6c7bead3dcecd2e56bb7913ee"
+    },
+    {
+      "path": "srpdik/kinematics/joint_limit_utils.py",
+      "size_bytes": 6171,
+      "sha256": "9d544ac3d18388a5d658a0237de3fcdc29ce9bc54c8af75cbe107f2bfcc8aafd"
+    },
+    {
+      "path": "srpdik/kinematics/model_loader.py",
+      "size_bytes": 7144,
+      "sha256": "65e4584c953abf11639a0ddeedcca4eb3e318ecaa25d02789bc49a1be0fcb424"
+    },
+    {
+      "path": "srpdik/kinematics/pose_error.py",
+      "size_bytes": 3307,
+      "sha256": "71637b4ff68b34b69d65eab5901e39b21a3339d2e18cc9fc36b0b386fed6cb94"
+    },
+    {
+      "path": "srpdik/kinematics/quaternion_utils.py",
+      "size_bytes": 3486,
+      "sha256": "cc8d1c97c48436e7b411f9d541b121d31efb0a5eff12ad5c1f0049726401d2f6"
+    },
+    {
+      "path": "srpdik/kinematics/rotation_utils.py",
+      "size_bytes": 5132,
+      "sha256": "fc155adff0dfd4f353f6dec675e96c55ac9025942701d72ab18cfcf432ecfa54"
+    },
+    {
+      "path": "srpdik/kinematics/singularity_metrics.py",
+      "size_bytes": 2040,
+      "sha256": "72cbbca84db03029578d293800d1b1d3119fc3305e44a345621ee7e3952069b9"
+    },
+    {
+      "path": "srpdik/mpdik_config.py",
+      "size_bytes": 19668,
+      "sha256": "8bc7669bf44c9be459794017bb42b7133377a1a649faffd3717a38594333e310"
+    },
+    {
+      "path": "srpdik/mpdik_constants.py",
+      "size_bytes": 3051,
+      "sha256": "954a855eb650b21987c3e57a4725da1de12a6d4ee14740ce390b7eb4a364af95"
+    },
+    {
+      "path": "srpdik/paths.py",
+      "size_bytes": 1652,
+      "sha256": "e6e6564b408b0183e34e3d1267b6a2bbfb8de46b6f0b436f00ed042e8d565edf"
+    },
+    {
+      "path": "srpdik/policy/__init__.py",
+      "size_bytes": 755,
+      "sha256": "008170b2772d41d7131c64a527e765fbcc9237d4eb34ca43635048e006765e68"
+    },
+    {
+      "path": "srpdik/policy/action_projection.py",
+      "size_bytes": 4635,
+      "sha256": "df9665f46abfb7408affcb9e7700a8bd5098a09e5cb9dafcf724ce015e97b2dd"
+    },
+    {
+      "path": "srpdik/policy/mpdik_action.py",
+      "size_bytes": 3141,
+      "sha256": "4cd454fa329976f85dbe75d3ab0b16f039678e1a72af672477830dccf301e335"
+    },
+    {
+      "path": "srpdik/policy/mpdik_reward.py",
+      "size_bytes": 7785,
+      "sha256": "529e71eb9cf620f57871a338bc87280be08593a41f2a88c4d62ec876731a32e8"
+    },
+    {
+      "path": "srpdik/policy/reward.py",
+      "size_bytes": 9949,
+      "sha256": "cf72131f16ae420dc9682f0059650e8b2e3af34a0969d9fa007feb5c72fc89f4"
+    },
+    {
+      "path": "srpdik/policy/safety_filter.py",
+      "size_bytes": 11824,
+      "sha256": "c9975771a8691f7655f8000b1c0b9930c13fffdcba026c493fd2487d76507f6b"
+    },
+    {
+      "path": "srpdik/training/__init__.py",
+      "size_bytes": 1019,
+      "sha256": "1bbd5f64c3137df5b6b3cb5e7a6fd19c583de15c931747a8a83b82aa6a904fed"
+    },
+    {
+      "path": "srpdik/training/action_diagnostics.py",
+      "size_bytes": 7441,
+      "sha256": "eebc4bd31d4ede2a254d723ee97f282042668234afb61c654f1ef8d9517bfc64"
+    },
+    {
+      "path": "srpdik/training/callbacks.py",
+      "size_bytes": 14979,
+      "sha256": "ed53d0f17c07f037702c5a475cb97fa9462b6fd03441d7286cecbe726152c079"
+    },
+    {
+      "path": "srpdik/training/candidate_selection.py",
+      "size_bytes": 5009,
+      "sha256": "9405d8e621ce1c7aec3a23fd291849753cf1ee13f79d6da538795a1875d8e0d7"
+    },
+    {
+      "path": "srpdik/training/checkpoint.py",
+      "size_bytes": 11171,
+      "sha256": "5077bbeca2c3360bc3d7455d82f05b9194ad31cd80b3fad12498dc0e250b8125"
+    },
+    {
+      "path": "srpdik/training/config.py",
+      "size_bytes": 33733,
+      "sha256": "e76e88eed7ab866e3eb5070bb4eb0453b57de017764d993554cfc4586d753b88"
+    },
+    {
+      "path": "srpdik/training/curriculum.py",
+      "size_bytes": 14082,
+      "sha256": "d793a2fa1563812b884ceb40662980218149c9ba29d0bee3686f42d4141005f8"
+    },
+    {
+      "path": "srpdik/training/env_factory.py",
+      "size_bytes": 6011,
+      "sha256": "44aae3e4c6fbdc91eb8708466808ba6c56225f99a1f46bf36ab1910ab3f85b2e"
+    },
+    {
+      "path": "srpdik/training/evaluation.py",
+      "size_bytes": 6932,
+      "sha256": "788085b5d56105c9b12a1d0cf3c0eae2e0acf9b08e00ee2c942a5980b1023821"
+    },
+    {
+      "path": "srpdik/training/exploration_sweep.py",
+      "size_bytes": 13924,
+      "sha256": "de3d1593398025e4a947ac1f4395ed576e7984933133380f23a84a7b1b128fe4"
+    },
+    {
+      "path": "srpdik/training/logging_io.py",
+      "size_bytes": 7054,
+      "sha256": "5ab4c7e9588d2d8ca610c92a1071fb1abb90f2fdfbde4ef24aa74a98376d0b23"
+    },
+    {
+      "path": "srpdik/training/metrics.py",
+      "size_bytes": 13629,
+      "sha256": "d3238414b3abee6a230706f66285e8844ce496e10e9aaa7161ae3f7c271b4f13"
+    },
+    {
+      "path": "srpdik/training/mpdik_checkpoint.py",
+      "size_bytes": 7574,
+      "sha256": "063bde42eee0d35c7d918f95f6db0779f5f7350bd16991f8aea6e0c60f0ab719"
+    },
+    {
+      "path": "srpdik/training/mpdik_ppo_factory.py",
+      "size_bytes": 4109,
+      "sha256": "815488b80311bc525c293e3b4da48e1f14103f08e434666a9ac458a9f9378c10"
+    },
+    {
+      "path": "srpdik/training/mpdik_trainer.py",
+      "size_bytes": 6132,
+      "sha256": "6613d9fa34beff49e1350431be7c356df498c2c03b3f0323f08160c09647398c"
+    },
+    {
+      "path": "srpdik/training/multiseed.py",
+      "size_bytes": 16148,
+      "sha256": "ab0680c67b34fdc9c43a8488dabf2f56d5ecef1ae1fcd092839a46e606668544"
+    },
+    {
+      "path": "srpdik/training/normalization.py",
+      "size_bytes": 14774,
+      "sha256": "596e01f5c96cd1a1cd9aea92805aab6c8fdc24fe59ec93343bdf1fe9bd9a86ae"
+    },
+    {
+      "path": "srpdik/training/paired_evaluation.py",
+      "size_bytes": 18157,
+      "sha256": "b14119817830211c7cde08fb7e751b363530d8a5b6aa6eafbd0389fc7f30c9f8"
+    },
+    {
+      "path": "srpdik/training/paired_evaluation_report.py",
+      "size_bytes": 4616,
+      "sha256": "10b98820877f0ff7a98963f0d670850b086b9e961c1d785cc5c2eb9128cf0b3b"
+    },
+    {
+      "path": "srpdik/training/ppo_factory.py",
+      "size_bytes": 6790,
+      "sha256": "a4e4a4e815c4bd44fa23694216512325d09133400554dad1c0806e87339002c3"
+    },
+    {
+      "path": "srpdik/training/run_state.py",
+      "size_bytes": 9916,
+      "sha256": "47f6e4a2b6a360f21b58666bd436662d138eeb8ce2b90b08996da155c2109527"
+    },
+    {
+      "path": "srpdik/training/sampler.py",
+      "size_bytes": 11966,
+      "sha256": "f9c0b229551b174d65286b7eb707cae024bc91519f9ef8c76a1ba558bc7ef237"
+    },
+    {
+      "path": "srpdik/training/trainer.py",
+      "size_bytes": 25954,
+      "sha256": "b07d41128bf9e7c66a0bdc11954900285a15c68e2585a8e38bceead472f9e86c"
+    },
+    {
+      "path": "srpdik/training/wrappers.py",
+      "size_bytes": 9313,
+      "sha256": "30366f34f902b3ad8a8114367ebda981dd8e3e7824f2e3743742efd083de2d52"
+    },
+    {
+      "path": "srpdik/utils/__init__.py",
+      "size_bytes": 88,
+      "sha256": "96a444cfcee7c457fbe4e14b81225d9e7b6f6fba01fe1d9d8d57319647e50062"
+    },
+    {
+      "path": "srpdik/utils/checksum.py",
+      "size_bytes": 1062,
+      "sha256": "4ef7d549da9f0f2a956d6ba16b229e74acd8fcdc118c08d8bbe210622088ad60"
+    },
+    {
+      "path": "srpdik/utils/json_io.py",
+      "size_bytes": 1428,
+      "sha256": "233a42bb8d158ca570cd74d767cf561ca2bceb23f4d6f83f5809a04a89aba421"
+    },
+    {
+      "path": "srpdik/utils/seeding.py",
+      "size_bytes": 1000,
+      "sha256": "4ade1ac45bd42cb8dc5cb68578f5fa3748ff541401c49807e56a928f23147ed9"
+    },
+    {
+      "path": "tests/conftest.py",
+      "size_bytes": 2372,
+      "sha256": "b9b966e4d7a93aafced652f84f60d2d624cb400dffd06e9154848d9e03072112"
+    },
+    {
+      "path": "tests/fixtures/dls_reference.json",
+      "size_bytes": 49054,
+      "sha256": "fadfc8a5353fe63d90908fed6717fe167c6a7a7abdbf43c26c77ad5ef40a106d"
+    },
+    {
+      "path": "tests/test_action_and_safety.py",
+      "size_bytes": 10647,
+      "sha256": "7855ea2b7d596d37160444ad591fa417815506300a1f31d78c53731368ec7061"
+    },
+    {
+      "path": "tests/test_action_diagnostics.py",
+      "size_bytes": 6621,
+      "sha256": "3f5efa4b7b8e49466f3ede6b2f20696f13d6f890aff1366b05b15f875a025ad5"
+    },
+    {
+      "path": "tests/test_baseline_cache.py",
+      "size_bytes": 6515,
+      "sha256": "e0e9d7cf552b10f81aec110c5fd44f559a6f007927e8613b9e38d3e72e445ff2"
+    },
+    {
+      "path": "tests/test_candidate_selection.py",
+      "size_bytes": 3507,
+      "sha256": "708e314acffb34a88a2933fa848686c02fc38b6c6b4276e592eded3e57776f85"
+    },
+    {
+      "path": "tests/test_checkpoint.py",
+      "size_bytes": 11077,
+      "sha256": "89149ee1316280b91a5c921db1c1a7d6c40292043d7f9284f13b891d711dab96"
+    },
+    {
+      "path": "tests/test_curriculum.py",
+      "size_bytes": 9506,
+      "sha256": "111c79211983a55c0019c2d17d870dbd7fdefe7d4660b0dffb4af40e6ab8c35e"
+    },
+    {
+      "path": "tests/test_dataset.py",
+      "size_bytes": 7027,
+      "sha256": "2320f56616c45cc3c62b85920cd9cba495094ed3c340348bcb9bbe65a091d554"
+    },
+    {
+      "path": "tests/test_dls_regression.py",
+      "size_bytes": 7928,
+      "sha256": "8428548368ce160ab9d4e531409e937501b07820c55c7533e1c7402b26c38ad9"
+    },
+    {
+      "path": "tests/test_environment.py",
+      "size_bytes": 11772,
+      "sha256": "06c68d36e2b922313fe7659a6e8f475d94882861a98821a9ec5db075d30c464e"
+    },
+    {
+      "path": "tests/test_exploration_sweep.py",
+      "size_bytes": 3118,
+      "sha256": "0fe0457f77ee0cc65bea0cdab6b44559d9df86595103de7ab67e033cb7b33b9a"
+    },
+    {
+      "path": "tests/test_independence.py",
+      "size_bytes": 3207,
+      "sha256": "364d7191bc336618c71de85d697921dafe2549a2b72e49c78aeab9eeb9583121"
+    },
+    {
+      "path": "tests/test_mpdik_action_absolute.py",
+      "size_bytes": 2531,
+      "sha256": "6a7134dbc83671b3c8d67c33bae605b96bc06d1b8a55eac456a7da9e4a3d7450"
+    },
+    {
+      "path": "tests/test_mpdik_checkpoint_compatibility.py",
+      "size_bytes": 4300,
+      "sha256": "c5818eb30fc78eb275a450e892674ab394ded180353e589aba5042dd348e8a2c"
+    },
+    {
+      "path": "tests/test_mpdik_config.py",
+      "size_bytes": 6037,
+      "sha256": "bde290f02d31a7f22b9cc94e9dfeb42d12de14a11136532360fe05b8ee62af87"
+    },
+    {
+      "path": "tests/test_mpdik_flag_semantics.py",
+      "size_bytes": 4395,
+      "sha256": "6857ef7abffabe6e8529d66357d6606375870775e4a597357a6f9c5b3b9ee07d"
+    },
+    {
+      "path": "tests/test_mpdik_observation_18d.py",
+      "size_bytes": 5173,
+      "sha256": "eae482219f3eaec6a355c22066e7653907ca93d383916725179dbcca68f017e1"
+    },
+    {
+      "path": "tests/test_mpdik_point_ik_env.py",
+      "size_bytes": 6873,
+      "sha256": "795a412306b0dfb1889c87deb44d332c7a526ff88617b893909fe6cd64e245f6"
+    },
+    {
+      "path": "tests/test_mpdik_reward_paper.py",
+      "size_bytes": 5756,
+      "sha256": "e92b6070a702c18298a8d6c43065e4f23ff714dfd31ffc92f38a4e8751507987"
+    },
+    {
+      "path": "tests/test_mpdik_step_order.py",
+      "size_bytes": 5071,
+      "sha256": "453d0a1c1170c9142608f1822bbd77cfb3ad69d014b5f33016135c08e99bbf0d"
+    },
+    {
+      "path": "tests/test_mpdik_trajectory_env.py",
+      "size_bytes": 5670,
+      "sha256": "2dabf4eb24c7c31ea2289c0ff6359166a5c5a1e54e00ef7462d11c3547ebb932"
+    },
+    {
+      "path": "tests/test_normalization.py",
+      "size_bytes": 9089,
+      "sha256": "5754b00848915bc2428b28022d9df5818abc279d07016e1893efce04712e6237"
+    },
+    {
+      "path": "tests/test_observation.py",
+      "size_bytes": 8696,
+      "sha256": "3c02aecfa80a21b5bb378f512c1ab8dcf8d7c5a1533ef446d6f0413729f11ea7"
+    },
+    {
+      "path": "tests/test_paired_evaluation.py",
+      "size_bytes": 7816,
+      "sha256": "dcebbf829b065d54ec524d3d9657168f6e90972117815f2b3f2ee24dafe0b09e"
+    },
+    {
+      "path": "tests/test_ppo_policy.py",
+      "size_bytes": 9808,
+      "sha256": "ad9abbd50ef3b76fe2c62beb65e417c3fef95c8da71b2297dc51b73d326dea87"
+    },
+    {
+      "path": "tests/test_preflight_cli.py",
+      "size_bytes": 2882,
+      "sha256": "41a1ab6248f7645d4b055c0799963e917959c4e09846315d817879ac655eed37"
+    },
+    {
+      "path": "tests/test_reward.py",
+      "size_bytes": 12110,
+      "sha256": "5ac2addd6e5ff975044ec1eeca19c33773d38f9338f608043328fa77ffc913c4"
+    },
+    {
+      "path": "tests/test_sampler.py",
+      "size_bytes": 8015,
+      "sha256": "257d3b082eefc61f5546ce817c25d262e6c1eb7b0afd4bffe7c6492f6dd59084"
+    },
+    {
+      "path": "tests/test_train_cli.py",
+      "size_bytes": 14615,
+      "sha256": "a18141c2b5ea546a071e06266050d6625fcc6670ddff4cad9e205969cf6ca4a3"
+    },
+    {
+      "path": "tests/test_training_config.py",
+      "size_bytes": 9829,
+      "sha256": "fd7865b920da770e576088db7f6d4fa019ebcf3b226b6b7ad1ed831ac27dec43"
+    },
+    {
+      "path": "tests/test_training_preflight.py",
+      "size_bytes": 5588,
+      "sha256": "09f46f4c006cb514c8af80bcc08bf377627121b5e4bf42c173d69e4cc2b8e347"
+    },
+    {
+      "path": "verify_source_package.py",
+      "size_bytes": 7921,
+      "sha256": "ee19226da06b0e3c8034b4f6323538546e6ccccdd94d6ef22b119a8cd3e2421b"
+    }
+  ]
+}

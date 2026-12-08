@@ -1,0 +1,49 @@
+{
+  "_status": "engineering_default",
+  "_note": "Session-4A Kaggle runtime defaults. This is the single source of truth for the notebook control panel (kaggle/KR810_SRPPO_DLS_Training.ipynb, cell 1) and for srpdik.cli.train_multiseed's own defaults -- neither hard-codes these numbers a second time. Safe-by-default: RUN_FULL_TRAINING and RUN_VALIDATION are false until a user deliberately flips them.",
+  "schema_version": "kaggle-runtime-v1.0.0",
+  "method_version": "0.2.0-core",
+  "control_panel_defaults": {
+    "RUN_INSTALL": true,
+    "RUN_PREFLIGHT": true,
+    "RUN_DRY_RUN": true,
+    "RUN_FULL_TRAINING": false,
+    "RUN_DEVELOPMENT_EVALUATION": true,
+    "RUN_VALIDATION": false,
+    "RUN_EXPORT": true,
+    "RESUME": true,
+    "SEEDS": [11, 22, 33],
+    "MAX_STAGE": 128,
+    "DEVICE": "auto",
+    "N_ENVS": 1,
+    "BUDGET_SCALE": 1.0,
+    "OUTPUT_ROOT": "/kaggle/working/srpdik_results"
+  },
+  "local_safety_caps": {
+    "_note": "srpdik.cli.train_multiseed refuses to run beyond these caps unless --allow-long-training is passed explicitly. Kaggle's own runner script (kaggle/run_kaggle_training.py) always passes --allow-long-training for a real training run; a bare local invocation does not.",
+    "max_local_timesteps": 128,
+    "max_local_seeds": 1,
+    "max_local_horizon": 8
+  },
+  "stage_budget_engineering_default": {
+    "h1": 8192,
+    "h8": 16384,
+    "h32": 32768,
+    "h128": 65536,
+    "h400": 131072
+  },
+  "n_envs_policy": {
+    "default": 1,
+    "raise_only_if": [
+      "environment isolation test passes",
+      "seed isolation test passes",
+      "no shared mutable state between envs",
+      "enough memory for N_ENVS copies of the model context"
+    ],
+    "never_auto_scale_to_cpu_count": true
+  },
+  "device_policy": {
+    "default": "auto",
+    "note": "the notebook must report the actually-selected torch device; a GPU is not assumed to meaningfully speed up the DLS solve, which dominates step time"
+  }
+}

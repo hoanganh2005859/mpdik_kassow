@@ -1,0 +1,370 @@
+{
+  "audit_timestamp_utc": "2026-08-07T15:48:00Z",
+  "dataset_identity": {
+    "name": "KR810_Frozen630_MPDIK_Dataset",
+    "version": "5.0.0",
+    "npz_filename": "frozen_trials_630.npz",
+    "npz_sha256_computed": "341de5139620fa68532789e70a9fdbab125414311228742a43a32fafe0e4f10f",
+    "npz_sha256_manifest": "341de5139620fa68532789e70a9fdbab125414311228742a43a32fafe0e4f10f",
+    "sha256_match": true,
+    "npz_path_found": "D:\\NCKH 7\\train\\trained\\kr810_mpdik_v6_train_eval\\data_trajectory\\KR810_Frozen630_MPDIK_Dataset_v5.0.0\\frozen_trials_630.npz",
+    "manifest_declared_path": "D:\\data\\hoang_anh\\mpdik_6\\KR810_Frozen630_MPDIK_Dataset_v5.0.0.zip"
+  },
+  "array_schema": {
+    "trial_index": {
+      "shape": [
+        630
+      ],
+      "dtype": "int32"
+    },
+    "q_initial": {
+      "shape": [
+        630,
+        7
+      ],
+      "dtype": "float64"
+    },
+    "target_position": {
+      "shape": [
+        630,
+        200,
+        3
+      ],
+      "dtype": "float64",
+      "unit": "m"
+    },
+    "target_quaternion_wxyz": {
+      "shape": [
+        630,
+        200,
+        4
+      ],
+      "dtype": "float64",
+      "convention": "wxyz_scalar_first"
+    }
+  },
+  "counts": {
+    "num_trials": 630,
+    "waypoints_per_trial": 200,
+    "total_waypoints": 126000,
+    "num_joints": 7,
+    "num_unique_source_trajectories": 210,
+    "num_start_variants_per_trajectory": 3,
+    "verification_630x200_eq_126000": true
+  },
+  "splits": {
+    "note": "Dataset V5 is a single flat frozen-test benchmark with no train/dev/val splits in the loader schema. Split constants in srpdik/constants.py are legacy PPO scaffolding, NOT used by run_dls_630.py."
+  },
+  "trajectory_families": {
+    "shape_families": {
+      "challenge": 270,
+      "circle": 72,
+      "figure8": 72,
+      "free_form": 72,
+      "helix": 72,
+      "line": 72
+    },
+    "unique_base_families": 32,
+    "base_family_names_sample": [
+      "challenge_frozen_test",
+      "core_circle_fixed_anchor_near_limit",
+      "core_circle_fixed_anchor_near_singular",
+      "core_circle_fixed_anchor_regular",
+      "core_circle_variable_anchor_near_limit",
+      "core_circle_variable_anchor_near_singular",
+      "core_circle_variable_anchor_regular",
+      "core_figure8_fixed_anchor_near_limit",
+      "core_figure8_fixed_anchor_near_limit_06_v1",
+      "core_figure8_fixed_anchor_near_singular"
+    ],
+    "starts_per_trajectory": 3,
+    "difficulty_subgroups": {
+      "challenge": 270,
+      "near_limit": 90,
+      "near_singular": 90,
+      "regular": 180
+    },
+    "start_variants": {
+      "a": 210,
+      "b": 210,
+      "c": 210
+    },
+    "naming_pattern": "<shape>_<anchor>_<difficulty>_NNN"
+  },
+  "trajectory_length_statistics": {
+    "computation": "polyline arc length L = sum ||p_{k+1} - p_k||_2 for k=0..198",
+    "unit": "m",
+    "min": 0.9999013106332862,
+    "max": 1.000099278251744,
+    "mean": 0.9999992618691407,
+    "median": 0.9999999999999999,
+    "std": 3.748869980846053e-05,
+    "p5": 0.9999209338372279,
+    "p95": 1.0000847187374193,
+    "conclusion": "All 630 trajectories have arc length ≈ 1.000 m (std ≈ 0.000 m)"
+  },
+  "waypoint_spacing_statistics": {
+    "computation": "||p_{k+1} - p_k||_2 for all k, all trials",
+    "unit": "mm",
+    "min": 1.0561621157648091,
+    "max": 5.05018651560474,
+    "mean": 5.025121918940406,
+    "median": 5.025194208219622,
+    "std": 0.045505105479933396,
+    "p5": 5.024198491266395,
+    "p95": 5.032682694890572
+  },
+  "sampled_target_region": {
+    "frame": "MuJoCo world frame (same as robot base frame, root at worldbody with link1 at z=0.035 m)",
+    "note": "This is the bounding box of sampled targets, NOT a verified reachable workspace",
+    "x_min_m": -0.8699361883583518,
+    "x_max_m": 0.9383649805195546,
+    "y_min_m": -0.9613872167816013,
+    "y_max_m": 1.0039266835636476,
+    "z_min_m": -0.5473431521374669,
+    "z_max_m": 1.222353071288706,
+    "dist_from_origin_min_m": 0.03169753274508173,
+    "dist_from_origin_max_m": 1.2395146218048145,
+    "dist_from_origin_mean_m": 0.7073780258531714
+  },
+  "orientation_statistics": {
+    "convention": "wxyz scalar-first quaternion, loader variable target_quaternion_wxyz",
+    "convention_verified_by": [
+      "MANIFEST.json:13 quaternion_convention=wxyz",
+      "dataset_v5_loader.py:36 array name target_quaternion_wxyz",
+      "quaternion_utils.py:1-5 docstring wxyz",
+      "quaternion_wxyz_to_matrix w,x,y,z = normalize(q)"
+    ],
+    "max_norm_error": 2.220446049250313e-16,
+    "fixed_anchor_total_orient_change_deg": {
+      "n": 180,
+      "min": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "interpretation": "Fixed anchor = constant orientation throughout trajectory"
+    },
+    "variable_anchor_total_orient_change_deg": {
+      "n": 180,
+      "min": 76.03454458277044,
+      "max": 174.9668324746736,
+      "mean": 131.15459806281044
+    },
+    "challenge_total_orient_change_deg": {
+      "n": 270,
+      "min": 55.277449955203465,
+      "max": 935.9976313252615,
+      "mean": 212.62962603027594
+    },
+    "closed_trajectories_total": 144,
+    "open_trajectories_total": 486,
+    "circle_closed": true,
+    "figure8_closed": true,
+    "line_open": true,
+    "helix_open": true,
+    "free_form_open": true
+  },
+  "start_variants_difficulty_tiers": {
+    "num_variants": 3,
+    "variant_labels": [
+      "start_a",
+      "start_b",
+      "start_c"
+    ],
+    "variant_counts": {
+      "a": 210,
+      "b": 210,
+      "c": 210
+    },
+    "note": "The terms easy/medium/hard do NOT appear in Dataset V5 schema. srpdik/constants.py:38 TRIAL_DIFFICULTIES=(easy,medium,hard) is legacy, not loaded by run_dls_630.py",
+    "same_target_positions_per_variant": true,
+    "q_initial_differs_per_variant": true
+  },
+  "initial_tcp_offset_statistics_mm": {
+    "computation": "||FK(q_initial[i]) - target_position[i,0,:]||_2 * 1000",
+    "unit": "mm",
+    "min": 100.12030321395602,
+    "max": 149.71541265658882,
+    "mean": 125.05830827570307,
+    "median": 124.3168533982408,
+    "std": 14.232050465828538,
+    "p5": 103.18227279176983,
+    "p95": 146.18207902895807,
+    "by_start_variant": {
+      "a": {
+        "n": 210,
+        "min": 100.12030321395602,
+        "mean": 108.54108013934275,
+        "max": 116.96993775863369
+      },
+      "b": {
+        "n": 210,
+        "min": 117.08085543109212,
+        "mean": 125.08481044655072,
+        "max": 133.98538095035892
+      },
+      "c": {
+        "n": 210,
+        "min": 111.84475152865903,
+        "mean": 141.54903424121574,
+        "max": 149.71541265658882
+      }
+    },
+    "conclusion": "All start variants place initial TCP 100-150 mm from waypoint 0. No specific 2 cm / 10 cm / 15 cm constraint was found in the loaded schema."
+  },
+  "kr810_joint_limits": {
+    "source": "configs/robot.json (loaded and cross-validated against assets/kr810.xml at runtime)",
+    "nq": 7,
+    "nv": 7,
+    "joints": [
+      {
+        "name": "joint_1",
+        "type": "hinge",
+        "lower_rad": -6.283185307179586,
+        "upper_rad": 6.283185307179586,
+        "lower_deg": -360.0,
+        "upper_deg": 360.0,
+        "note": "continuous-joint convention, not hard-stop"
+      },
+      {
+        "name": "joint_2",
+        "type": "hinge",
+        "lower_rad": -1.2217304763960306,
+        "upper_rad": 3.141592653589793,
+        "lower_deg": -70.0,
+        "upper_deg": 180.0
+      },
+      {
+        "name": "joint_3",
+        "type": "hinge",
+        "lower_rad": -6.283185307179586,
+        "upper_rad": 6.283185307179586,
+        "lower_deg": -360.0,
+        "upper_deg": 360.0,
+        "note": "continuous-joint convention"
+      },
+      {
+        "name": "joint_4",
+        "type": "hinge",
+        "lower_rad": -1.2217304763960306,
+        "upper_rad": 3.141592653589793,
+        "lower_deg": -70.0,
+        "upper_deg": 180.0
+      },
+      {
+        "name": "joint_5",
+        "type": "hinge",
+        "lower_rad": -6.283185307179586,
+        "upper_rad": 6.283185307179586,
+        "lower_deg": -360.0,
+        "upper_deg": 360.0,
+        "note": "continuous-joint convention"
+      },
+      {
+        "name": "joint_6",
+        "type": "hinge",
+        "lower_rad": -6.283185307179586,
+        "upper_rad": 6.283185307179586,
+        "lower_deg": -360.0,
+        "upper_deg": 360.0,
+        "note": "continuous-joint convention"
+      },
+      {
+        "name": "joint_7",
+        "type": "hinge",
+        "lower_rad": -6.283185307179586,
+        "upper_rad": 6.283185307179586,
+        "lower_deg": -360.0,
+        "upper_deg": 360.0,
+        "note": "continuous-joint convention"
+      }
+    ],
+    "end_effector_site": "ee_site",
+    "fk_source": "mujoco.mj_forward -> data.site_xpos/site_xmat (NOT DH table)",
+    "jacobian_source": "mujoco.mj_jacSite -> shape (6,7), world frame, [v;omega]"
+  },
+  "dls_parameters": {
+    "source": "configs/dls_locked.json (verified by locked_config.py against EXPECTED_RESOLVED_PARAMETERS)",
+    "candidate_name": "cand_D_pure_dls",
+    "formula": "delta_q = (J^T W J + lambda^2 I_7)^-1 J^T W e, solved via np.linalg.solve",
+    "W_matrix": "diag(1.0, 1.0, 1.0, 0.2, 0.2, 0.2)",
+    "position_weight": 1.0,
+    "orientation_weight": 0.2,
+    "max_iterations": 300,
+    "max_joint_step_rad": 0.1,
+    "step_scale": 1.0,
+    "lambda_min": 0.0001,
+    "lambda_max": 0.2,
+    "lambda_default": 0.01,
+    "singularity_sigma_threshold": 0.03,
+    "joint_limit_avoidance": false,
+    "null_space_gain": 0.0,
+    "clip_to_operational_limits": true,
+    "damping_mode": "adaptive"
+  },
+  "convergence_thresholds": {
+    "position_threshold_m": 0.0001,
+    "position_threshold_mm": 0.1,
+    "orientation_threshold_deg": 0.1,
+    "require_both": true,
+    "comparison": "<=",
+    "source": "configs/standard.json + configs/dls_locked.json (cross-checked at load time)"
+  },
+  "adaptive_damping": {
+    "formula": "lambda = lambda_min if sigma_min >= tau, else lambda_max - (lambda_max - lambda_min)*(sigma_min/tau)^2",
+    "tau": 0.03,
+    "lambda_min": 0.0001,
+    "lambda_max": 0.2,
+    "source": "srpdik/kinematics/adaptive_damping.py:19-41"
+  },
+  "stagnation_detection": {
+    "window": 5,
+    "min_relative_improvement": 0.001,
+    "formula": "stop if (history[-6] - history[-1]) < 0.001 * max(history[-6], 1e-9)",
+    "source": "srpdik/dls/solver.py:43-44, 429-435"
+  },
+  "pose_error": {
+    "position_error": "e_p = p_target - p_current  (meters, world frame)",
+    "orientation_error": "e_o = Log(R_target @ R_current.T)^vee  (radians, world frame)",
+    "full_6vector": "[e_p; e_o] ordering: [px, py, pz, rx, ry, rz]",
+    "orientation_scalar": "||e_o||_2 converted to degrees for threshold comparison",
+    "source": "srpdik/kinematics/pose_error.py:22-59"
+  },
+  "sequential_propagation_behavior": {
+    "seed_wp0": "q_seed = q_initial[trial_index]   (evaluator.py:101)",
+    "seed_wp_k_gt_0": "q_seed = result.q_solution of waypoint k-1, unconditional  (evaluator.py:170)",
+    "on_success": "q_solution propagated forward",
+    "on_ordinary_failure": "finite q_solution (last iterate) still propagated forward",
+    "on_fatal_nonfinite": "trial halts; remaining waypoints recorded with inf error and unattempted_after_fatal",
+    "backtracking": false,
+    "reset_mid_trial": false,
+    "reset_between_trials": true,
+    "source": "kr810_dls/evaluator.py:81-172"
+  },
+  "unresolved_questions": [
+    "Dataset V5 generation script: how exactly waypoints are sampled (arc-length parametrization vs uniform parameter) -- not in this repo",
+    "Whether q_initial for each start variant was sampled with a specific distance constraint (2cm/10cm/15cm) -- not verifiable from loader schema alone",
+    "Trajectory parameters (radius for circle, frequency for figure8, pitch for helix) -- not in this repo",
+    "Whether reachability/collision was checked during generation -- not in this repo",
+    "RMSE behavior when trial contains a fatal (inf-error) waypoint -- no run output available"
+  ],
+  "evidence_paths": {
+    "entry_point": "run_dls_630.py:77-147",
+    "dataset_loader": "kr810_dls/dataset_v5_loader.py:1-143",
+    "evaluator": "kr810_dls/evaluator.py:81-172",
+    "dls_solver": "srpdik/dls/solver.py:129-456",
+    "locked_config": "srpdik/dls/locked_config.py:1-211",
+    "standard_success": "srpdik/dls/standard_success.py:1-39",
+    "pose_error": "srpdik/kinematics/pose_error.py:1-73",
+    "jacobian": "srpdik/kinematics/jacobian.py:23-51",
+    "adaptive_damping": "srpdik/kinematics/adaptive_damping.py:19-41",
+    "model_loader": "srpdik/kinematics/model_loader.py:96-171",
+    "quaternion_utils": "srpdik/kinematics/quaternion_utils.py:36-46",
+    "rotation_utils": "srpdik/kinematics/rotation_utils.py:97-128",
+    "mjcf_model": "assets/kr810.xml:1-56",
+    "robot_config": "configs/robot.json:1-45",
+    "dls_locked_config": "configs/dls_locked.json:1-39",
+    "standard_config": "configs/standard.json:1-11",
+    "manifest": "MANIFEST.json:1-130",
+    "dataset_v5_manifest": "audit/source_mapping.csv (630 rows)"
+  }
+}

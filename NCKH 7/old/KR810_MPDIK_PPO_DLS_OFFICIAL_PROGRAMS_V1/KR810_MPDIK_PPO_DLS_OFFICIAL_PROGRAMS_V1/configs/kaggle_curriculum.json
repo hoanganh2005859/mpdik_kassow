@@ -1,0 +1,96 @@
+{
+  "_status": "engineering_default",
+  "_note": "Session-4A Kaggle curriculum: the same locked horizon ladder 1/8/32/128/400 (design section 13) and the same acceptance-gate thresholds as configs/curriculum.json, but with a smaller engineering starting budget per stage-local timestep so a multi-seed run is tractable on a Kaggle session before any tuning has happened. h400's budget is a placeholder -- h400 is never entered unless h128 has already passed its gate AND the caller explicitly raises MAX_STAGE to 400. Every budget and interval is measured in STAGE-LOCAL timesteps, exactly as in configs/curriculum.json.",
+  "schema_version": "curriculum-v1.0.0",
+  "method_version": "0.2.0-core",
+  "stages": [
+    {
+      "stage_id": "h1",
+      "_note": "Single-waypoint credit assignment: the residual's effect on one solve, with no propagation.",
+      "horizon": 1,
+      "timestep_budget": 8192,
+      "initialization_episode_fraction": 0.5,
+      "evaluation_interval_steps": 2048,
+      "checkpoint_interval_steps": 4096,
+      "acceptance_gate": {
+        "min_evaluations": 2,
+        "max_degradation_rate": 0.02,
+        "min_standard_success_rate": 0.5,
+        "max_safety_fallback_rate": 0.9,
+        "require_finite_metrics": true
+      },
+      "rollback_policy": "restore_best_checkpoint",
+      "max_retries": 1
+    },
+    {
+      "stage_id": "h8",
+      "_note": "First stage where a bad seed can propagate down a chain.",
+      "horizon": 8,
+      "timestep_budget": 16384,
+      "initialization_episode_fraction": 0.4,
+      "evaluation_interval_steps": 4096,
+      "checkpoint_interval_steps": 8192,
+      "acceptance_gate": {
+        "min_evaluations": 2,
+        "max_degradation_rate": 0.02,
+        "min_standard_success_rate": 0.5,
+        "max_safety_fallback_rate": 0.9,
+        "require_finite_metrics": true
+      },
+      "rollback_policy": "restore_best_checkpoint",
+      "max_retries": 1
+    },
+    {
+      "stage_id": "h32",
+      "horizon": 32,
+      "timestep_budget": 32768,
+      "initialization_episode_fraction": 0.3,
+      "evaluation_interval_steps": 8192,
+      "checkpoint_interval_steps": 16384,
+      "acceptance_gate": {
+        "min_evaluations": 2,
+        "max_degradation_rate": 0.02,
+        "min_standard_success_rate": 0.5,
+        "max_safety_fallback_rate": 0.9,
+        "require_finite_metrics": true
+      },
+      "rollback_policy": "restore_best_checkpoint",
+      "max_retries": 1
+    },
+    {
+      "stage_id": "h128",
+      "horizon": 128,
+      "timestep_budget": 65536,
+      "initialization_episode_fraction": 0.3,
+      "evaluation_interval_steps": 16384,
+      "checkpoint_interval_steps": 32768,
+      "acceptance_gate": {
+        "min_evaluations": 2,
+        "max_degradation_rate": 0.02,
+        "min_standard_success_rate": 0.5,
+        "max_safety_fallback_rate": 0.9,
+        "require_finite_metrics": true
+      },
+      "rollback_policy": "restore_best_checkpoint",
+      "max_retries": 1
+    },
+    {
+      "stage_id": "h400",
+      "_note": "Full trajectory. Every episode is a complete 400-waypoint chain. Not run by default -- only entered when h128 has passed its gate and the caller sets MAX_STAGE=400.",
+      "horizon": 400,
+      "timestep_budget": 131072,
+      "initialization_episode_fraction": 0.3,
+      "evaluation_interval_steps": 32768,
+      "checkpoint_interval_steps": 65536,
+      "acceptance_gate": {
+        "min_evaluations": 2,
+        "max_degradation_rate": 0.02,
+        "min_standard_success_rate": 0.5,
+        "max_safety_fallback_rate": 0.9,
+        "require_finite_metrics": true
+      },
+      "rollback_policy": "restore_best_checkpoint",
+      "max_retries": 1
+    }
+  ]
+}

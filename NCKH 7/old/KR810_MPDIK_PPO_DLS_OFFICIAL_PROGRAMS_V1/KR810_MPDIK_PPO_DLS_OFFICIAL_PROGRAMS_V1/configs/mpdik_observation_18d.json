@@ -1,0 +1,20 @@
+{
+  "_status": "engineering_default",
+  "_note": "MPDIK 18-D observation schema (prompt section 5 / Yu & Tan perception table + is_initial_state). Locked field order; never reordered. Distinct from the legacy SR-PPO 62-D schema in configs/observation.json.",
+  "method": "MPDIK-PPO-DLS",
+  "schema_version": "mpdik-18d-v1.0.0",
+  "observation_dim": 18,
+  "field_order": [
+    { "name": "normalized_joint_angles", "slice": "0:7" },
+    { "name": "previous_action", "slice": "7:14" },
+    { "name": "normalized_distance_error", "slice": "14:15" },
+    { "name": "normalized_orientation_error", "slice": "15:16" },
+    { "name": "normalized_target_step", "slice": "16:17" },
+    { "name": "is_initial_state", "slice": "17:18" }
+  ],
+  "normalization": {
+    "distance_error_scale_m": 0.85,
+    "orientation_error_scale": 2.0
+  },
+  "max_target_step": 1000
+}

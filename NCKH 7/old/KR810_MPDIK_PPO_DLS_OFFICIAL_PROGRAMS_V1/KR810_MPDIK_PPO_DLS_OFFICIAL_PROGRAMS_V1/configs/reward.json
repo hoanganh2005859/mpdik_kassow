@@ -1,0 +1,50 @@
+{
+  "_status": "engineering_default",
+  "_note": "Paired, mode-dependent reward (design section 11, eq. 34-49). All coefficients are engineering defaults for bring-up, NOT TPE-searched or validated values. The only structural constraint the design fixes is c_degradation > c_rescue in both modes (do-no-harm priority). Mode emphasis follows design Table 2: initialization prioritizes rescue/convergence, tracking prioritizes do-no-harm/accuracy/continuity.",
+  "schema_version": "reward-v1.0.0",
+  "success_tier": "standard",
+  "error_scales": {
+    "position_scale_m": 0.05,
+    "orientation_scale_rad": 0.5,
+    "position_weight": 0.7,
+    "orientation_weight": 0.3
+  },
+  "iteration_normalizer": 300.0,
+  "smoothness_scales": {
+    "delta1_scale_rad": 0.1,
+    "delta2_scale_rad": 0.1,
+    "delta3_scale_rad": 0.1
+  },
+  "margin_penalty": {
+    "safe_margin": 0.05,
+    "safe_sigma_min": 0.03
+  },
+  "modes": {
+    "initialization": {
+      "c_rescue": 3.0,
+      "c_degradation": 6.0,
+      "c_error": 1.5,
+      "c_iteration": 0.6,
+      "c_action": 0.05,
+      "c_margin": 0.5,
+      "c_sigma": 0.5,
+      "c_fallback": 0.05,
+      "c_smooth_delta1": 0.0,
+      "c_smooth_delta2": 0.0,
+      "c_smooth_delta3": 0.0
+    },
+    "tracking": {
+      "c_rescue": 2.0,
+      "c_degradation": 8.0,
+      "c_error": 1.0,
+      "c_iteration": 0.4,
+      "c_action": 0.05,
+      "c_margin": 0.5,
+      "c_sigma": 0.5,
+      "c_fallback": 0.05,
+      "c_smooth_delta1": 0.3,
+      "c_smooth_delta2": 0.2,
+      "c_smooth_delta3": 0.1
+    }
+  }
+}

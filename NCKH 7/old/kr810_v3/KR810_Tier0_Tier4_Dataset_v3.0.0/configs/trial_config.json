@@ -1,0 +1,52 @@
+{
+  "initialization_policy": "near_waypoint_0",
+  "trials_per_trajectory": 1,
+  "total_trajectories": 630,
+  "total_trials": 630,
+  "trial_id_pattern": "{trajectory_id}_trial_near_start",
+  "family_trial_counts": {
+    "core": 360,
+    "random_challenge": 270
+  },
+  "split_trial_counts": {
+    "development": 210,
+    "validation": 210,
+    "frozen_test": 210
+  },
+  "removed_v2_difficulty_system": {
+    "status": "removed",
+    "note": "V2's easy/medium/hard trial system (independent candidate pools, calibrated percentile bands, difficulty/difficulty_id/init_class/init_class_tag fields) is removed entirely (PROMPT_KR810_DATASET_V3.md section 3.4). It is not renamed or aliased; the active V3 trial schema has no difficulty field at all."
+  },
+  "initial_state_policy": {
+    "status": "locked",
+    "max_initial_position_error_m": 0.02,
+    "definition": "initial_position_error_m = || FK_position(q_initial) - target_position[0] ||_2, recomputed independently by FK -- never trusted from a stored field. Required: initial_position_error_m < max_initial_position_error_m.",
+    "orientation_error_status": "initial_orientation_error_rad is recorded as a diagnostic (SO(3) geodesic angle FK_orientation(q_initial) vs target_quaternion[0]) but is never constrained and never used to reconstruct an easy/medium/hard-style band.",
+    "q_initial_requirements": [
+      "exactly 7 elements",
+      "within KR810 operational joint limits",
+      "FK(q_initial) finite with a normalized, valid quaternion",
+      "never equal to a future waypoint's (index > 0) reference joint configuration",
+      "never a single fixed configuration reused across the whole dataset"
+    ]
+  },
+  "solve_policy": {
+    "status": "locked",
+    "method": "q_initial is derived from the trajectory's own PROTECTED q_reference[0] (the generation-time DLS reference solution for canonical waypoint 0, already verified within GENERATION_POSITION_TOLERANCE_M of target_position[0]) by adding a small, per-trajectory-seeded, deterministic joint-space perturbation, then clipping to operational limits and re-verifying by independent FK. This satisfies PROMPT_KR810_DATASET_V3.md section 3.3's 'IK/DLS to a configuration near waypoint 0, then a small deterministic perturbation' guidance while guaranteeing every trial differs from the raw reference solution and from every other trial.",
+    "perturbation_direction": "a unit-norm 7-d direction, deterministically seeded from (master_seed, trials_component_tag, trajectory_content_hash[, frozen_trial_seed_revision if split==frozen_test]) -- never global numpy.random state, never derived from q_reference of any OTHER waypoint.",
+    "perturbation_magnitude_schedule_rad": [
+      0.05,
+      0.03,
+      0.02,
+      0.01,
+      0.005,
+      0.002,
+      0.001,
+      0.0
+    ],
+    "acceptance_rule": "try each magnitude in perturbation_magnitude_schedule_rad in order (largest first); accept the first whose clipped q_initial has independently recomputed FK position error < max_initial_position_error_m. The schedule's final rung is 0.0 rad (q_initial = q_reference[0] exactly), which always satisfies the gate because q_reference[0] already reconstructs target_position[0] within the much tighter generation-time tolerance -- so this always terminates successfully and never needs to relax the 0.02 m requirement.",
+    "future_waypoint_leakage": "only q_reference[0] (the CURRENT trajectory's first waypoint) is ever read; q_reference[1:] (future waypoints, this trajectory or any other) is never read by trial generation."
+  },
+  "reference_start_policy": "q_reference[0] is PROTECTED provenance: it is read once to seed the deterministic perturbation above and to compute diagnostic covariates, and it is never exposed by the public trial loader (only q_initial and the recomputed error fields are public).",
+  "status": "counts_and_policy_locked_generation_implemented"
+}

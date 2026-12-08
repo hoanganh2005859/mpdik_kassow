@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "generation_config_schema.json",
+  "title": "Dataset v2 Seed/Generation Config",
+  "description": "configs/seed_policy.json: the master seed and derivation-tag hierarchy for Dataset v2 generation.",
+  "type": "object",
+  "required": [
+    "master_seed",
+    "derivation_scheme",
+    "component_tags",
+    "split_tags",
+    "status"
+  ],
+  "properties": {
+    "master_seed": {
+      "type": "integer"
+    },
+    "derivation_scheme": {
+      "type": "string",
+      "minLength": 1
+    },
+    "component_tags": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer"
+      }
+    },
+    "split_tags": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "development",
+          "validation",
+          "frozen_test"
+        ]
+      },
+      "additionalProperties": {
+        "type": "integer"
+      }
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "additionalProperties": false
+}

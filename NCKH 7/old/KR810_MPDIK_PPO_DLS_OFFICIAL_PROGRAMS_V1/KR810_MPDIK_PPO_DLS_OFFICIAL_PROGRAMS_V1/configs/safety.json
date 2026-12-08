@@ -1,0 +1,30 @@
+{
+  "_status": "engineering_default",
+  "_note": "Two-layer safety filter (design section 10). Floors, caps and tau tolerances are engineering defaults for bring-up; the design requires them to be tuned on development and locked before validation. tau_init > tau_track because an initialization proposal may legitimately be worse after exactly one local step while it moves into a better convergence basin.",
+  "schema_version": "safety-v1.0.0",
+  "layer1_hard_feasibility": {
+    "max_action_norm": 2.6457513110645907,
+    "max_residual_norm_rad": 1.0,
+    "projection_cap_rad": {
+      "initialization": 0.5,
+      "tracking": 0.15
+    },
+    "hard_margin_floor": 0.001,
+    "margin_degradation_tolerance": 0.02
+  },
+  "layer2_probe_gate": {
+    "pose_score": {
+      "position_scale_m": 0.05,
+      "orientation_scale_rad": 0.5,
+      "position_weight": 0.7,
+      "orientation_weight": 0.3
+    },
+    "tau": {
+      "initialization": 0.05,
+      "tracking": 0.01
+    },
+    "sigma_min_degradation_tolerance": 0.005,
+    "probe_budget_steps": 1
+  },
+  "fallback": "q_seed = q_base on any rejection (design eq. 33). The raw-action penalty still applies, so a policy cannot emit arbitrary actions, ride the fallback, and collect the baseline result for free."
+}

@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "trial_schema.json",
+  "title": "Dataset v3 Trial Manifest Record",
+  "description": "One trials/trial_manifest.csv row (PROMPT_KR810_DATASET_V3.md section 3.3): the single near_waypoint_0 initial-state trial for one trajectory. q_initial is derived from the trajectory's own protected q_reference[0] by a small deterministic perturbation, re-verified by independent FK to be within 0.02 m of the trajectory's first canonical target; q_reference itself is never exposed here (it stays in the protected evidence tree). The V2 easy/medium/hard difficulty system is removed.",
+  "type": "object",
+  "required": [
+    "trial_id",
+    "trajectory_id",
+    "trajectory_family",
+    "split",
+    "initialization_policy",
+    "q_initial",
+    "initial_position",
+    "initial_quaternion_wxyz",
+    "first_target_position",
+    "first_target_quaternion_wxyz",
+    "initial_position_error_m",
+    "initial_orientation_error_rad",
+    "perturbation_magnitude_rad",
+    "perturbation_seed",
+    "trajectory_content_hash",
+    "content_hash"
+  ],
+  "properties": {
+    "trial_id": {
+      "type": "string",
+      "pattern": "^.+_trial_near_start$"
+    },
+    "trajectory_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "trajectory_family": {
+      "type": "string",
+      "enum": [
+        "core",
+        "random_challenge"
+      ]
+    },
+    "split": {
+      "type": "string",
+      "enum": [
+        "development",
+        "validation",
+        "frozen_test"
+      ]
+    },
+    "initialization_policy": {
+      "type": "string",
+      "enum": [
+        "near_waypoint_0"
+      ]
+    },
+    "q_initial": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 7,
+      "maxItems": 7
+    },
+    "initial_position": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "initial_quaternion_wxyz": {
+      "type": "array",
+      "description": "Unit quaternion [w, x, y, z] (wxyz order), world frame.",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "first_target_position": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "first_target_quaternion_wxyz": {
+      "type": "array",
+      "description": "Unit quaternion [w, x, y, z] (wxyz order), world frame.",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "initial_position_error_m": {
+      "type": "number",
+      "minimum": 0,
+      "exclusiveMaximum": 0.02
+    },
+    "initial_orientation_error_rad": {
+      "type": "number",
+      "minimum": 0
+    },
+    "perturbation_magnitude_rad": {
+      "type": "number",
+      "minimum": 0
+    },
+    "perturbation_seed": {
+      "type": "integer"
+    },
+    "trajectory_content_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "model_fingerprint": {
+      "type": "string"
+    },
+    "config_fingerprint": {
+      "type": "string"
+    },
+    "content_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  },
+  "additionalProperties": false
+}

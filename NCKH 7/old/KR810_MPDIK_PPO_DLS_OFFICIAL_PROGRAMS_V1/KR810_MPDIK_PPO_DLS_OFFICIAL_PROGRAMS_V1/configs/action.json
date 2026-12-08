@@ -1,0 +1,16 @@
+{
+  "_status": "engineering_default",
+  "_note": "Residual action mapping (design section 9, eq. 26-28). beta_init > beta_track is the design's starting hypothesis, not a tuned or optimal value: the initialization seed may need a large enough residual to change the DLS convergence basin, while a tracking residual must not break a good warm start. Both are to be searched on the development split in a later phase.",
+  "schema_version": "residual7d-v1.0.0",
+  "action_dim": 7,
+  "action_low": -1.0,
+  "action_high": 1.0,
+  "residual_formula": "delta_q_j = beta(mode) * (q_max_j - q_min_j) * a_j, then clipped to per_joint_cap_rad(mode)",
+  "beta_init": 0.02,
+  "beta_track": 0.005,
+  "per_joint_cap_rad": {
+    "initialization": [0.35, 0.35, 0.35, 0.35, 0.35, 0.35, 0.35],
+    "tracking": [0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08]
+  },
+  "projection_rule": "q_projected_j = clip(q_candidate_j, q_min_j, q_max_j) -- hard operational limits only. No interior safety margin is applied here, so a zero action can never be displaced away from q_base (design section 9.1)."
+}

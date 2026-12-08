@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "validation_report_schema.json",
+  "title": "Dataset v2 Anti-Leakage / Validation Report",
+  "description": "Post-generation report asserting pairwise disjointness of the section-K anti-leakage identifier sets across development/validation/frozen_test.",
+  "type": "object",
+  "required": [
+    "dimensions_checked",
+    "collisions_found",
+    "pass"
+  ],
+  "properties": {
+    "dimensions_checked": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "anchor_id",
+          "point_ik_sample_id",
+          "point_ik_content_hash",
+          "random_path_seed",
+          "trajectory_id",
+          "trajectory_content_hash",
+          "trial_id"
+        ]
+      }
+    },
+    "collisions_found": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "collision_details": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "pass": {
+      "type": "boolean"
+    }
+  },
+  "additionalProperties": false
+}

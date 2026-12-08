@@ -1,0 +1,50 @@
+{
+  "_status": "engineering_default",
+  "_note": "Locked 62-D observation schema (design section 8, Table 1). The FIELD ORDER is locked and must never change. The normalization SCALES below are engineering defaults chosen for smoke/bring-up; they are to be fitted or tuned on the development split in a later phase and are not claimed to be optimal. Validation/frozen runs must never update them.",
+  "schema_version": "62d-v1.0.0",
+  "observation_dim": 62,
+  "dtype": "float32",
+  "field_order": [
+    { "slice": "0:7", "dim": 7, "name": "normalized_joint_state" },
+    { "slice": "7:10", "dim": 3, "name": "normalized_position_error" },
+    { "slice": "10:13", "dim": 3, "name": "normalized_orientation_error" },
+    { "slice": "13:20", "dim": 7, "name": "lower_joint_margin" },
+    { "slice": "20:27", "dim": 7, "name": "upper_joint_margin" },
+    { "slice": "27:28", "dim": 1, "name": "sigma_min" },
+    { "slice": "28:29", "dim": 1, "name": "log1p_condition_number" },
+    { "slice": "29:36", "dim": 7, "name": "dls_probe_direction" },
+    { "slice": "36:43", "dim": 7, "name": "previous_joint_delta" },
+    { "slice": "43:50", "dim": 7, "name": "previous_joint_acceleration" },
+    { "slice": "50:53", "dim": 3, "name": "target_linear_tangent" },
+    { "slice": "53:56", "dim": 3, "name": "target_angular_tangent" },
+    { "slice": "56:57", "dim": 1, "name": "trajectory_progress" },
+    { "slice": "57:58", "dim": 1, "name": "previous_standard_success" },
+    { "slice": "58:59", "dim": 1, "name": "previous_normalized_iterations" },
+    { "slice": "59:60", "dim": 1, "name": "previous_normalized_position_error" },
+    { "slice": "60:61", "dim": 1, "name": "previous_normalized_orientation_error" },
+    { "slice": "61:62", "dim": 1, "name": "is_trial_start" }
+  ],
+  "normalization": {
+    "position_scale_m": 0.05,
+    "orientation_scale_rad": 0.5,
+    "probe_direction_scale_rad": 0.1,
+    "joint_delta_scale_rad": 0.1,
+    "joint_acceleration_scale_rad": 0.1,
+    "linear_tangent_scale_m": 0.02,
+    "angular_tangent_scale_rad": 0.05,
+    "sigma_min_scale": 0.3,
+    "log_condition_scale": 10.0,
+    "iteration_scale": 300.0,
+    "previous_position_error_scale_m": 0.05,
+    "previous_orientation_error_scale_rad": 0.5
+  },
+  "clip_absolute": 5.0,
+  "forbidden_fields": [
+    "q_reference",
+    "q_target_reference",
+    "q_source_reference",
+    "waypoint_reachable",
+    "position_reconstruction_error_m",
+    "orientation_reconstruction_error_rad"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "dataset_name": "KR810_Tier0_Tier4_Dataset",
+  "dataset_version": "2.0.0",
+  "split": "development",
+  "trajectory_id": "core_circle_fixed_anchor_regular_00",
+  "trial_id": "core_circle_fixed_anchor_regular_00_trial_easy",
+  "trial_difficulty": "easy",
+  "n_keyframes": 6,
+  "keyframe_indices": [
+    0,
+    80,
+    160,
+    239,
+    319,
+    399
+  ],
+  "solve_stride": 10,
+  "path_site_stride": 4,
+  "mujoco_version": "3.10.0",
+  "mujoco_gl": "egl",
+  "source_root": "/kaggle/input/datasets/phphthanh0805/srppo-dls-evaluate-train-source",
+  "dataset_root": "/kaggle/input/datasets/phphthanh0805/kr810-tier0-tier4-dataset-v2/KR810_Tier0_Tier4_Dataset_v2.0.0",
+  "workcell_xml": "/kaggle/working/kr810_render_runtime/assets/kr810_workcell.xml"
+}

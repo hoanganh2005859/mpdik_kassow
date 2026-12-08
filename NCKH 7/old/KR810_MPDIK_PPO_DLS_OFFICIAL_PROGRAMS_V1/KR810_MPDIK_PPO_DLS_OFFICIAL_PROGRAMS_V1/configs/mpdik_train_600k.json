@@ -1,0 +1,26 @@
+{
+  "_status": "engineering_default",
+  "_note": "Official MPDIK 600K training run config -- identical PPO/policy block to mpdik_ppo_paper.json, kept as its own file so scripts/windows/02_train_mpdik_600k.bat has one fixed, named config to point at that survives an edit to the generic paper-hyperparameter file.",
+  "method": "MPDIK-PPO-DLS",
+  "dimensions": { "observation_dim": 18, "action_dim": 7 },
+  "ppo": {
+    "learning_rate": 0.0002,
+    "n_steps": 512,
+    "batch_size": 1024,
+    "n_epochs": 3,
+    "gamma": 0.99,
+    "gae_lambda": 0.99,
+    "clip_range": 0.3,
+    "ent_coef": 0.001,
+    "seed": 11,
+    "device": "cpu",
+    "n_envs": 8
+  },
+  "policy": {
+    "policy_class": "MlpPolicy",
+    "activation": "tanh",
+    "actor_hidden_layers": [512, 512],
+    "critic_hidden_layers": [512, 512]
+  },
+  "total_timesteps_requested": 600000
+}

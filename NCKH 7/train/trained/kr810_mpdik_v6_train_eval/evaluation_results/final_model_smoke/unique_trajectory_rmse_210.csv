@@ -1,0 +1,2 @@
+source_trajectory_id,trial_indices,trials_evaluated,complete_trajectory_runs,waypoint_success_percentage,position_rmse_mm_all_waypoints,orientation_rmse_deg_all_waypoints,mean_position_error_mm,mean_orientation_error_deg,ppo_rescued_waypoints,ppo_unresolved_waypoints
+challenge_frozen_test_000,0;1,2,2,100.0,0.0619086473886237,0.018951185591346006,0.054615644525265274,0.01719294099976181,0,0

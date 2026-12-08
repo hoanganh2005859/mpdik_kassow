@@ -1,0 +1,594 @@
+{
+  "package": "kr810_mpdik_v6_train_eval",
+  "generated_note": "Every retained file's role(s) in training/evaluation/checkpoint/forward_inference/configuration/dataset/robot_runtime/preflight/documentation (V6 prompt section 12). No file was removed by name alone -- each retained file's import/runtime dependency was checked before inclusion.",
+  "roles_vocabulary": [
+    "training",
+    "evaluation",
+    "forward_inference",
+    "checkpoint",
+    "configuration",
+    "dataset",
+    "robot_runtime",
+    "preflight",
+    "documentation"
+  ],
+  "file_count": 91,
+  "files": [
+    {
+      "path": "ALGORITHM_V6.md",
+      "roles": [
+        "documentation"
+      ]
+    },
+    {
+      "path": "assets/kr810.xml",
+      "roles": [
+        "robot_runtime"
+      ]
+    },
+    {
+      "path": "assets/meshes/a810/a810_Base.stl",
+      "roles": [
+        "robot_runtime"
+      ]
+    },
+    {
+      "path": "assets/meshes/a810/a810_Link2.stl",
+      "roles": [
+        "robot_runtime"
+      ]
+    },
+    {
+      "path": "assets/meshes/a810/a810_Link3.stl",
+      "roles": [
+        "robot_runtime"
+      ]
+    },
+    {
+      "path": "assets/meshes/a810/a810_Link4.stl",
+      "roles": [
+        "robot_runtime"
+      ]
+    },
+    {
+      "path": "assets/meshes/a810/a810_Link5.stl",
+      "roles": [
+        "robot_runtime"
+      ]
+    },
+    {
+      "path": "assets/meshes/a810/a810_Link6.stl",
+      "roles": [
+        "robot_runtime"
+      ]
+    },
+    {
+      "path": "assets/meshes/a810/a810_Link7.stl",
+      "roles": [
+        "robot_runtime"
+      ]
+    },
+    {
+      "path": "assets/meshes/a810/a810_ToolIO.stl",
+      "roles": [
+        "robot_runtime"
+      ]
+    },
+    {
+      "path": "configs/dataset_path.json",
+      "roles": [
+        "configuration",
+        "dataset"
+      ]
+    },
+    {
+      "path": "configs/dls_locked.json",
+      "roles": [
+        "configuration",
+        "robot_runtime"
+      ]
+    },
+    {
+      "path": "configs/mpdik_ppo_v6.json",
+      "roles": [
+        "configuration"
+      ]
+    },
+    {
+      "path": "configs/mpdik_reward_v6.json",
+      "roles": [
+        "configuration"
+      ]
+    },
+    {
+      "path": "configs/mpdik_training_v6.json",
+      "roles": [
+        "configuration"
+      ]
+    },
+    {
+      "path": "configs/robot.json",
+      "roles": [
+        "configuration",
+        "robot_runtime"
+      ]
+    },
+    {
+      "path": "configs/standard.json",
+      "roles": [
+        "configuration"
+      ]
+    },
+    {
+      "path": "data_trajectory/DATASET_PATH_EXAMPLE.json",
+      "roles": [
+        "dataset"
+      ]
+    },
+    {
+      "path": "data_trajectory/KR810_Frozen630_MPDIK_Dataset_v5.0.0/audit/source_mapping.csv",
+      "roles": [
+        "dataset"
+      ]
+    },
+    {
+      "path": "data_trajectory/KR810_Frozen630_MPDIK_Dataset_v5.0.0/CHECKSUMS.sha256",
+      "roles": [
+        "dataset"
+      ]
+    },
+    {
+      "path": "data_trajectory/KR810_Frozen630_MPDIK_Dataset_v5.0.0/frozen_trials_630.npz",
+      "roles": [
+        "dataset"
+      ]
+    },
+    {
+      "path": "data_trajectory/KR810_Frozen630_MPDIK_Dataset_v5.0.0/MANIFEST.json",
+      "roles": [
+        "dataset"
+      ]
+    },
+    {
+      "path": "data_trajectory/KR810_Frozen630_MPDIK_Dataset_v5.0.0/README.md",
+      "roles": [
+        "documentation"
+      ]
+    },
+    {
+      "path": "data_trajectory/README_PLACE_DATASET_HERE.txt",
+      "roles": [
+        "dataset"
+      ]
+    },
+    {
+      "path": "evaluate_frozen_actor.py",
+      "roles": [
+        "forward_inference",
+        "evaluation"
+      ]
+    },
+    {
+      "path": "evaluate_mpdik.py",
+      "roles": [
+        "evaluation"
+      ]
+    },
+    {
+      "path": "KAGGLE_QUICKSTART.md",
+      "roles": [
+        "documentation"
+      ]
+    },
+    {
+      "path": "kr810_mpdik/__init__.py",
+      "roles": [
+        "documentation",
+        "training",
+        "evaluation"
+      ]
+    },
+    {
+      "path": "kr810_mpdik/artifact_packaging.py",
+      "roles": [
+        "checkpoint"
+      ]
+    },
+    {
+      "path": "kr810_mpdik/checkpoint.py",
+      "roles": [
+        "checkpoint"
+      ]
+    },
+    {
+      "path": "kr810_mpdik/checkpoint_callback.py",
+      "roles": [
+        "checkpoint",
+        "training"
+      ]
+    },
+    {
+      "path": "kr810_mpdik/checkpoint_evaluator.py",
+      "roles": [
+        "checkpoint",
+        "evaluation"
+      ]
+    },
+    {
+      "path": "kr810_mpdik/dataset_path_resolver.py",
+      "roles": [
+        "dataset"
+      ]
+    },
+    {
+      "path": "kr810_mpdik/dataset_v5_loader.py",
+      "roles": [
+        "dataset"
+      ]
+    },
+    {
+      "path": "kr810_mpdik/deterministic_trial_scheduler.py",
+      "roles": [
+        "training"
+      ]
+    },
+    {
+      "path": "kr810_mpdik/evaluate.py",
+      "roles": [
+        "evaluation"
+      ]
+    },
+    {
+      "path": "kr810_mpdik/frozen_actor.py",
+      "roles": [
+        "forward_inference"
+      ]
+    },
+    {
+      "path": "kr810_mpdik/model_selection.py",
+      "roles": [
+        "checkpoint",
+        "evaluation"
+      ]
+    },
+    {
+      "path": "kr810_mpdik/ranking.py",
+      "roles": [
+        "evaluation"
+      ]
+    },
+    {
+      "path": "kr810_mpdik/reporting.py",
+      "roles": [
+        "evaluation",
+        "training"
+      ]
+    },
+    {
+      "path": "kr810_mpdik/smoke_guard.py",
+      "roles": [
+        "training",
+        "evaluation",
+        "checkpoint"
+      ]
+    },
+    {
+      "path": "kr810_mpdik/train.py",
+      "roles": [
+        "training"
+      ]
+    },
+    {
+      "path": "kr810_mpdik/trajectory_coordinator.py",
+      "roles": [
+        "training"
+      ]
+    },
+    {
+      "path": "KR810_MPDIK_V6_20D_TRAIN_EVAL_KAGGLE.ipynb",
+      "roles": [
+        "documentation"
+      ]
+    },
+    {
+      "path": "MANIFEST.json",
+      "roles": [
+        "configuration",
+        "documentation"
+      ]
+    },
+    {
+      "path": "OBSERVATION_20D.md",
+      "roles": [
+        "documentation"
+      ]
+    },
+    {
+      "path": "README.md",
+      "roles": [
+        "documentation"
+      ]
+    },
+    {
+      "path": "requirements.txt",
+      "roles": [
+        "configuration"
+      ]
+    },
+    {
+      "path": "run_train_select_evaluate.py",
+      "roles": [
+        "training",
+        "evaluation",
+        "checkpoint"
+      ]
+    },
+    {
+      "path": "scripts/export_frozen_actor.py",
+      "roles": [
+        "forward_inference",
+        "checkpoint"
+      ]
+    },
+    {
+      "path": "scripts/point_ik_dls_diagnostic.py",
+      "roles": [
+        "preflight"
+      ]
+    },
+    {
+      "path": "scripts/preflight_v6.py",
+      "roles": [
+        "preflight"
+      ]
+    },
+    {
+      "path": "scripts/sequential_dls_baseline_census.py",
+      "roles": [
+        "preflight",
+        "evaluation"
+      ]
+    },
+    {
+      "path": "scripts/verify_forward_parity.py",
+      "roles": [
+        "forward_inference",
+        "evaluation"
+      ]
+    },
+    {
+      "path": "select_best_mpdik.py",
+      "roles": [
+        "checkpoint",
+        "evaluation"
+      ]
+    },
+    {
+      "path": "srpdik/__init__.py",
+      "roles": [
+        "training",
+        "evaluation"
+      ]
+    },
+    {
+      "path": "srpdik/constants.py",
+      "roles": [
+        "configuration"
+      ]
+    },
+    {
+      "path": "srpdik/dls/__init__.py",
+      "roles": [
+        "robot_runtime"
+      ]
+    },
+    {
+      "path": "srpdik/dls/locked_config.py",
+      "roles": [
+        "robot_runtime"
+      ]
+    },
+    {
+      "path": "srpdik/dls/solver.py",
+      "roles": [
+        "robot_runtime"
+      ]
+    },
+    {
+      "path": "srpdik/dls/standard_success.py",
+      "roles": [
+        "robot_runtime"
+      ]
+    },
+    {
+      "path": "srpdik/envs/__init__.py",
+      "roles": [
+        "training",
+        "evaluation"
+      ]
+    },
+    {
+      "path": "srpdik/envs/mpdik_ppo_dls_env.py",
+      "roles": [
+        "training"
+      ]
+    },
+    {
+      "path": "srpdik/exceptions.py",
+      "roles": [
+        "configuration"
+      ]
+    },
+    {
+      "path": "srpdik/features/__init__.py",
+      "roles": [
+        "training",
+        "evaluation"
+      ]
+    },
+    {
+      "path": "srpdik/features/mpdik_observation.py",
+      "roles": [
+        "training",
+        "evaluation",
+        "forward_inference"
+      ]
+    },
+    {
+      "path": "srpdik/kinematics/__init__.py",
+      "roles": [
+        "robot_runtime"
+      ]
+    },
+    {
+      "path": "srpdik/kinematics/adaptive_damping.py",
+      "roles": [
+        "robot_runtime"
+      ]
+    },
+    {
+      "path": "srpdik/kinematics/forward_kinematics.py",
+      "roles": [
+        "robot_runtime"
+      ]
+    },
+    {
+      "path": "srpdik/kinematics/jacobian.py",
+      "roles": [
+        "robot_runtime"
+      ]
+    },
+    {
+      "path": "srpdik/kinematics/joint_limit_utils.py",
+      "roles": [
+        "robot_runtime"
+      ]
+    },
+    {
+      "path": "srpdik/kinematics/model_loader.py",
+      "roles": [
+        "robot_runtime"
+      ]
+    },
+    {
+      "path": "srpdik/kinematics/pose_error.py",
+      "roles": [
+        "robot_runtime"
+      ]
+    },
+    {
+      "path": "srpdik/kinematics/quaternion_utils.py",
+      "roles": [
+        "robot_runtime"
+      ]
+    },
+    {
+      "path": "srpdik/kinematics/rotation_utils.py",
+      "roles": [
+        "robot_runtime"
+      ]
+    },
+    {
+      "path": "srpdik/kinematics/singularity_metrics.py",
+      "roles": [
+        "robot_runtime"
+      ]
+    },
+    {
+      "path": "srpdik/mpdik_candidate_ranking.py",
+      "roles": [
+        "training",
+        "evaluation"
+      ]
+    },
+    {
+      "path": "srpdik/mpdik_config.py",
+      "roles": [
+        "configuration"
+      ]
+    },
+    {
+      "path": "srpdik/mpdik_constants.py",
+      "roles": [
+        "configuration"
+      ]
+    },
+    {
+      "path": "srpdik/mpdik_error_metrics.py",
+      "roles": [
+        "robot_runtime"
+      ]
+    },
+    {
+      "path": "srpdik/paths.py",
+      "roles": [
+        "configuration"
+      ]
+    },
+    {
+      "path": "srpdik/policy/__init__.py",
+      "roles": [
+        "training",
+        "evaluation"
+      ]
+    },
+    {
+      "path": "srpdik/policy/mpdik_action.py",
+      "roles": [
+        "training",
+        "evaluation",
+        "forward_inference"
+      ]
+    },
+    {
+      "path": "srpdik/policy/mpdik_reward.py",
+      "roles": [
+        "training",
+        "evaluation"
+      ]
+    },
+    {
+      "path": "srpdik/training/__init__.py",
+      "roles": [
+        "training",
+        "evaluation"
+      ]
+    },
+    {
+      "path": "srpdik/training/mpdik_ppo_factory.py",
+      "roles": [
+        "training"
+      ]
+    },
+    {
+      "path": "srpdik/utils/__init__.py",
+      "roles": [
+        "configuration"
+      ]
+    },
+    {
+      "path": "srpdik/utils/checksum.py",
+      "roles": [
+        "configuration"
+      ]
+    },
+    {
+      "path": "srpdik/utils/json_io.py",
+      "roles": [
+        "configuration"
+      ]
+    },
+    {
+      "path": "srpdik/utils/seeding.py",
+      "roles": [
+        "configuration"
+      ]
+    },
+    {
+      "path": "train_mpdik.py",
+      "roles": [
+        "training"
+      ]
+    }
+  ]
+}

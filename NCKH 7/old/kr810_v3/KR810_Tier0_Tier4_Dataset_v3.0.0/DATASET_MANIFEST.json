@@ -1,0 +1,36 @@
+{
+  "counts": {
+    "canonical_poses_total": 126000,
+    "canonical_waypoints_per_trajectory": 200,
+    "point_ik_by_split": {
+      "development": 1200,
+      "frozen_test": 3600,
+      "validation": 1200
+    },
+    "point_ik_total": 6000,
+    "trajectories_by_split": {
+      "development": 210,
+      "frozen_test": 210,
+      "validation": 210
+    },
+    "trajectories_total": 630,
+    "trials_by_split": {
+      "development": 210,
+      "frozen_test": 210,
+      "validation": 210
+    },
+    "trials_per_trajectory": 1,
+    "trials_total": 630
+  },
+  "generated_from": "PROMPT_KR810_DATASET_V3.md",
+  "name": "kassow-kr810-dataset-v3-tier0-tier4-kinematics",
+  "protected_content_included": false,
+  "schema_version": "3.0.0",
+  "scope": "Tier 0-4 kinematics only; no PPO/MPDIK/MAPPO/dynamics/actuators/controllers/torque/collision/real-robot content.",
+  "splits": [
+    "development",
+    "validation",
+    "frozen_test"
+  ],
+  "version": "3.0.0"
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tier0_state_schema.json",
+  "title": "Dataset v2 Tier 0 State/Checksum Record",
+  "description": "A single Tier 0 validation state (FK, Jacobian, or singularity) plus its checksum-manifest metadata.",
+  "type": "object",
+  "required": [
+    "state_type",
+    "sample_id",
+    "q_sample",
+    "source_seed"
+  ],
+  "properties": {
+    "state_type": {
+      "type": "string",
+      "enum": [
+        "fk",
+        "jacobian",
+        "singularity"
+      ]
+    },
+    "sample_id": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "q_sample": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 7,
+      "maxItems": 7
+    },
+    "source_seed": {
+      "type": "integer"
+    },
+    "sample_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,240 @@
+{
+  "package_name": "kr810_mpdik_v6",
+  "distribution_variant": "train_eval_compact",
+  "distribution_variant_note": "A tinned-down runtime-only distribution of kr810_mpdik_v6, built for Kaggle/Linux training, checkpoint evaluation, official model selection, and forward-only actor export/evaluation. Same algorithm/config/code identity as kr810_mpdik_v6_fixed; excludes tests/, migration history docs, and Windows .bat launchers. See RUNTIME_FILE_AUDIT.json for every retained file's role(s).",
+  "package_version": "6.0.0",
+  "built_utc": "2026-08-05T00:00:00Z",
+  "source_packages": [
+    "kr810_mpdik_v5.zip",
+    "kr810_mpdik_v3.zip (reward module only)",
+    "kr810_dls_v2.zip (DLS-formulation cross-check)",
+    "KR810_Frozen630_MPDIK_Dataset_v5.0.0.zip"
+  ],
+  "method": "KR810-MPDIK-V6-DLS-FIRST-PPO-RESCUE-20D",
+  "method_version": "6.0.0-mpdik-v6-dls-first-rescue-20d",
+  "_method_version_note": "V6 keeps V5's DLS-first, multi-attempt PPO-seeded full-DLS rescue pipeline unchanged in shape (baseline always first; PPO only consulted after a baseline failure; the failed baseline's own joint result is discarded outright). Rescue's first observation is built from q_waypoint_start; after each finite rescue failure, q_current is updated to that attempt's own result.q_solution to build the next observation; each individual DLS solve starts from the absolute seed PPO produced for that attempt, never from q_waypoint_start itself. It changes the observation from V5's 28-D (target-aware + previous_ppo_action(7) + attempt_progress(1)) to a 20-D target-aware observation with no rescue-context fields, and replaces V5's rescue-only reward with the V3/paper TCR+TPR formula, executed by refactored V6 code (not a byte-identical port).",
+
+  "v5_checkpoint_compatible": false,
+  "v5_incompatibility_reason": "observation_dim changed 28 -> 20 (previous_ppo_action and attempt_progress removed), observation_schema_version changed mpdik-v5-target-aware28d-v1.0.0 -> kr810_mpdik_v6_target_aware_20d, reward_schema_version changed from V5's rescue reward to the V3/paper TCR+TPR formula, and manifest_version changed mpdik-checkpoint-v5.0.0 -> mpdik-checkpoint-v6.0.0. kr810_mpdik.checkpoint.assert_mpdik_v6_compatible raises CheckpointError with an explicit 'observation schema mismatch' message naming both dimensions, rather than silently reinterpreting a V5 (or older) checkpoint.",
+
+  "robot": "Kassow KR810 (7-DOF)",
+  "bundled_dataset": true,
+  "dataset_placeholder_included": false,
+  "dataset_name": "KR810_Frozen630_MPDIK_Dataset_v5.0.0",
+  "dataset_role": "fixed_mpdik_training_and_evaluation_task_set",
+  "dataset_role_note": "This dataset is used for fixed-task training and controlled DLS-vs-MPDIK comparison. It is never described as held-out, unseen, or a generalization test. It is copied byte-identical from kr810_mpdik_v5; not regenerated, not resampled, not renamed.",
+  "default_dataset_relative_path": "data_trajectory/KR810_Frozen630_MPDIK_Dataset_v5.0.0/frozen_trials_630.npz",
+  "default_dataset_directory_relative_path": "data_trajectory/KR810_Frozen630_MPDIK_Dataset_v5.0.0",
+  "dataset_selected_by_path": true,
+  "dataset_path_cli_flag": "--dataset-path",
+  "num_trials": 630,
+  "waypoints_per_trial": 200,
+  "total_waypoints": 126000,
+  "quaternion_convention": "wxyz",
+  "max_quaternion_norm_error_allowed": 1e-08,
+
+  "observation_dim": 20,
+  "observation_schema": "kr810_mpdik_v6_target_aware_20d",
+  "observation_fields": [
+    { "name": "normalized_current_q", "slice": "0:7" },
+    { "name": "signed_position_error_world", "slice": "7:10" },
+    { "name": "signed_orientation_error_world", "slice": "10:13" },
+    { "name": "normalized_target_position", "slice": "13:16" },
+    { "name": "canonical_target_quaternion_wxyz", "slice": "16:20" }
+  ],
+  "observation_fields_removed_from_v5": ["previous_ppo_action", "attempt_progress"],
+  "position_error_scale_m": 0.85,
+  "target_position_scale_m": 0.85,
+  "orientation_error_scale_rad": 3.14159265358979323846,
+
+  "action_dim": 7,
+  "action_schema": "mpdik-v6-absolute-seed7d-v1.0.0",
+  "action_semantics": "absolute_dls_seed",
+  "action_mapping_formula": "q_seed_j = q_min_j + (a_j + 1) / 2 * (q_max_j - q_min_j), then clip_to_operational_limits",
+
+  "standard_position_threshold_m": 0.0001,
+  "standard_position_threshold_mm": 0.1,
+  "standard_orientation_threshold_deg": 0.1,
+  "comparison_operator": "<=",
+  "success_requires_both": true,
+
+  "dls_max_iterations": 300,
+  "dls_resolved_parameters": {
+    "clip_to_operational_limits": true,
+    "damping_mode": "adaptive",
+    "joint_limit_avoidance": false,
+    "lambda_max": 0.2,
+    "lambda_min": 0.0001,
+    "max_iterations": 300,
+    "max_joint_step_rad": 0.1,
+    "orientation_success_threshold_deg": 0.1,
+    "orientation_weight": 0.2,
+    "position_success_threshold_m": 0.0001,
+    "position_weight": 1.0,
+    "singularity_sigma_threshold": 0.03,
+    "step_scale": 1.0
+  },
+
+  "reward_schema": "kr810_mpdik_v6_paper_tcr_tpr_reward_v1.0.0",
+  "reward_source": "V6 keeps the V3/paper TCR+TPR reward formula and coefficients (see reward_constants) exactly, but the implementation in srpdik/policy/mpdik_reward.py is a refactored V6 rewrite with finite-safety additions, not a byte-identical copy of kr810_mpdik_v3/srpdik/policy/mpdik_reward.py.",
+  "reward_constants": {
+    "incomplete_tcr": -0.003,
+    "timeout_reward": -3.0,
+    "max_attempts": 1000,
+    "success_base": 3.0,
+    "success_scale": 1.0e6,
+    "regression_damping": 0.25,
+    "orientation_weight": 0.425,
+    "proximity_divisor": 10.0,
+    "initial_mde": 0.85,
+    "initial_moe": 2.0
+  },
+
+  "mpdik_step_semantics": "DLS-first baseline (discarded on failure); on failure, up to 1000 PPO rescue attempts, each an absolute-seed PPO action plus one full DLS solve. Rescue's first observation is built from q_waypoint_start; after each finite rescue failure, q_current is updated to that attempt's own q_solution to build the next observation. Each individual DLS solve starts from the absolute seed PPO just produced for that attempt, never from q_waypoint_start itself and never from the discarded baseline.",
+  "mpdik_step_pipeline": [
+    "DLS_baseline_solve_discarded_on_failure",
+    "PPO_rescue_absolute_seed_proposal",
+    "DLS_full_solve",
+    "reward",
+    "rescue_or_waypoint_transition"
+  ],
+  "ppo_decisions_per_env_step": 1,
+  "dls_full_solves_per_env_step": 1,
+  "rewards_per_env_step": 1,
+  "max_ppo_attempts_per_failed_waypoint": 1000,
+
+  "candidate_ranking": {
+    "source": "each finite rescue attempt's own final result.q_solution only (never the baseline, never q_best_iterate)",
+    "normalized_position": "position_error_m / 0.0001",
+    "normalized_orientation": "orientation_error_deg / 0.1",
+    "primary_score": "max(normalized_position, normalized_orientation)",
+    "secondary_score": "normalized_position + normalized_orientation",
+    "ranking_key": "(primary_score, secondary_score, attempt_index), smaller is better"
+  },
+
+  "n_envs": 4,
+  "vec_env": "DummyVecEnv",
+  "ppo_seed": 11,
+  "seed_cli_supported": false,
+  "multi_seed_supported": false,
+  "seed_is_dataset_selector": false,
+  "trial_order": "deterministic_fixed_partition_by_env",
+  "waypoint_order": "sequential_0_to_199",
+  "shuffle_trials": false,
+  "shuffle_waypoints": false,
+  "random_trial_sampling": false,
+  "trial_partition_n_envs_4": {
+    "env_0": "0, 4, 8, ..., 628 (158 trials)",
+    "env_1": "1, 5, 9, ..., 629 (158 trials)",
+    "env_2": "2, 6, 10, ..., 626 (157 trials)",
+    "env_3": "3, 7, 11, ..., 627 (157 trials)"
+  },
+
+  "ppo_config": {
+    "learning_rate": 0.0002,
+    "n_steps": 512,
+    "batch_size": 1024,
+    "n_epochs": 3,
+    "gamma": 0.99,
+    "gae_lambda": 0.99,
+    "clip_range": 0.3,
+    "ent_coef": 0.001,
+    "actor_hidden_layers": [512, 512],
+    "critic_hidden_layers": [512, 512],
+    "activation": "tanh",
+    "policy_class": "MlpPolicy",
+    "device": "cpu",
+    "n_envs": 4,
+    "seed": 11,
+    "total_timesteps_requested": 400000,
+    "observation_dim": 20,
+    "action_dim": 7
+  },
+  "ppo_hyperparameters_retuned_from_v5": false,
+  "rollout_size": 2048,
+  "minibatches_per_epoch": 2,
+  "optimizer_updates_per_rollout": 6,
+  "requested_total_timesteps": 400000,
+  "expected_actual_total_timesteps": 401408,
+  "checkpoint_interval_timesteps": 51200,
+
+  "trajectory_failure_transition_policy": "dls_first_ppo_rescue_best_finite_result_propagation",
+
+  "ranking_policy": {
+    "ranking_policy_version": "mpdik-v6-ranking-v1.0.0",
+    "criteria_in_order": [
+      { "metric": "complete_trajectory_runs", "direction": "maximize", "rank": "1" },
+      { "metric": "successful_waypoints", "direction": "maximize", "rank": "2" },
+      { "metric": "ppo_rescued_waypoints", "direction": "maximize", "rank": "3" },
+      { "metric": "ppo_unresolved_waypoints", "direction": "minimize", "rank": "4" },
+      { "metric": "mean_attempt_to_success", "direction": "minimize", "rank": "5" },
+      { "metric": "overall_position_rmse_mm", "direction": "minimize", "rank": "6" },
+      { "metric": "overall_orientation_rmse_deg", "direction": "minimize", "rank": "7" },
+      { "metric": "evaluation_runtime_seconds", "direction": "minimize", "rank": "8" },
+      { "metric": "checkpoint_timestep", "direction": "minimize", "rank": "9 (tie-break only)" }
+    ],
+    "excluded_from_ranking": [
+      "training_reward", "episode_reward", "policy_loss", "value_loss", "entropy",
+      "last_checkpoint", "largest_timestep", "seed", "training_wall_clock_time",
+      "rescue_rate", "non_finite_attempt_count"
+    ],
+    "deterministic": true,
+    "subset_evaluation_allowed_for_selection": false
+  },
+  "best_model_copy_rule": "byte-identical copy of the winning checkpoint; SHA-256(best_model.zip) == SHA-256(source checkpoint) is verified",
+
+  "full_dataset_export": {
+    "filename": "trajectory_joint_solutions_630x200x7.npz",
+    "arrays": {
+      "q_solution": "(630, 200, 7) float64",
+      "waypoint_success": "(630, 200) bool",
+      "waypoint_source": "(630, 200) string",
+      "attempts_used": "(630, 200) int32"
+    }
+  },
+
+  "files_rewritten_for_v6": [
+    "srpdik/mpdik_constants.py",
+    "srpdik/features/mpdik_observation.py (20-D, drops previous_ppo_action/attempt_progress)",
+    "srpdik/policy/mpdik_reward.py (V3/paper TCR+TPR formula and coefficients, refactored V6 code -- not a byte-identical copy)",
+    "srpdik/mpdik_candidate_ranking.py (new -- V6 spec section 7 ranking, replaces V5's mpdik_error_metrics-based ranking for the rescue candidate pool)",
+    "srpdik/envs/mpdik_ppo_dls_env.py",
+    "srpdik/mpdik_config.py",
+    "srpdik/envs/__init__.py, srpdik/features/__init__.py, srpdik/policy/__init__.py",
+    "kr810_mpdik/evaluate.py",
+    "kr810_mpdik/checkpoint.py (identity/version fields + assert_mpdik_v6_compatible)",
+    "kr810_mpdik/reporting.py (q1..q7 CSV columns, V6 waypoint fields, trajectory_solutions npz export)",
+    "kr810_mpdik/ranking.py (V6 spec section 12 ordering)",
+    "kr810_mpdik/checkpoint_evaluator.py, kr810_mpdik/artifact_packaging.py, kr810_mpdik/train.py, kr810_mpdik/checkpoint_callback.py (identity strings; checkpoint_callback.py also fixes a pre-existing V5 `_state`/`_trial_state` attribute-name bug)",
+    "kr810_mpdik/__init__.py",
+    "train_mpdik.py, evaluate_mpdik.py, select_best_mpdik.py, run_train_select_evaluate.py (docstrings/text)",
+    "configs/mpdik_training_v6.json (new, replaces mpdik_training_v5.json)",
+    "configs/mpdik_ppo_v6.json (new, replaces mpdik_ppo_v5.json)",
+    "configs/mpdik_reward_v6.json (new, replaces mpdik_reward_v5.json, ported from kr810_mpdik_v3/configs/mpdik_reward_standard.json)",
+    "scripts/preflight_v6.py (new, replaces scripts/preflight_one_waypoint.py)",
+    "tests/test_observation.py, tests/test_reward.py, tests/test_environment.py, tests/test_evaluation.py, tests/test_checkpoint_compat.py, tests/test_artifact_packaging.py, tests/test_static_v6_algorithm.py (rewritten for V6)",
+    "README.md, KAGGLE_QUICKSTART.md, ALGORITHM_V6.md (new), OBSERVATION_20D.md (new), MIGRATION_V5_TO_V6.md (new)"
+  ],
+  "files_unchanged_from_v5": [
+    "assets/ (KR810 MJCF + meshes)",
+    "configs/robot.json, configs/standard.json, configs/dls_locked.json, configs/dataset_path.json",
+    "data_trajectory/KR810_Frozen630_MPDIK_Dataset_v5.0.0/ (byte-identical dataset)",
+    "srpdik/dls/ (solver.py, locked_config.py, standard_success.py -- math, damping, stagnation, failure reasons untouched)",
+    "srpdik/kinematics/ (forward_kinematics.py, jacobian.py, pose_error.py, quaternion_utils.py, rotation_utils.py, joint_limit_utils.py, model_loader.py, singularity_metrics.py, adaptive_damping.py)",
+    "srpdik/policy/mpdik_action.py (absolute DLS-seed mapping, unchanged formula)",
+    "srpdik/mpdik_error_metrics.py (kept for the DLS solver's own internal best-iterate tracking only; not read by the V6 rescue candidate pool)",
+    "srpdik/mpdik_config.py action/environment loader shape, srpdik/paths.py, srpdik/utils/, srpdik/exceptions.py",
+    "kr810_mpdik/dataset_path_resolver.py, kr810_mpdik/dataset_v5_loader.py, kr810_mpdik/deterministic_trial_scheduler.py, kr810_mpdik/trajectory_coordinator.py, kr810_mpdik/model_selection.py",
+    "srpdik/training/mpdik_ppo_factory.py (behavior unchanged; docstrings updated)",
+    "tests/test_action.py, tests/test_dls_solver.py, tests/test_error_metrics.py, tests/test_scheduler.py, tests/conftest.py",
+    "scripts/point_ik_dls_diagnostic.py (renamed from pure_dls_diagnostic.py -- point-IK only, does not estimate trajectory baseline-failure rate)",
+    "scripts/sequential_dls_baseline_census.py (new -- sequential propagation baseline census, PPO disabled, V6 prompt section 4.5)",
+    "scripts/export_frozen_actor.py, scripts/verify_forward_parity.py, kr810_mpdik/frozen_actor.py, evaluate_frozen_actor.py (new -- forward-only PPO actor export/evaluation)",
+    "requirements.txt"
+  ],
+
+  "packaging_excludes": [
+    "__pycache__", ".git", "venv/build tools", "duplicated dataset copies", "training artifacts",
+    "the V5 source zip", "the V3/DLS-V2 source zips", "the research PDF"
+  ]
+}

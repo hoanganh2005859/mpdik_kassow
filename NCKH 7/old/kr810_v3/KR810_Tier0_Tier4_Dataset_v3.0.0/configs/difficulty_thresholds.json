@@ -1,0 +1,44 @@
+{
+  "status": "locked",
+  "calibration_source": "docs/V2_THRESHOLD_CALIBRATION.md",
+  "calibration_seed": 42,
+  "candidate_pool_size": {
+    "generic": 50000,
+    "singularity_biased": 20000
+  },
+  "near_joint_limit": {
+    "metric": "normalized_joint_limit_margin",
+    "metric_source": "kinematics/joint_limit_utils.py::minimum_joint_limit_margin",
+    "definition": "normalized",
+    "threshold_normalized": 0.024991237796029034,
+    "threshold_percentile": 10,
+    "rationale": "P10 of the generic candidate pool's per-configuration normalized minimum joint-limit margin; normalized (not absolute-rad) because KR810's operational half-ranges differ ~2.9x between joint_2/joint_4 (~2.18 rad) and the other five joints (~6.28 rad) -- an absolute-rad threshold was found to make joint_2/joint_4 control the ranking ~6x more often than the other joints (see calibration doc).",
+    "absolute_threshold_rad_diagnostic": 0.10238099902013219,
+    "absolute_threshold_status": "diagnostic_only_not_used_for_classification"
+  },
+  "near_singularity": {
+    "metric": "sigma_min",
+    "metric_source": "kinematics/singularity_metrics.py::minimum_singular_value",
+    "threshold_sigma_min": 0.03,
+    "threshold_source": "reused unchanged from repo root configs/dls_config.json:singularity_sigma_threshold (v1 shared DLS config); already reused by generators/_trajectory_common.py::select_anchor (ANCHOR_SIGMA_RATIO=3.0) and by dataset_v2/tier0_generation.py's Tier 0 singularity-state classifier"
+  },
+  "moderately_conditioned": {
+    "upper_bound_sigma_min": 0.09,
+    "multiplier": 3.0,
+    "multiplier_source": "same 3.0 multiplier already used by select_anchor's ANCHOR_SIGMA_RATIO and by Tier 0's singularity_moderate_upper_multiplier"
+  },
+  "regular": {
+    "min_sigma_min": 0.09,
+    "min_normalized_joint_limit_margin": 0.024991237796029034,
+    "note": "regular = sigma_min > moderately_conditioned upper bound AND normalized margin > near_joint_limit threshold (non-overlapping complement of the other two classes)."
+  },
+  "classification_priority_highest_first": [
+    "near_singularity",
+    "near_joint_limit",
+    "large_orientation_change",
+    "far_target",
+    "medium_target",
+    "near_target"
+  ],
+  "classification_priority_note": "A candidate qualifying for more than one difficulty group is assigned to the highest-priority group in classification_priority_highest_first; matches v1's generators/generate_point_ik_dataset.py::PRIORITY_ORDER unchanged."
+}

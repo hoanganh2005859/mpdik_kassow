@@ -1,0 +1,10 @@
+{
+  "_status": "engineering_default",
+  "_note": "MPDIK environment config: Point-IK is the primary training mode (prompt section 9.1). Set task_mode to 'trajectory' for tracking (prompt 9.2). recovery_policy applies only to trajectory tracking.",
+  "method": "MPDIK-PPO-DLS",
+  "task_mode": "point_ik",
+  "split": "development",
+  "training_mode": true,
+  "trajectory_horizon": 400,
+  "recovery_policy": "last_successful_then_trial_initial"
+}

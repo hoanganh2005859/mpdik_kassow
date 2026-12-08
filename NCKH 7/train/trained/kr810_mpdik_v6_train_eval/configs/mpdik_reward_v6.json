@@ -1,0 +1,44 @@
+{
+  "_status": "engineering_default",
+  "_note": "MPDIK V6 reward config (V6 spec section 9 / 11.3). Reward = TCR + TPR, computed only for PPO rescue attempts -- a baseline-success waypoint never produces a PPO reward or PPO transition. Every coefficient and threshold here matches kr810_mpdik_v3's configs/mpdik_reward_standard.json in value, but the key names and file layout have been reorganized for V6 (not a byte-identical copy of that file). Replaces V5's rescue-only progress/precision/continuity/duplicate-action reward entirely; that reward and its config keys (duplicate_action_sigma, failure_progress_weight, failure_constant, failure_duplicate_weight, success_progress_weight, success_precision_weight, success_continuity_weight, timeout_terminal_penalty, non_finite_reward) do not exist in this config.",
+  "_source_v3_file": "kr810_mpdik_v3/configs/mpdik_reward_standard.json",
+  "_threshold_source_of_truth": "configs/standard.json",
+  "_dls_max_iterations_source_of_truth": "configs/dls_locked.json resolved_parameters.max_iterations",
+  "method": "KR810-MPDIK-V6-DLS-FIRST-PPO-RESCUE-20D",
+  "position_threshold_m": 0.0001,
+  "orientation_threshold_deg": 0.1,
+  "incomplete_tcr": -0.003,
+  "max_attempts": 1000,
+  "timeout_reward": -3.0,
+  "success_base": 3.0,
+  "success_scale": 1.0e6,
+  "regression_damping": 0.25,
+  "orientation_weight": 0.425,
+  "proximity_divisor": 10.0,
+  "initial_mde": 0.85,
+  "initial_moe": 2.0,
+  "dls_max_iterations": 300,
+  "_formula": {
+    "DE": "Euclidean position error, meters",
+    "theta": "SO(3) geodesic orientation error, radians",
+    "OE": "1 - cos(theta / 2)",
+    "AOE": "1 + OE",
+    "EF": "DE * AOE + OE",
+    "OET": "1 - cos(radians(orientation_threshold_deg) / 2)",
+    "ET": "position_threshold_m * (1 + OET) + OET",
+    "TCR_success": "success_base + (ET - EF) * success_scale",
+    "TCR_incomplete": "incomplete_tcr",
+    "DPR": "if DE < MDE_prev: MDE_prev - DE; else: regression_damping * (MDE_prev - DE)",
+    "OPR": "if OE < MOE_prev: MOE_prev - OE; else: regression_damping * (MOE_prev - OE)",
+    "TPR": "(DPR + orientation_weight * OPR) / proximity_divisor",
+    "reward": "TCR + TPR",
+    "minima_update": "MDE <- min(MDE_prev, DE); MOE <- min(MOE_prev, OE); computed AFTER TCR and TPR",
+    "timeout_at_attempt_1000": {
+      "reward": "timeout_reward",
+      "note": "applies only when attempt_index >= max_attempts AND the attempt did not reach the completion standard; a successful attempt 1000 keeps its success reward unchanged"
+    },
+    "non_finite": {
+      "note": "a non-finite PPO action or non-finite full-DLS result never updates current_q, MDE/MOE, or the candidate pool; the reward is computed from current_q's own (already finite, already-known-incomplete) errors against the target, using the same TCR+TPR formula"
+    }
+  }
+}

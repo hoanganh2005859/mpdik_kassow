@@ -1,0 +1,2 @@
+WARNING Wed Dec  2 14:39:50 2026: EPA: origin lies on affine hull of face
+

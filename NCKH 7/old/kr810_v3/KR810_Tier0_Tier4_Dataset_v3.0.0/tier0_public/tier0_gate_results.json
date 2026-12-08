@@ -1,0 +1,9 @@
+{
+  "counts": {
+    "fk_states": 1000,
+    "jacobian_states": 1000,
+    "singularity_states": 600
+  },
+  "passed": true,
+  "reasons": []
+}

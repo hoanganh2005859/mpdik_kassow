@@ -1,0 +1,68 @@
+{
+  "_status": "engineering_default",
+  "_note": "MPDIK V6 training config: the 20-D target-aware observation schema (V5's 28-D observation minus previous_ppo_action(7) and attempt_progress(1)), the 7-D absolute-DLS-seed action schema (unchanged mapping from V1-V5), and the Dataset V5 DLS-first PPO-rescue trajectory protocol, merged into one file. V6 keeps V5's rescue loop (DLS baseline always first; PPO only consulted after a baseline failure; one PPO action maps to one absolute joint seed for exactly one full DLS solve) but removes every rescue-attempt-context field from the observation. A rescue's first observation is built from the waypoint's own starting seed (q_waypoint_start); after each finite rescue failure, q_current is updated to that attempt's own result.q_solution to build the next observation. Each individual DLS solve starts from the absolute seed PPO just produced for that attempt, never from q_waypoint_start itself and never from the failed baseline's own joint result. The environment/sampling block is otherwise the same shape as V5: the 630 trials are still dealt to n_envs environments by a fixed, non-random partition.",
+  "_source_v5_file": "kr810_mpdik_v5/configs/mpdik_training_v5.json",
+  "method": "KR810-MPDIK-V6-DLS-FIRST-PPO-RESCUE-20D",
+
+  "observation": {
+    "schema_version": "kr810_mpdik_v6_target_aware_20d",
+    "observation_dim": 20,
+    "dtype": "float32",
+    "field_order": [
+      { "name": "normalized_current_q", "slice": "0:7" },
+      { "name": "signed_position_error_world", "slice": "7:10" },
+      { "name": "signed_orientation_error_world", "slice": "10:13" },
+      { "name": "normalized_target_position", "slice": "13:16" },
+      { "name": "canonical_target_quaternion_wxyz", "slice": "16:20" }
+    ],
+    "normalization": {
+      "position_error_scale_m": 0.85,
+      "target_position_scale_m": 0.85,
+      "orientation_error_scale_rad": 3.14159265358979323846
+    },
+    "_normalization_note": "Fixed physical scales only -- never dataset mean/std, so there is no data-leakage channel from the evaluation task set into normalization. orientation_error_scale_rad is pi: the maximum possible SO(3) geodesic angle. There is no previous_ppo_action field and no attempt_progress field in this schema, under any name."
+  },
+
+  "action": {
+    "schema_version": "mpdik-v6-absolute-seed7d-v1.0.0",
+    "action_dim": 7,
+    "action_low": -1.0,
+    "action_high": 1.0,
+    "mapping": "absolute_dls_seed",
+    "mapping_formula": "q_seed_j = q_min_j + (a_j + 1) / 2 * (q_max_j - q_min_j), then clip_to_operational_limits",
+    "_semantics_note": "Identical affine mapping to V1-V5. PPO proposes an initial joint seed for exactly one full-DLS rescue attempt -- never a residual/delta seed, never an alpha-scaled search step, and never scored on its own."
+  },
+
+  "environment": {
+    "task_mode": "trajectory",
+    "dataset": "KR810_Frozen630_MPDIK_Dataset_v5.0.0",
+    "num_trials": 630,
+    "waypoints_per_trial": 200,
+    "trajectory_horizon": 200,
+    "quaternion_convention": "wxyz",
+    "recovery_policy": "dls_first_ppo_rescue_best_finite_result_propagation",
+    "_recovery_policy_semantics": "Every waypoint always runs one full DLS baseline solve first, seeded from q_waypoint_start (the previous waypoint's selected solution, or q_initial at waypoint 0). A baseline success is kept as-is and PPO is never called for that waypoint. A baseline failure is discarded outright (never used as a candidate, never propagated) and opens a PPO rescue of up to max_ppo_attempts_per_failed_waypoint attempts. Rescue's first observation is built from q_waypoint_start; after each finite rescue failure, q_current is updated to that attempt's own result.q_solution to build the next observation. Each individual DLS solve starts from the absolute seed PPO just produced for that attempt, never from q_waypoint_start itself and never from the discarded baseline, stopping the instant one succeeds. If the baseline and every rescue attempt fail, the finite rescue candidate (never the baseline) with the best V6 spec section 7 ranking key becomes the waypoint's selected solution; with no finite rescue candidate at all, the waypoint keeps q_waypoint_start unchanged. There is no 'last successful waypoint' fallback and no rollback to any earlier waypoint.",
+    "max_ppo_attempts_per_failed_waypoint": 1000,
+    "step_semantics": "DLS-first baseline (discarded on failure); on failure, up to 1000 PPO rescue attempts, each an absolute-seed PPO action plus one full DLS solve. Rescue's first observation is built from q_waypoint_start; after each finite rescue failure, q_current is updated to that attempt's own q_solution to build the next observation. Each individual DLS solve starts from the absolute seed PPO just produced for that attempt, never from q_waypoint_start itself and never from the discarded baseline.",
+    "step_pipeline": ["DLS_baseline_solve_discarded_on_failure", "PPO_rescue_absolute_seed_proposal", "DLS_full_solve", "reward", "rescue_or_waypoint_transition"],
+    "fatal_on_non_finite_trajectory_state": true
+  },
+
+  "sampling": {
+    "trial_order": "deterministic_fixed_partition_by_env",
+    "waypoint_order": "sequential_0_to_199",
+    "shuffle_trials": false,
+    "shuffle_waypoints": false,
+    "random_trial_sampling": false,
+    "reset_q_seed_per_waypoint": false,
+    "n_envs": 4,
+    "partition_rule": "env r (r = 0..n_envs-1) owns trial_index r, r + n_envs, r + 2*n_envs, ... in strictly ascending order; after its last trial it wraps to the first trial of its own partition. The partition and its order never change between passes.",
+    "partition_preview": {
+      "env_0": "0, 4, 8, ..., 628  (158 trials)",
+      "env_1": "1, 5, 9, ..., 629  (158 trials)",
+      "env_2": "2, 6, 10, ..., 626 (157 trials)",
+      "env_3": "3, 7, 11, ..., 627 (157 trials)"
+    },
+    "_note": "No permutation, no shuffling and no random sampling of any kind: the trial order is a pure function of (env_rank, position). The seed in configs/mpdik_ppo_v6.json plays no part in trial selection. Waypoints inside a trial are always visited 0 -> 199. Unchanged from V1-V5."
+  }
+}

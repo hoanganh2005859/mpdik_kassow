@@ -1,0 +1,4 @@
+{
+  "status": "not_yet_defined",
+  "note": "Dataset v2 evaluation acceptance thresholds are not specified by specs/DLS_DATASET_V2_SPEC.md and must not be invented here; populate this file in a later phase once thresholds are locked, following the frozen-test protocol in configs/split_policy.json."
+}

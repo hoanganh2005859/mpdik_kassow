@@ -1,0 +1,96 @@
+{
+  "_status": "engineering_default",
+  "_note": "The locked horizon ladder 1/8/32/128/400 (design section 13). Budgets, intervals and gate thresholds are bring-up defaults, NOT tuned values -- no run has yet established what a passing degradation rate should be at each horizon. Every budget and interval is measured in STAGE-LOCAL timesteps: a stage's counters restart at zero when it begins, so a stage entered late in a run still gets its full budget and a resumed run continues where that stage left off.",
+  "schema_version": "curriculum-v1.0.0",
+  "method_version": "0.2.0-core",
+  "stages": [
+    {
+      "stage_id": "h1",
+      "_note": "Single-waypoint credit assignment: the residual's effect on one solve, with no propagation.",
+      "horizon": 1,
+      "timestep_budget": 100000,
+      "initialization_episode_fraction": 0.5,
+      "evaluation_interval_steps": 10000,
+      "checkpoint_interval_steps": 20000,
+      "acceptance_gate": {
+        "min_evaluations": 2,
+        "max_degradation_rate": 0.02,
+        "min_standard_success_rate": 0.5,
+        "max_safety_fallback_rate": 0.9,
+        "require_finite_metrics": true
+      },
+      "rollback_policy": "restore_best_checkpoint",
+      "max_retries": 1
+    },
+    {
+      "stage_id": "h8",
+      "_note": "First stage where a bad seed can propagate down a chain.",
+      "horizon": 8,
+      "timestep_budget": 200000,
+      "initialization_episode_fraction": 0.4,
+      "evaluation_interval_steps": 20000,
+      "checkpoint_interval_steps": 40000,
+      "acceptance_gate": {
+        "min_evaluations": 2,
+        "max_degradation_rate": 0.02,
+        "min_standard_success_rate": 0.5,
+        "max_safety_fallback_rate": 0.9,
+        "require_finite_metrics": true
+      },
+      "rollback_policy": "restore_best_checkpoint",
+      "max_retries": 1
+    },
+    {
+      "stage_id": "h32",
+      "horizon": 32,
+      "timestep_budget": 400000,
+      "initialization_episode_fraction": 0.3,
+      "evaluation_interval_steps": 40000,
+      "checkpoint_interval_steps": 80000,
+      "acceptance_gate": {
+        "min_evaluations": 2,
+        "max_degradation_rate": 0.02,
+        "min_standard_success_rate": 0.5,
+        "max_safety_fallback_rate": 0.9,
+        "require_finite_metrics": true
+      },
+      "rollback_policy": "restore_best_checkpoint",
+      "max_retries": 1
+    },
+    {
+      "stage_id": "h128",
+      "horizon": 128,
+      "timestep_budget": 800000,
+      "initialization_episode_fraction": 0.3,
+      "evaluation_interval_steps": 80000,
+      "checkpoint_interval_steps": 160000,
+      "acceptance_gate": {
+        "min_evaluations": 2,
+        "max_degradation_rate": 0.02,
+        "min_standard_success_rate": 0.5,
+        "max_safety_fallback_rate": 0.9,
+        "require_finite_metrics": true
+      },
+      "rollback_policy": "restore_best_checkpoint",
+      "max_retries": 1
+    },
+    {
+      "stage_id": "h400",
+      "_note": "Full trajectory. Every episode is a complete 400-waypoint chain.",
+      "horizon": 400,
+      "timestep_budget": 1200000,
+      "initialization_episode_fraction": 0.3,
+      "evaluation_interval_steps": 100000,
+      "checkpoint_interval_steps": 200000,
+      "acceptance_gate": {
+        "min_evaluations": 2,
+        "max_degradation_rate": 0.02,
+        "min_standard_success_rate": 0.5,
+        "max_safety_fallback_rate": 0.9,
+        "require_finite_metrics": true
+      },
+      "rollback_policy": "restore_best_checkpoint",
+      "max_retries": 1
+    }
+  ]
+}

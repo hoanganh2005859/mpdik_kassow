@@ -1,0 +1,44 @@
+{
+  "_source": "ported verbatim from mpdik_kassow/configs/robot_config.json (do not retune)",
+  "robot_name": "Kassow KR810",
+  "n_joints": 7,
+  "joint_names": ["joint_1", "joint_2", "joint_3", "joint_4", "joint_5", "joint_6", "joint_7"],
+  "joint_order": ["joint_1", "joint_2", "joint_3", "joint_4", "joint_5", "joint_6", "joint_7"],
+  "asset_model_path": "assets/kr810.xml",
+  "quaternion_order": "wxyz",
+  "position_unit": "meter",
+  "joint_angle_unit": "radian",
+  "orientation_report_unit": "degree",
+  "end_effector_site": "ee_site",
+  "end_effector_link": "end_effector",
+  "nq": 7,
+  "nv": 7,
+  "operational_lower_rad": [
+    -6.283185307179586,
+    -1.2217304763960306,
+    -6.283185307179586,
+    -1.2217304763960306,
+    -6.283185307179586,
+    -6.283185307179586,
+    -6.283185307179586
+  ],
+  "operational_upper_rad": [
+    6.283185307179586,
+    3.141592653589793,
+    6.283185307179586,
+    3.141592653589793,
+    6.283185307179586,
+    6.283185307179586,
+    6.283185307179586
+  ],
+  "velocity_limits_rad_s": [
+    3.9269908169872414,
+    3.9269908169872414,
+    3.9269908169872414,
+    3.9269908169872414,
+    3.9269908169872414,
+    3.9269908169872414,
+    3.9269908169872414
+  ],
+  "effort_limits": [204, 204, 85, 85, 51, 51, 51]
+}

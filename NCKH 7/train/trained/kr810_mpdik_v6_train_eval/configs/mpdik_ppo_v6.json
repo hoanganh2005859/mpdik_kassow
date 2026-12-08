@@ -1,0 +1,40 @@
+{
+  "_status": "engineering_default",
+  "_note": "MPDIK V6 PPO hyperparameters. Every value is carried over unchanged from kr810_mpdik_v6/configs/mpdik_ppo_v6.json: this upgrade changes the observation schema (28-D -> 20-D) and the reward (V5 rescue reward -> V3/paper TCR+TPR), not the PPO hyperparameters, the timestep budget, or the rollout geometry. Only 'dimensions.observation_dim' changed (28 -> 20), because the environment's observation space changed. With n_envs=4: rollout_size = n_steps 512 * 4 = 2048, divisible by batch_size 1024 -> 2 minibatches per epoch, 2 * n_epochs 3 = 6 optimizer minibatch updates per rollout. requested_total_timesteps 400000 -> actual ceil(400000/2048)*2048 = 401408.",
+  "_source_v5_file": "kr810_mpdik_v5/configs/mpdik_ppo_v5.json",
+  "_seed_policy": "ppo.seed is the locked internal reproducibility seed (11). It is NOT a dataset selector and NOT a CLI parameter: train_mpdik.py exposes no --seed flag and V6 ships no multi-seed runner. The dataset is selected exclusively by --dataset-path (see configs/dataset_path.json).",
+  "_v5_checkpoint_compatibility": "A V5 checkpoint (observation_dim=28) can never be loaded under this V6 config (observation_dim=20); kr810_mpdik.checkpoint.assert_mpdik_v6_compatible raises CheckpointError with an explicit observation-schema-mismatch message rather than silently reinterpreting the checkpoint. A V3/V4 checkpoint (observation_dim=18/20 under a different schema_version and package_name) is rejected the same way.",
+  "_timestep_semantics": "One PPO timestep == one PPO absolute joint seed + one full DLS solve (a single rescue attempt), never one waypoint. A baseline-success waypoint consumes zero PPO timesteps.",
+  "method": "KR810-MPDIK-V6-DLS-FIRST-PPO-RESCUE-20D",
+  "dimensions": { "observation_dim": 20, "action_dim": 7 },
+  "max_ppo_attempts_per_failed_waypoint": 1000,
+  "ppo": {
+    "learning_rate": 0.0002,
+    "n_steps": 512,
+    "batch_size": 1024,
+    "n_epochs": 3,
+    "gamma": 0.99,
+    "gae_lambda": 0.99,
+    "clip_range": 0.3,
+    "ent_coef": 0.001,
+    "seed": 11,
+    "device": "cpu",
+    "n_envs": 4
+  },
+  "policy": {
+    "policy_class": "MlpPolicy",
+    "activation": "tanh",
+    "actor_hidden_layers": [512, 512],
+    "critic_hidden_layers": [512, 512]
+  },
+  "total_timesteps_requested": 400000,
+  "checkpoint_interval_timesteps": 51200,
+  "_derived": {
+    "rollout_size": 2048,
+    "minibatches_per_epoch": 2,
+    "optimizer_updates_per_rollout": 6,
+    "expected_actual_total_timesteps": 401408,
+    "checkpoint_interval_rollouts": 25,
+    "_note_on_timesteps": "One PPO environment step is one rescue attempt (one absolute seed + one full DLS solve) on a waypoint whose DLS baseline already failed, so 401408 actual timesteps correspond to 401408 rescue attempts spent only on waypoints the DLS baseline could not solve by itself -- baseline-success waypoints (expected to be the majority) are processed without consuming any of this budget. Unchanged from V5."
+  }
+}

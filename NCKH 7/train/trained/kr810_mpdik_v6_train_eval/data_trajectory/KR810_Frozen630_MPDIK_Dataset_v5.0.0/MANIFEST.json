@@ -1,0 +1,54 @@
+{
+  "dataset_name": "KR810_Frozen630_MPDIK_Dataset",
+  "dataset_version": "5.0.0",
+  "source_dataset_name": "KR810_Tier0_Tier4_Dataset_v4.0.0",
+  "source_zip_absolute_path": "D:\\data\\hoang_anh\\mpdik_6\\KR810_Tier0_Tier4_Dataset_v4.0.0.zip",
+  "source_zip_sha256": "4c10366f729915697dca284007300188ab2df9baca7f6810c6a9bfa9d31534c4",
+  "number_of_trials": 630,
+  "number_of_unique_source_trajectories": 210,
+  "waypoints_per_trial": 200,
+  "robot_dof": 7,
+  "position_unit": "m",
+  "joint_unit": "rad",
+  "quaternion_convention": "wxyz",
+  "trial_index_range": [
+    0,
+    629
+  ],
+  "arrays": {
+    "trial_index": {
+      "shape": [
+        630
+      ],
+      "dtype": "int32"
+    },
+    "q_initial": {
+      "shape": [
+        630,
+        7
+      ],
+      "dtype": "float64"
+    },
+    "target_position": {
+      "shape": [
+        630,
+        200,
+        3
+      ],
+      "dtype": "float64"
+    },
+    "target_quaternion_wxyz": {
+      "shape": [
+        630,
+        200,
+        4
+      ],
+      "dtype": "float64"
+    }
+  },
+  "frozen_trials_630_npz_sha256": "341de5139620fa68532789e70a9fdbab125414311228742a43a32fafe0e4f10f",
+  "max_quaternion_norm_error": 2.220446049250313e-16,
+  "build_timestamp_utc": "2026-08-04T04:40:11Z",
+  "build_script_sha256": "b691f48d8b57d297a73883cf59f206baf5a0789d874dac6f6accadc7a27de3f7",
+  "validation_status": "PASS"
+}

@@ -1,0 +1,10 @@
+{
+  "_status": "engineering_default",
+  "_note": "MPDIK paper reward (prompt section 7): Reward = TCR + TPR. No paired SR-PPO baseline reward, rescue/degradation, action penalty, safety-fallback penalty, margin penalty, sigma penalty, or smoothness reward. incomplete_tcr is locked to the paper default -0.003; -0.0015 is a documented ablation value only (never the shipped default).",
+  "method": "MPDIK-PPO-DLS",
+  "distance_error_threshold_m": 0.0001,
+  "orientation_error_threshold_deg": 0.001,
+  "incomplete_tcr": -0.003,
+  "max_mpdik_steps_per_target": 1000,
+  "timeout_reward": -3.0
+}

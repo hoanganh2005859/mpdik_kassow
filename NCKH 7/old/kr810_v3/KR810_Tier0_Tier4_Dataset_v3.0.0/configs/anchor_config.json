@@ -1,0 +1,177 @@
+{
+  "classes": {
+    "regular": 18,
+    "near_limit": 9,
+    "near_singular": 9
+  },
+  "total": 36,
+  "anchor_id_pattern": "anchor_{class}_{index:02d}",
+  "acceptance_criteria": {
+    "regular": "sigma_min comfortably above the singularity threshold and joint-limit margin comfortably interior (reuses v1's generators/_trajectory_common.py::select_anchor predicate as-is).",
+    "near_limit": {
+      "status": "locked",
+      "threshold_normalized_joint_limit_margin": 0.024991237796029034,
+      "min_sigma_min_exclusive": 0.09,
+      "note": "normalized_joint_limit_margin <= threshold_normalized_joint_limit_margin (see configs/difficulty_thresholds.json, docs/V2_THRESHOLD_CALIBRATION.md) AND sigma_min > min_sigma_min_exclusive (Phase 5.2 class isolation), while remaining a valid, reachable configuration (never an actual limit violation)."
+    },
+    "near_singular": {
+      "status": "locked",
+      "threshold_sigma_min": 0.03,
+      "min_normalized_joint_limit_margin_exclusive": 0.024991237796029034,
+      "note": "sigma_min <= threshold_sigma_min (see configs/difficulty_thresholds.json, docs/V2_THRESHOLD_CALIBRATION.md) AND normalized_joint_limit_margin > min_normalized_joint_limit_margin_exclusive (Phase 5.2 class isolation), while remaining numerically solvable by the existing DLS solver."
+    }
+  },
+  "classification_priority_highest_first": [
+    "near_singular",
+    "near_limit",
+    "regular"
+  ],
+  "classification_priority_note": "A candidate satisfying more than one class's eligibility criteria (e.g. both near_singular and near_limit) is reported with its primary_class set to the highest-priority eligible class; both diagnostic flags (is_near_limit/is_near_singular) are always stored regardless of the primary_class assignment.",
+  "split_assignment": {
+    "splits": [
+      "development",
+      "validation",
+      "frozen_test"
+    ],
+    "counts_per_class_per_split": {
+      "regular": {
+        "development": 6,
+        "validation": 6,
+        "frozen_test": 6
+      },
+      "near_limit": {
+        "development": 3,
+        "validation": 3,
+        "frozen_test": 3
+      },
+      "near_singular": {
+        "development": 3,
+        "validation": 3,
+        "frozen_test": 3
+      }
+    },
+    "method": "each class's diversity-selected anchors are assigned to splits via a seeded deterministic permutation, sliced into the per-split counts above -- never a post-hoc random split that could unbalance a class across splits.",
+    "v3_note": "V3 [LOCKED]: per (shape, orientation_mode) cell, every anchor in a split is combined with every shape x mode (dataset_v2/core_trajectory_generation.py run_core_trajectory_generation's triples = anchor_rows x shapes x modes), so anchors-per-class-per-split is numerically identical to trajectories-per-class per cell. PROMPT_KR810_DATASET_V3.md section 3.5 requires regular 2->6, near_limit 1->3, near_singular 1->3 per cell per split -- achieved here by tripling ANCHOR_COUNT_PER_CLASS_PER_SPLIT directly (6/3/3 per split, was 2/1/1), with no change to the class eligibility predicates/thresholds."
+  },
+  "candidate_pool_policy": {
+    "regular_pool_size_default": 12000,
+    "near_limit_biased_pool_size_default": 60000,
+    "singularity_biased_pool_size_default": 60000,
+    "regular_interior_margin_fraction": 0.01,
+    "regular_pool_note": "uniform-interior pool (dataset_v2/tier0_generation.py::_group_random_interior), margin proportional to each joint's own half-range (1% of half-range), same rationale as Point-IK/threshold-calibration's generic pool -- avoids the joint_2/joint_4 margin-sampling bias documented in docs/V2_THRESHOLD_CALIBRATION.md section 1.",
+    "near_limit_biased_pool_note": "reuses dataset_v2/tier0_generation.py::_group_mixed_near_limits unchanged (each joint independently randomized near-lower/near-upper/interior, giving natural controlling-joint diversity); margin/band/interior_margin_rad sourced from configs/tier0_config.json:sampling_policy (single source, never copied).",
+    "singularity_biased_pool_note": "reuses dataset_v2/tier0_generation.py::_build_singularity_candidate_pool unchanged (uniform + elbow(q4~0) + wrist(q6~0) biased subsets); interior_margin_rad sourced from configs/tier0_config.json:sampling_policy. Bias only proposes candidates -- classification always uses the real computed sigma_min, never the bias label."
+  },
+  "anchor_class_isolation_status": "locked",
+  "class_eligibility_predicates": {
+    "policy": "Phase 5.2 [LOCKED]: anchor classes are mutually exclusive by construction. An anchor may be near a joint limit OR near-singular, never both -- the compound case is what forced anchor_near_limit_02's closed-shape trajectories to scale 0.12/0.20 in Phase 5.1. These predicates govern ANCHOR SELECTION ONLY; the global difficulty definitions in difficulty_thresholds.json and the Point-IK classification priority are unchanged, and the four diagnostic flags (is_near_limit/is_near_singular/is_moderately_conditioned/is_regular) are still computed independently from those global definitions for every candidate.",
+    "regular": {
+      "min_sigma_min_exclusive": 0.09,
+      "min_normalized_joint_limit_margin_exclusive": 0.024991237796029034,
+      "rule": "sigma_min > 0.09 AND normalized_joint_limit_margin > 0.024991237796029034"
+    },
+    "near_limit": {
+      "max_normalized_joint_limit_margin_inclusive": 0.024991237796029034,
+      "min_sigma_min_exclusive": 0.09,
+      "require_not_near_singular": true,
+      "rule": "normalized_joint_limit_margin <= 0.024991237796029034 AND sigma_min > 0.09 AND is_near_singular == false",
+      "rationale": "a near_limit anchor must be well-conditioned so the class isolates the joint-limit factor; sigma_min > 0.09 reuses the calibrated moderately_conditioned upper bound and implies is_near_singular == false (which is asserted explicitly regardless)."
+    },
+    "near_singular": {
+      "max_sigma_min_inclusive": 0.03,
+      "min_normalized_joint_limit_margin_exclusive": 0.024991237796029034,
+      "require_not_near_limit": true,
+      "rule": "sigma_min <= 0.03 AND normalized_joint_limit_margin > 0.024991237796029034 AND is_near_limit == false",
+      "rationale": "a near_singular anchor must be comfortably interior in joint space so the class isolates the conditioning factor; the margin condition implies is_near_limit == false (asserted explicitly regardless)."
+    },
+    "no_fallback": "there is no overlap fallback. If a class has fewer eligible candidates than its quota, generation fails loudly with the candidate-availability breakdown; thresholds are never relaxed and anchors are never duplicated.",
+    "report_fields": [
+      "eligible_count",
+      "near_limit_well_conditioned_count",
+      "near_limit_moderately_conditioned_count",
+      "near_limit_near_singular_overlap_count",
+      "near_singular_clean_count",
+      "near_singular_near_limit_overlap_count",
+      "regular_count"
+    ]
+  },
+  "diversity_selection_policy": {
+    "method": "deterministic greedy farthest-point (max-min) selection over a normalized composite feature vector",
+    "feature_groups": [
+      "joint_space (7d, min-max normalized by operational range)",
+      "workspace_position (3d, min-max normalized over the eligible candidate pool's bounding box)",
+      "orientation_log_vector (3d, so3_log(R)/pi)",
+      "sigma_min (1d, min-max normalized over the eligible pool)",
+      "normalized_joint_limit_margin (1d, min-max normalized over the eligible pool)",
+      "controlling_joint_one_hot (7d, near_limit class only, extra-weighted to actively spread controlling joints)"
+    ],
+    "weighting": "each feature group's sub-vector is divided by sqrt(its own dimensionality) before concatenation, so groups with more raw dimensions do not dominate Euclidean distance; the near_limit class's controlling_joint_one_hot group is additionally scaled by controlling_joint_emphasis.",
+    "controlling_joint_emphasis": 2.0,
+    "initial_point_selection": "the first selected point is the candidate farthest (in normalized feature space) from the eligible pool's centroid; ties broken by a seeded permutation rank (deterministic, not arbitrary).",
+    "tie_breaking": "at every selection step, ties in the max-min diversity score are broken by the same seeded permutation rank derived from that class's selection seed -- never unseeded/arbitrary."
+  },
+  "feasibility_screening": {
+    "status": "locked",
+    "enabled": true,
+    "rationale": "Phase 5.4 (extended for V3): anchor eligibility (class predicate) says nothing about whether the anchor's neighbourhood can actually support a full CORE_TARGET_ARC_LENGTH_M-length core trajectory. V3 requires an EXACT 1.0 m arc length (never a shrink-to-fit maximum), which is a much larger excursion than V2's ~0.05-0.12 m nominal geometry, so near_limit/near_singular anchors are far more likely to fail this screen than V2's minimum_core_accepted_scale=0.50 gate. Feasibility screening makes the 360/360 core-trajectory outcome a property of the policy instead of luck: candidates that cannot support the exact target length for all ten (shape, orientation_mode) combinations are never selected, and the ones that are selected are replaced deterministically from the same class pool if they fail -- the target length itself is never relaxed.",
+    "required_combinations": 10,
+    "minimum_passing_combinations": 10,
+    "partial_feasibility_accepted": false,
+    "target_arc_length_m": 1.0,
+    "arc_length_tolerance_m": 0.0001,
+    "combinations": [
+      "line_fixed",
+      "line_variable",
+      "circle_fixed",
+      "circle_variable",
+      "figure8_fixed",
+      "figure8_variable",
+      "helix_fixed",
+      "helix_variable",
+      "free_form_fixed",
+      "free_form_variable"
+    ],
+    "coarse_probe_canonical_waypoints": 30,
+    "coarse_probe_source_waypoints": 151,
+    "full_verification_canonical_waypoints": 200,
+    "full_verification_note": "the coarse probe is a screen, never an acceptance: a candidate that passes it must still pass full 200-waypoint canonical + full source generation, at the exact scale that hits CORE_TARGET_ARC_LENGTH_M at FULL resolution (recomputed independently of the coarse probe's own scale), before it enters the catalog; the core trajectory validator re-verifies the final 360 independently without trusting the screen.",
+    "max_attempts_per_combination": 30,
+    "screening_budget_per_class": {
+      "regular": 150,
+      "near_limit": 2500,
+      "near_singular": 2500
+    },
+    "screening_order": "candidates are screened in deterministic greedy farthest-point order over the eligible pool, so the screened subset is itself diverse and the order does not depend on any random retry",
+    "rejection_policy": "a candidate failing any one of the 10 combinations at the minimum scale is rejected outright and replaced by the next feasible candidate from the SAME eligible class pool -- candidates never move between classes, no combination is skipped, and partial feasibility is never accepted",
+    "selection_order": [
+      "class_predicate",
+      "feasibility_screen",
+      "diversity_selection",
+      "split_assignment"
+    ],
+    "cache_policy": {
+      "enabled": true,
+      "key_fields": [
+        "q (rounded to 12 decimals)",
+        "model_fingerprint",
+        "geometry_config_fingerprint",
+        "reachability_config_fingerprint",
+        "seed_algorithm_id",
+        "coarse probe resolution + minimum scale"
+      ],
+      "key_excludes": [
+        "absolute paths",
+        "timestamps",
+        "dataset root location"
+      ],
+      "scope": "in-process only; never written into the dataset root and never committed"
+    }
+  },
+  "near_duplicate_tolerance": {
+    "joint_space_rad": 0.05,
+    "position_m": 0.005,
+    "orientation_rad": 0.01,
+    "policy": "if any two selected anchors (regardless of class) fall within all three tolerances simultaneously and are assigned to different splits, generation fails loudly (spec section 6 anti-leakage); the tolerance itself is never silently relaxed."
+  },
+  "status": "counts_and_thresholds_locked_generation_implemented"
+}

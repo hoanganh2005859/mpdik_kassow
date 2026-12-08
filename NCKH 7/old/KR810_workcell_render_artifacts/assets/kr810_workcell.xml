@@ -1,0 +1,199 @@
+<mujoco model="kr2_robot_a810">
+  <compiler angle="radian" meshdir="meshes/a810" />
+  <asset>
+    <mesh name="a810_Base" content_type="model/stl" file="a810_Base.stl" scale="0.001 0.001 0.001" />
+    <mesh name="a810_Link2" content_type="model/stl" file="a810_Link2.stl" scale="0.001 0.001 0.001" />
+    <mesh name="a810_Link3" content_type="model/stl" file="a810_Link3.stl" scale="0.001 0.001 0.001" />
+    <mesh name="a810_Link4" content_type="model/stl" file="a810_Link4.stl" scale="0.001 0.001 0.001" />
+    <mesh name="a810_Link5" content_type="model/stl" file="a810_Link5.stl" scale="0.001 0.001 0.001" />
+    <mesh name="a810_Link6" content_type="model/stl" file="a810_Link6.stl" scale="0.001 0.001 0.001" />
+    <mesh name="a810_Link7" content_type="model/stl" file="a810_Link7.stl" scale="0.001 0.001 0.001" />
+    <mesh name="a810_ToolIO" content_type="model/stl" file="a810_ToolIO.stl" scale="0.001 0.001 0.001" />
+    <texture name="floor_checker" type="2d" builtin="checker" rgb1="0.20 0.22 0.24" rgb2="0.32 0.34 0.36" width="512" height="512" />
+    <material name="floor_material" texture="floor_checker" texrepeat="6 6" reflectance="0.15" shininess="0.2" />
+    <material name="table_material" rgba="0.22 0.27 0.32 1" metallic="0.4" roughness="0.55" />
+    <material name="fence_material" rgba="0.95 0.55 0.05 1" metallic="0.2" roughness="0.45" />
+  </asset>
+  <worldbody>
+    <geom type="mesh" rgba="0.2 0.2 0.2 1" mesh="a810_Base" />
+    <body name="link1" pos="0 0 0.035">
+      <inertial pos="0 0 0.13685" mass="4.58" diaginertia="0.003 0.003 0.003" />
+      <joint name="joint_1" pos="0 0 0" axis="0 0 1" range="-6.28319 6.28319" actuatorfrcrange="-204 204" damping="0.1" />
+      <geom pos="0 0 0.169" quat="1 0 0 0" type="mesh" rgba="0.2 0.2 0.2 1" mesh="a810_Link2" />
+      <body name="linkJ2" pos="0.05 0 0.2737">
+        <inertial pos="-0.0032925 -0.00564334 0.0115237" quat="0.966517 0.223952 -0.122026 -0.0282748" mass="6.53" diaginertia="0.022256 0.022256 0.006" />
+        <joint name="joint_2" pos="0 0 0" axis="0 1 0" range="-1.22173 3.14159" actuatorfrcrange="-204 204" damping="0.1" />
+        <geom size="0.015 0.075" pos="0 -0.01 0" quat="0.707107 0.707107 0 0" type="cylinder" rgba="1 0.423529 0.0392157 1" />
+        <geom pos="-0.001 -0.0857 0" quat="0.5 -0.5 0.5 -0.5" type="mesh" rgba="0.2 0.2 0.2 1" mesh="a810_Link3" />
+        <body name="link3" pos="-0.05 -0.0857 0.274">
+          <inertial pos="0 0 0" mass="2.9" diaginertia="0.003 0.003 0.003" />
+          <joint name="joint_3" pos="0 0 0" axis="0 0 1" range="-6.28319 6.28319" actuatorfrcrange="-85 85" damping="0.1" />
+          <geom pos="-0.05 0 0.315" quat="0.5 0.5 -0.5 -0.5" type="mesh" rgba="0.2 0.2 0.2 1" mesh="a810_Link4" />
+          <body name="linkJ4" pos="0.04 0 0.1429">
+            <inertial pos="-0.00319613 0.0126965 0.0134237" quat="0.971184 -0.213337 -0.103774 0.0227958" mass="4.13" diaginertia="0.0168816 0.0168816 0.006" />
+            <joint name="joint_4" pos="0 0 0" axis="0 1 0" range="-1.22173 3.14159" actuatorfrcrange="-85 85" damping="0.1" />
+            <geom size="0.015 0.0645" pos="0 0.013 0" quat="0.707107 0.707107 0 0" type="cylinder" rgba="1 0.423529 0.0392157 1" />
+            <geom pos="0 0.08455 0" quat="0.5 -0.5 -0.5 0.5" type="mesh" rgba="0.2 0.2 0.2 1" mesh="a810_Link5" />
+            <body name="link5" pos="-0.04 0.08405 0.271">
+              <inertial pos="0 0 0" mass="1.7" diaginertia="0.003 0.003 0.003" />
+              <joint name="joint_5" pos="0 0 0" axis="0 0 1" range="-6.28319 6.28319" actuatorfrcrange="-51 51" damping="0.1" />
+              <geom pos="0 0.002 0.1035" quat="0.707107 0 0 -0.707107" type="mesh" rgba="0.2 0.2 0.2 1" mesh="a810_Link6" />
+              <body name="linkJ6" pos="0 0 0.1035">
+                <inertial pos="0 0.0575 0.002" quat="0.693773 0.720193 0 0" mass="3.6" diaginertia="0.0163185 0.0163185 0.006" />
+                <joint name="joint_6" pos="0 0 0" axis="0 1 0" range="-6.28319 6.28319" actuatorfrcrange="-51 51" damping="0.1" />
+                <geom pos="0 0.111 0" type="mesh" rgba="0.2 0.2 0.2 1" mesh="a810_Link7" />
+                <body name="end_effector" pos="0 0.111 0.108">
+                  <inertial pos="0 0 -0.0197" mass="0.56" diaginertia="0.003 0.003 0.003" />
+                  <joint name="joint_7" pos="0 0 0" axis="0 0 1" range="-6.28319 6.28319" actuatorfrcrange="-51 51" damping="0.1" />
+                  <geom type="mesh" rgba="0.8 0.8 0.8 1" mesh="a810_ToolIO" />
+                  <site name="ee_site" pos="0 0 0" quat="1 0 0 0" size="0.005" />
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <geom name="workcell_floor" type="plane" pos="0 0 -0.70737306" size="3 3 0.05" material="floor_material" contype="0" conaffinity="0" />
+    <geom name="robot_pedestal" type="cylinder" pos="0 0 -0.35368653" size="0.18 0.35368653" rgba="0.15 0.17 0.19 1" contype="0" conaffinity="0" />
+    <geom name="fixture_table_top" type="box" pos="-0.24128290 -0.30400529 -0.33237306" size="0.28000000 0.28000000 0.02500000" material="table_material" contype="0" conaffinity="0" />
+    <geom type="box" pos="-0.46628290 -0.52900529 -0.53237306" size="0.025 0.025 0.17500000" material="table_material" contype="0" conaffinity="0" />
+    <geom type="box" pos="-0.46628290 -0.07900529 -0.53237306" size="0.025 0.025 0.17500000" material="table_material" contype="0" conaffinity="0" />
+    <geom type="box" pos="-0.01628290 -0.52900529 -0.53237306" size="0.025 0.025 0.17500000" material="table_material" contype="0" conaffinity="0" />
+    <geom type="box" pos="-0.01628290 -0.07900529 -0.53237306" size="0.025 0.025 0.17500000" material="table_material" contype="0" conaffinity="0" />
+    <geom name="fence_post_000" type="cylinder" pos="-0.90000000 0.78000000 -0.22737306" size="0.012 0.48" material="fence_material" contype="0" conaffinity="0" />
+    <geom name="fence_post_001" type="cylinder" pos="-0.70000000 0.78000000 -0.22737306" size="0.012 0.48" material="fence_material" contype="0" conaffinity="0" />
+    <geom name="fence_post_002" type="cylinder" pos="-0.50000000 0.78000000 -0.22737306" size="0.012 0.48" material="fence_material" contype="0" conaffinity="0" />
+    <geom name="fence_post_003" type="cylinder" pos="-0.30000000 0.78000000 -0.22737306" size="0.012 0.48" material="fence_material" contype="0" conaffinity="0" />
+    <geom name="fence_post_004" type="cylinder" pos="-0.10000000 0.78000000 -0.22737306" size="0.012 0.48" material="fence_material" contype="0" conaffinity="0" />
+    <geom name="fence_post_005" type="cylinder" pos="0.10000000 0.78000000 -0.22737306" size="0.012 0.48" material="fence_material" contype="0" conaffinity="0" />
+    <geom name="fence_post_006" type="cylinder" pos="0.30000000 0.78000000 -0.22737306" size="0.012 0.48" material="fence_material" contype="0" conaffinity="0" />
+    <geom name="fence_post_007" type="cylinder" pos="0.50000000 0.78000000 -0.22737306" size="0.012 0.48" material="fence_material" contype="0" conaffinity="0" />
+    <geom name="fence_post_008" type="cylinder" pos="0.70000000 0.78000000 -0.22737306" size="0.012 0.48" material="fence_material" contype="0" conaffinity="0" />
+    <geom name="fence_post_009" type="cylinder" pos="0.90000000 0.78000000 -0.22737306" size="0.012 0.48" material="fence_material" contype="0" conaffinity="0" />
+    <geom name="fence_post_010" type="cylinder" pos="-0.90000000 -0.60000000 -0.22737306" size="0.012 0.48" material="fence_material" contype="0" conaffinity="0" />
+    <geom name="fence_post_011" type="cylinder" pos="0.90000000 -0.60000000 -0.22737306" size="0.012 0.48" material="fence_material" contype="0" conaffinity="0" />
+    <geom name="fence_post_012" type="cylinder" pos="-0.90000000 -0.40285714 -0.22737306" size="0.012 0.48" material="fence_material" contype="0" conaffinity="0" />
+    <geom name="fence_post_013" type="cylinder" pos="0.90000000 -0.40285714 -0.22737306" size="0.012 0.48" material="fence_material" contype="0" conaffinity="0" />
+    <geom name="fence_post_014" type="cylinder" pos="-0.90000000 -0.20571429 -0.22737306" size="0.012 0.48" material="fence_material" contype="0" conaffinity="0" />
+    <geom name="fence_post_015" type="cylinder" pos="0.90000000 -0.20571429 -0.22737306" size="0.012 0.48" material="fence_material" contype="0" conaffinity="0" />
+    <geom name="fence_post_016" type="cylinder" pos="-0.90000000 -0.00857143 -0.22737306" size="0.012 0.48" material="fence_material" contype="0" conaffinity="0" />
+    <geom name="fence_post_017" type="cylinder" pos="0.90000000 -0.00857143 -0.22737306" size="0.012 0.48" material="fence_material" contype="0" conaffinity="0" />
+    <geom name="fence_post_018" type="cylinder" pos="-0.90000000 0.18857143 -0.22737306" size="0.012 0.48" material="fence_material" contype="0" conaffinity="0" />
+    <geom name="fence_post_019" type="cylinder" pos="0.90000000 0.18857143 -0.22737306" size="0.012 0.48" material="fence_material" contype="0" conaffinity="0" />
+    <geom name="fence_post_020" type="cylinder" pos="-0.90000000 0.38571429 -0.22737306" size="0.012 0.48" material="fence_material" contype="0" conaffinity="0" />
+    <geom name="fence_post_021" type="cylinder" pos="0.90000000 0.38571429 -0.22737306" size="0.012 0.48" material="fence_material" contype="0" conaffinity="0" />
+    <geom name="fence_post_022" type="cylinder" pos="-0.90000000 0.58285714 -0.22737306" size="0.012 0.48" material="fence_material" contype="0" conaffinity="0" />
+    <geom name="fence_post_023" type="cylinder" pos="0.90000000 0.58285714 -0.22737306" size="0.012 0.48" material="fence_material" contype="0" conaffinity="0" />
+    <geom name="fence_post_024" type="cylinder" pos="-0.90000000 0.78000000 -0.22737306" size="0.012 0.48" material="fence_material" contype="0" conaffinity="0" />
+    <geom name="fence_post_025" type="cylinder" pos="0.90000000 0.78000000 -0.22737306" size="0.012 0.48" material="fence_material" contype="0" conaffinity="0" />
+    <light name="key_light" pos="1.2 -1.2 2.2" dir="-0.5 0.4 -1" diffuse="0.95 0.95 0.95" specular="0.35 0.35 0.35" castshadow="true" />
+    <light name="fill_light" pos="-1.4 -0.8 1.5" dir="0.6 0.2 -0.8" diffuse="0.55 0.60 0.70" specular="0.15 0.15 0.20" castshadow="false" />
+    <site name="path_000" type="sphere" pos="-0.2556322683 -0.2660594540 -0.1995980296" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_004" type="sphere" pos="-0.2537359653 -0.2664915799 -0.1975366872" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_008" type="sphere" pos="-0.2517901271 -0.2670728738 -0.1955599118" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_012" type="sphere" pos="-0.2498024704 -0.2678010348 -0.1936755469" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_016" type="sphere" pos="-0.2477808803 -0.2686731702 -0.1918910636" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_020" type="sphere" pos="-0.2457333757 -0.2696858136 -0.1902135337" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_024" type="sphere" pos="-0.2436680748 -0.2708349710 -0.1886496293" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_028" type="sphere" pos="-0.2415931720 -0.2721160608 -0.1872055334" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_032" type="sphere" pos="-0.2395168959 -0.2735240148 -0.1858869852" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_036" type="sphere" pos="-0.2374474809 -0.2750532356 -0.1846992005" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_040" type="sphere" pos="-0.2353931389 -0.2766976873 -0.1836469251" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_044" type="sphere" pos="-0.2333620164 -0.2784508242 -0.1827343072" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_048" type="sphere" pos="-0.2313621670 -0.2803056884 -0.1819649589" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_052" type="sphere" pos="-0.2294015161 -0.2822549147 -0.1813419145" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_056" type="sphere" pos="-0.2274878649 -0.2842908173 -0.1808677232" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_060" type="sphere" pos="-0.2256287792 -0.2864052763 -0.1805441890" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_064" type="sphere" pos="-0.2238316134 -0.2885898954 -0.1803725598" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_068" type="sphere" pos="-0.2221035366 -0.2908360542 -0.1803536149" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_072" type="sphere" pos="-0.2204514401 -0.2931348540 -0.1804874889" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_076" type="sphere" pos="-0.2188817514 -0.2954771061 -0.1807734146" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_080" type="sphere" pos="-0.2174008118 -0.2978535806 -0.1812104703" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_084" type="sphere" pos="-0.2160144867 -0.3002548352 -0.1817968948" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_088" type="sphere" pos="-0.2147281516 -0.3026713299 -0.1825301844" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_092" type="sphere" pos="-0.2135470449 -0.3050935004 -0.1834076303" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_096" type="sphere" pos="-0.2124758007 -0.3075117333 -0.1844256795" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_100" type="sphere" pos="-0.2115187512 -0.3099164216 -0.1855803881" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_104" type="sphere" pos="-0.2106795122 -0.3122980585 -0.1868669703" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_108" type="sphere" pos="-0.2099615947 -0.3146471584 -0.1882805234" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_112" type="sphere" pos="-0.2093677116 -0.3169544418 -0.1898153016" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_116" type="sphere" pos="-0.2089002798 -0.3192107390 -0.1914652802" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_120" type="sphere" pos="-0.2085611577 -0.3214070972 -0.1932239167" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_124" type="sphere" pos="-0.2083516416 -0.3235348315 -0.1950841984" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_128" type="sphere" pos="-0.2082725805 -0.3255854979 -0.1970387658" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_132" type="sphere" pos="-0.2083244194 -0.3275508720 -0.1990799483" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_136" type="sphere" pos="-0.2085067298 -0.3294233110 -0.2011995095" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_140" type="sphere" pos="-0.2088189213 -0.3311952970 -0.2033891257" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_144" type="sphere" pos="-0.2092598138 -0.3328597458 -0.2056401326" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_148" type="sphere" pos="-0.2098275268 -0.3344101670 -0.2079435404" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_152" type="sphere" pos="-0.2105198452 -0.3358403832 -0.2102902330" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_156" type="sphere" pos="-0.2113340407 -0.3371447052 -0.2126709096" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_160" type="sphere" pos="-0.2122668878 -0.3383179546 -0.2150761274" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_164" type="sphere" pos="-0.2133146804 -0.3393554838 -0.2174963446" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_168" type="sphere" pos="-0.2144732512 -0.3402531927 -0.2199219619" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_172" type="sphere" pos="-0.2157379920 -0.3410075425 -0.2223433634" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_176" type="sphere" pos="-0.2171038751 -0.3416155667 -0.2247509556" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_180" type="sphere" pos="-0.2185656511 -0.3420745856 -0.2271351414" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_184" type="sphere" pos="-0.2201173481 -0.3423830417 -0.2294864996" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_188" type="sphere" pos="-0.2217527997 -0.3425397507 -0.2317957276" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_192" type="sphere" pos="-0.2234655575 -0.3425440362 -0.2340536614" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_196" type="sphere" pos="-0.2252489347 -0.3423956380 -0.2362512416" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_200" type="sphere" pos="-0.2270957091 -0.3420954700 -0.2383798828" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_204" type="sphere" pos="-0.2289985731 -0.3416447221 -0.2404311639" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_208" type="sphere" pos="-0.2309500954 -0.3410448269 -0.2423967452" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_212" type="sphere" pos="-0.2329424301 -0.3402984744 -0.2442690037" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_216" type="sphere" pos="-0.2349676829 -0.3394086451 -0.2460405439" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_220" type="sphere" pos="-0.2370178526 -0.3383787401 -0.2477042522" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_224" type="sphere" pos="-0.2390848077 -0.3372127611 -0.2492534465" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_228" type="sphere" pos="-0.2411603286 -0.3359155092 -0.2506821311" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_232" type="sphere" pos="-0.2432361928 -0.3344921023 -0.2519846248" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_236" type="sphere" pos="-0.2453041709 -0.3329481624 -0.2531557428" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_240" type="sphere" pos="-0.2473560597 -0.3312897953 -0.2541908210" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_244" type="sphere" pos="-0.2493837163 -0.3295235688 -0.2550857383" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_248" type="sphere" pos="-0.2513790934 -0.3276564877 -0.2558369379" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_252" type="sphere" pos="-0.2533342748 -0.3256959659 -0.2564414464" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_256" type="sphere" pos="-0.2552415120 -0.3236497953 -0.2568968904" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_260" type="sphere" pos="-0.2570932605 -0.3215261125 -0.2572015110" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_264" type="sphere" pos="-0.2588821985 -0.3193333456 -0.2573541348" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_268" type="sphere" pos="-0.2606010816 -0.3170800684 -0.2573538367" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_272" type="sphere" pos="-0.2622433321 -0.3147753974 -0.2572011137" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_276" type="sphere" pos="-0.2638021642 -0.3124283133 -0.2568960522" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_280" type="sphere" pos="-0.2652715936 -0.3100482298 -0.2564402287" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_284" type="sphere" pos="-0.2666457481 -0.3076445587 -0.2558353642" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_288" type="sphere" pos="-0.2679191501 -0.3052268278 -0.2550838165" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_292" type="sphere" pos="-0.2690867628 -0.3028046297 -0.2541885875" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_296" type="sphere" pos="-0.2701440275 -0.3003875619 -0.2531533138" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_300" type="sphere" pos="-0.2710865317 -0.2979852390 -0.2519818412" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_304" type="sphere" pos="-0.2719107805 -0.2956071544 -0.2506791011" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_308" type="sphere" pos="-0.2726133893 -0.2932627590 -0.2492501277" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_312" type="sphere" pos="-0.2731915519 -0.2909613631 -0.2477005746" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_316" type="sphere" pos="-0.2736430773 -0.2887120530 -0.2460366808" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_320" type="sphere" pos="-0.2739660319 -0.2865238148 -0.2442649227" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_324" type="sphere" pos="-0.2741592531 -0.2844052710 -0.2423924262" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_328" type="sphere" pos="-0.2742219994 -0.2823648003 -0.2404266271" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_332" type="sphere" pos="-0.2741538304 -0.2804106218 -0.2383751965" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_336" type="sphere" pos="-0.2739552256 -0.2785503458 -0.2362464054" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_340" type="sphere" pos="-0.2736268180 -0.2767914659 -0.2340486089" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_344" type="sphere" pos="-0.2731700311 -0.2751408619 -0.2317905866" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_348" type="sphere" pos="-0.2725866132 -0.2736051328 -0.2294812634" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_352" type="sphere" pos="-0.2718789168 -0.2721903323 -0.2271298117" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_356" type="sphere" pos="-0.2710497225 -0.2709020960 -0.2247455478" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_360" type="sphere" pos="-0.2701022849 -0.2697455741 -0.2223379240" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_364" type="sphere" pos="-0.2690403979 -0.2687253161 -0.2199164996" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_368" type="sphere" pos="-0.2678682858 -0.2678453521 -0.2174908782" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_372" type="sphere" pos="-0.2665905862 -0.2671091850 -0.2150706788" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_376" type="sphere" pos="-0.2652123642 -0.2665197385 -0.2126655007" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_380" type="sphere" pos="-0.2637390861 -0.2660793512 -0.2102848840" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_384" type="sphere" pos="-0.2621765961 -0.2657897684 -0.2079382709" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_388" type="sphere" pos="-0.2605310966 -0.2656521292 -0.2056349656" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_392" type="sphere" pos="-0.2588091043 -0.2656669984 -0.2033841097" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="path_396" type="sphere" pos="-0.2570174538 -0.2658343087 -0.2011946288" size="0.005" rgba="0.05 0.55 1.0 0.82" group="2" />
+    <site name="target_000" type="sphere" pos="-0.2556322683 -0.2660594540 -0.1995980296" size="0.010" rgba="1.0 0.12 0.05 1" group="2" />
+    <site name="target_080" type="sphere" pos="-0.2174008118 -0.2978535806 -0.1812104703" size="0.010" rgba="1.0 0.12 0.05 1" group="2" />
+    <site name="target_160" type="sphere" pos="-0.2122668878 -0.3383179546 -0.2150761274" size="0.010" rgba="1.0 0.12 0.05 1" group="2" />
+    <site name="target_239" type="sphere" pos="-0.2468450320 -0.3317147110 -0.2539449739" size="0.010" rgba="1.0 0.12 0.05 1" group="2" />
+    <site name="target_319" type="sphere" pos="-0.2738974574 -0.2870646525 -0.2447176217" size="0.010" rgba="1.0 0.12 0.05 1" group="2" />
+    <site name="target_399" type="sphere" pos="-0.2556322683 -0.2660594540 -0.1995980296" size="0.010" rgba="1.0 0.12 0.05 1" group="2" />
+  </worldbody>
+</mujoco>

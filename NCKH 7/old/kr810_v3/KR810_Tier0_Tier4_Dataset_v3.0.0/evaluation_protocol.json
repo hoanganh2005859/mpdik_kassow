@@ -1,0 +1,6 @@
+{
+  "dls_summary_status": "smoke_only_not_full_baseline",
+  "method": "warm_start",
+  "note": "V3 reuses the v2.0.0 evaluation protocol structure (candidate + solver config); no DLS threshold was changed by this regeneration (PROMPT_KR810_DATASET_V3.md section 5 constraint).",
+  "selected_candidate_id": "cand_D_pure_dls"
+}

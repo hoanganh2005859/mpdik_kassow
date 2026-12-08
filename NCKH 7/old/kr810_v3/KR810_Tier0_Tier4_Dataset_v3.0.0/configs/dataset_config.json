@@ -1,0 +1,28 @@
+{
+  "dataset_name": "kassow-kr810-dataset-v3-tier0-tier4-kinematics",
+  "schema_version": "3.0.0",
+  "dataset_version": "3.0.0-dev",
+  "status": "scaffold",
+  "generated": false,
+  "frozen": false,
+  "scope": {
+    "tiers_included": [
+      "tier0_kinematics_validation",
+      "tier1_point_ik",
+      "tier2_anchors_and_core_trajectories",
+      "tier3_random_challenge_trajectories",
+      "tier4_trials"
+    ],
+    "includes_dynamic_control": false,
+    "includes_ppo": false,
+    "includes_mpdik": false,
+    "includes_mappo": false
+  },
+  "notes": [
+    "Dataset v3: regenerated from Dataset v2 per PROMPT_KR810_DATASET_V3.md.",
+    "Every trajectory now has exactly 200 canonical waypoints and exactly 1.0 m Cartesian arc length (recomputed from target_position, tolerance 1e-4 m).",
+    "Trajectory counts tripled per structural cell (core anchor-class/shape/orientation cell and challenge family) while preserving all V2 anti-leakage and reachability guarantees.",
+    "The V2 easy/medium/hard trial system is removed; V3 uses a single initialization_policy=near_waypoint_0 trial per trajectory whose q_initial has an FK Cartesian position within 0.02 m of the trajectory's first canonical waypoint.",
+    "See specs/DLS_DATASET_V2_SPEC.md for the original V2 locked design and PROMPT_KR810_DATASET_V3.md for the V3 requirements this scaffold follows."
+  ]
+}

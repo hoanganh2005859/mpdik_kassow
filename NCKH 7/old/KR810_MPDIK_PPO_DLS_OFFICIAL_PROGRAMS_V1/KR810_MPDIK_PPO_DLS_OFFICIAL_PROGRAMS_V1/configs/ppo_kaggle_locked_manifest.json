@@ -1,0 +1,46 @@
+{
+  "_status": "engineering_default",
+  "_note": "Session-4A manifest for configs/ppo_kaggle_locked.json + configs/kaggle_curriculum.json. Binds the exact source commit, config checksums, dataset version and schema versions the Kaggle notebook must match before it will train or resume. This is a record, not an executable check by itself -- srpdik.training.checkpoint.assert_resumable and srpdik.cli.train_multiseed re-verify the config_hash/curriculum_hash at run time from the live config, not from this file.",
+  "manifest_schema_version": "kaggle-locked-manifest-v1.0.0",
+  "method_version": "0.2.0-core",
+  "status": "development_locked_for_kaggle",
+  "source_commit": "7c13b7a",
+  "locked_files": {
+    "configs/ppo_kaggle_locked.json": {
+      "sha256": "118182023ed1c22dd14fc800c0985343efe3945aa0f530e6e331851dd7811425",
+      "config_hash": "36210fab938edb50c69abbc88ef95cd6fefd900139450224870715a7cd69a2f2"
+    },
+    "configs/kaggle_curriculum.json": {
+      "sha256": "97f5183495875c2749216fbe8af1f37307537c807a5a966e4762e664963f4af6",
+      "config_hash": "f1cb8e3cc9c105f0960483109f241aa9572224dd6543e260e40aabc0f2a91e77"
+    }
+  },
+  "dataset": {
+    "expected_version": "2.0.0",
+    "note": "the notebook confirms the live dataset root's manifest version/checksum at discovery time; this field is the expectation, not a substitute for that check"
+  },
+  "schema_versions": {
+    "observation_schema_version": "62d-v1.0.0",
+    "observation_dim": 62,
+    "action_schema_version": "residual7d-v1.0.0",
+    "action_dim": 7,
+    "dls_lock_format_version": "1.0.0",
+    "dls_schema_version": "1.0.0",
+    "reward_schema_version": "reward-v1.0.0",
+    "safety_schema_version": "safety-v1.0.0"
+  },
+  "selected_hyperparameters": {
+    "log_std_init": -2.0,
+    "sigma": 0.1353352832366127,
+    "selected_by": "dev_lexicographic_v1 (Session 3, docs/EXPLORATION_CALIBRATION_REPORT.md)",
+    "beta_init": 0.02,
+    "beta_track": 0.005
+  },
+  "seed_list": [11, 22, 33],
+  "curriculum": {
+    "stage_ids": ["h1", "h8", "h32", "h128", "h400"],
+    "default_max_stage": 128,
+    "h400_gate": "h400 only runs when h128's acceptance gate has passed AND the caller explicitly sets MAX_STAGE=400"
+  },
+  "note_on_hashes": "config_hash values above are recomputed live from the config content by srpdik.training.config (sha256_payload over the canonical parsed representation) -- they will change if the file's meaningful content changes, and srpdik.training.checkpoint.assert_resumable / srpdik.training.curriculum.Curriculum re-derive them from the live file rather than trusting this manifest."
+}

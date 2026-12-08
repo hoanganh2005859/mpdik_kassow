@@ -1,0 +1,6 @@
+bucket,attempts_range,waypoint_count,resolved_count,unresolved_count
+rescue_attempt_1_to_10,1-10,0,0,0
+rescue_attempt_11_to_50,11-50,0,0,0
+rescue_attempt_51_to_100,51-100,31,0,31
+rescue_attempt_101_to_300,101-300,0,0,0
+rescue_attempt_301_to_1000,301-1000,0,0,0
