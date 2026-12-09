@@ -13,7 +13,6 @@
 | `docs/srpdik/HANDOFF.md` | current session handoff | updated each atomic task | n/a |
 | `docs/srpdik/DECISIONS.md` | locked decisions | updated when a new decision locks | n/a |
 | `docs/srpdik/ARTIFACT_INDEX.md` | this file | updated when a new artifact appears | n/a |
-| `docs/srpdik/NEXT_COMMANDS.md` | exact next commands | updated each atomic task | n/a |
 | `docs/srpdik/PHASE_STATUS.json` | machine-readable phase status | updated each atomic task | n/a |
 | `docs/srpdik/DLS_TRAJECTORY_PLOT_DIAGNOSIS.md` | pre-existing, unrelated to this phase's work | untouched (was already untracked before this session) | n/a |
 | `srpdik/__init__.py`, `constants.py`, `exceptions.py`, `paths.py`, `config.py`, `manifests.py` | Phase 1 package scaffold | final for atomic task 1 | n/a |

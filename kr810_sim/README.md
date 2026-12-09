@@ -4,7 +4,7 @@ One folder holding everything the simulator needs. Every source file was extract
 from `D:\1.data\nckh\NCKH 7.rar` and verified against its own `CHECKSUMS.sha256`. The only
 generated results are the DLS run in `results/dls_v2/`, produced here in Phase 2.
 
-Plan: [`docs/PROMPT_V2_DRAFT.md`](docs/PROMPT_V2_DRAFT.md). **Phases 1 and 2 are done** (below).
+**Phases 1 and 2 are done** (below).
 
 ```
 .venv\Scripts\python.exe -m simulation.app        # the app, at http://localhost:8080
@@ -127,11 +127,8 @@ kr810_sim/
 ├─ simulation/             the app
 │    app.py, config.py, scene/, index/, replay/
 ├─ cache/                  derived NPZ caches, safe to delete
-├─ tools/
-│   └─ verify_sources.py   read-only integrity + consistency + Table 4 acceptance check
-└─ docs/
-    └─ PROMPT_V2_DRAFT.md  the plan (copy; the authoritative one lives in
-                           ../mpdik_kassow/docs/simulation/)
+└─ tools/
+    └─ verify_sources.py  read-only integrity + consistency + Table 4 acceptance check
 ```
 
 `robot/` and `benchmark/` are the single canonical copies: they were moved out of

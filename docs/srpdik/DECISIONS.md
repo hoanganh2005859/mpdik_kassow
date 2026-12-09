@@ -45,7 +45,7 @@ Only decisions that are locked. Not a log — see `SRPDIK_IMPLEMENTATION_LOG.md`
    cross-checked exactly against `point_metrics.csv::group=overall,success_count_standard`. Full
    reconciliation table: `docs/srpdik/SRPDIK_DLS_BASELINE_FAILURE_ANALYSIS.md` §3.
 10. **Phase renumbering (explicit user override, this session)**: the Phase 0 handoff
-    (`HANDOFF.md`, `PHASE_STATUS.json`, `NEXT_COMMANDS.md` PROMPT 1) had queued the locked
+    (`HANDOFF.md`, `PHASE_STATUS.json`) had queued the locked
     `SRPDIK_IMPLEMENTATION_PLAN.md` ordering `0 → A (read-only frozen failure-mode/success-rate
     reconciliation) → B (training-stream generator) → C (baseline cache) → D (env/observation/
     action/safety) → ...` as the next atomic task. This session's governing prompt instead

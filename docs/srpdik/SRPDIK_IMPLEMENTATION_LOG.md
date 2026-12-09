@@ -28,15 +28,14 @@ Do not paste long source excerpts here — point to the file/commit instead.
 - Ran baseline `pytest -q` (full suite, no dataset generation/evaluation/training triggered):
   **793 passed, 0 failed, 3308.11s**. Result recorded in `PHASE_STATUS.json` / `HANDOFF.md`.
 - No dataset v1 or v2 files modified. No frozen_test split accessed. No training run.
-- Phase 0 marked complete in `PHASE_STATUS.json`. Handoff ready for Phase A (see
-  `NEXT_COMMANDS.md` PROMPT 1).
+- Phase 0 marked complete in `PHASE_STATUS.json`. Handoff ready for Phase A.
 
 ## 2026-07-28 — Phase 1 (session start)
 
 - Fresh session after `/clear`. Read state files in required order; confirmed Phase 0 `complete`,
   PDF SHA256 match, `cand_D_pure_dls` referenced consistently.
 - Found a real conflict: the locked `SRPDIK_IMPLEMENTATION_PLAN.md`/`HANDOFF.md`/`PHASE_STATUS.json`
-  /`NEXT_COMMANDS.md` all queued **Phase A** (read-only frozen success-rate reconciliation) as the
+  all queued **Phase A** (read-only frozen success-rate reconciliation) as the
   next atomic task; this session's governing prompt instead defines a new **"Phase 1 — Scaffold +
   locked pure-DLS snapshot"** that writes code/config (scaffold, DLS lock, split guard, audit CLI)
   and defers Phase-A-style analysis to "Phase 1A" afterward — reversing the locked plan's
@@ -256,7 +255,7 @@ Do not paste long source excerpts here — point to the file/commit instead.
 
 - Restored state per the required read order (`PHASE_STATUS.json` -> `HANDOFF.md` ->
   `DECISIONS.md` -> `SRPDIK_SOURCE_MAP.md` -> `SRPDIK_REFERENCE_REQUIREMENTS.md` ->
-  `SRPDIK_IMPLEMENTATION_PLAN.md` -> `ARTIFACT_INDEX.md` -> `NEXT_COMMANDS.md` ->
+  `SRPDIK_IMPLEMENTATION_PLAN.md` -> `ARTIFACT_INDEX.md` ->
   `SRPDIK_METHOD_SPEC.md` -> `configs/srpdik/dls_locked.json`). Confirmed: Phase 1 `complete`,
   `cand_D_pure_dls` official candidate, 71/864 test counts match, `frozen_accessed=false`,
   `next_phase="1A"`. Re-ran `python pipelines/run_srpdik_audit.py` (with `PYTHONPATH=.`): all
